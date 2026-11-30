@@ -11,7 +11,7 @@
   const main=document.getElementById('mainView');if(!main)return;
   if(!document.getElementById('manariDivinoNatal')){
    const banner=document.createElement('aside');banner.id='manariDivinoNatal';banner.className='dn-banner';banner.setAttribute('aria-label','Divino Natal em Manari');
-   banner.innerHTML=bulbs()+tree+'<img class="dn-banner-logo" src="'+new URL('divino-natal/logo-oficial.png',base).href+'" alt="Divino Natal"><div class="dn-banner-copy"><span class="dn-eyebrow">PREFEITURA DE MANARI · DIVINO NATAL</span><h2>Manari vai se iluminar outra vez.</h2><p>Um convite para celebrar, encontrar e brincar na praça.</p><a class="dn-cta" href="'+url+'">Conheça o Divino Natal</a></div>'+tree;
+   banner.innerHTML=bulbs()+tree+'<img class="dn-banner-logo" src="'+new URL('divino-natal/logo-oficial.png',base).href+'" alt="Divino Natal"><div class="dn-banner-copy"><span class="dn-eyebrow">PREFEITURA DE MANARI · DIVINO NATAL</span><h2>Manari se iluminou!</h2><p>Venha viver a magia do Divino Natal na praça de Manari.</p><a class="dn-cta" href="'+url+'">Conheça o Divino Natal</a></div>'+tree;
    main.prepend(banner);
   }
   const top=document.querySelector('.topbar');if(top&&!top.querySelector('.dn-lights'))top.insertAdjacentHTML('beforeend',bulbs());
