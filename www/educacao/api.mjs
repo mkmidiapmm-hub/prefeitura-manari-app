@@ -1,4 +1,4 @@
-import {validate,validatePhoto} from './domain.mjs?v=6.53';
+import {validate,validatePhoto} from './domain.mjs?v=6.54-integracao';
 const ok=({data,error})=>{if(error)throw error;return data;};
 export function api(client){
  const call=async(name,args={})=>ok(await client.rpc(name,args));
@@ -20,3 +20,4 @@ export function api(client){
   async attachments(request){await user();const prefix=`${request.user_id}/${request.id}`;const list=ok(await client.storage.from('education-attachments').list(prefix));return Promise.all((list||[]).filter(f=>f.id).map(async f=>({name:f.name,url:ok(await client.storage.from('education-attachments').createSignedUrl(prefix+'/'+f.name,120)).signedUrl})));}
  };
 }
+

@@ -1,4 +1,4 @@
-export const SERVICES={matricula:'Pré-matrícula e agendamento',transporte:'Transporte escolar',alimentacao:'Merenda e alimentação',infraestrutura:'Infraestrutura escolar',eventos:'Eventos culturais',noticias:'Notícias da Educação'};
+export const SERVICES={matricula:'Matrícula e rematrícula',transporte:'Transporte escolar',alimentacao:'Merenda e alimentação',infraestrutura:'Infraestrutura escolar',eventos:'Eventos culturais',noticias:'Notícias da Educação'};
 export const STAGES={creche:'Creche',pre_escola:'Pré-escola',fundamental:'Ensino fundamental',eja:'EJA'};
 export const GRADES={creche:['Creche'],pre_escola:['Pré I','Pré II'],fundamental:Array.from({length:9},(_,i)=>`${i+1}º ano`),eja:['EJA — anos iniciais','EJA — anos finais']};
 export const STATUS={recebido:'Recebido',agendado:'Agendado',documentos_pendentes:'Documentação pendente',confirmado:'Matrícula confirmada',aguardando_vaga:'Aguardando vaga',em_analise:'Em análise',resolvido:'Concluído',cancelado:'Cancelado'};
@@ -16,6 +16,7 @@ export function validate(input,today=localDate()){
  text('guardian_name',3,160,'Nome do responsável');p.phone=String(p.phone||'').replace(/\D/g,'');if(!/^\d{10,11}$/.test(p.phone))throw Error('Informe telefone com DDD.');
  if(['matricula','transporte'].includes(p.service)){text('student_name',3,160,'Nome do aluno');text('address',5,500,'Endereço');}
  if(p.service==='matricula'){
+  p.request_kind=p.request_kind||'matricula';if(!['matricula','rematricula'].includes(p.request_kind))throw Error('Selecione matrícula ou rematrícula.');
   if(!GRADES[p.stage]?.includes(p.grade))throw Error('Selecione a etapa e o ano/série.');
   const b=String(p.birth_date||'');const d=new Date(b+'T12:00:00Z');if(!/^\d{4}-\d{2}-\d{2}$/.test(b)||Number.isNaN(+d)||d.toISOString().slice(0,10)!==b||b>today||Number(today.slice(0,4))-Number(b.slice(0,4))>110)throw Error('Confira a data de nascimento.');
  }
@@ -27,3 +28,4 @@ export function validate(input,today=localDate()){
 }
 export function validatePhoto(file){if(!file)return;if(!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>5242880)throw Error('A foto deve ser JPG, PNG ou WebP com até 5 MB.');}
 export function friendly(error){const m=String(error?.message||error||'Não foi possível concluir.');if(/PGRST20[25]|42P01/.test(error?.code||'')||/Could not find.*edu_|relation.*edu_.*does not exist/i.test(m))return 'O atendimento online da Educação está em preparação. Consulte a Secretaria de Educação.';if(/Invalid login credentials/i.test(m))return 'E-mail ou senha incorretos.';if(/Email not confirmed/i.test(m))return 'Confirme seu e-mail antes de entrar.';if(/Failed to fetch|network/i.test(m))return 'Não foi possível conectar. Confira a internet e tente novamente.';return m;}
+

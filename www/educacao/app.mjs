@@ -1,7 +1,7 @@
-import {SERVICES,STAGES,GRADES,STATUS,SHIFTS,esc,date,safeURL,localDate,schoolTime,validatePhoto,friendly} from './domain.mjs?v=6.53';
-import {api} from './api.mjs?v=6.53';
+import {SERVICES,STAGES,GRADES,STATUS,SHIFTS,esc,date,safeURL,localDate,schoolTime,validatePhoto,friendly} from './domain.mjs?v=6.54-integracao';
+import {api} from './api.mjs?v=6.54-integracao';
 import {mapsURL,directionsLink,schoolSummary,locationFields,bindLocationPreview,refreshLocationPreview} from './location.mjs?v=6.53';
-import {icon,banner,guide,enrollmentForm,recentRequests,metrics,schoolTable,queueItems,unavailableState} from './panels.mjs?v=6.53';
+import {icon,banner,guide,enrollmentForm,recentRequests,metrics,schoolTable,queueItems,unavailableState} from './panels.mjs?v=6.54-integracao';
 import {schoolID,schoolAccess,schoolAccessURL,scopedSchools,authenticate,accessRoute} from './access.mjs?v=6.53';
 const $=id=>document.getElementById(id),opts=(values,selected='')=>Object.entries(values).map(([v,n])=>`<option value="${esc(v)}"${v===selected?' selected':''}>${esc(n)}</option>`).join('');
 const icons={matricula:'<path d="m2 8 10-5 10 5-10 5L2 8Zm4 3v6c4 3 8 3 12 0v-6m4-3v9"/>',transporte:'<rect x="4" y="3" width="16" height="16" rx="3"/><path d="M4 11h16M7 19v3m10-3v3M8 15h.01M16 15h.01M9 3v8"/>',alimentacao:'<path d="M4 3v7m3-7v7M2 10h7M6 10v12M17 3c-4 5-4 10 0 10h3M20 3v19"/>',infraestrutura:'<path d="M4 21V4h16v17M2 21h20M8 8h1m6 0h1M8 12h1m6 0h1M10 21v-5h4v5"/>',eventos:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 2v6m10-6v6M3 11h18m-12 5h6"/>',noticias:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h8m-8 4h8m-8 3h5"/>'};
@@ -162,3 +162,4 @@ $('login').onsubmit=e=>{e.preventDefault();const form=e.currentTarget;void run(f
 $('logout').onclick=()=>{selectedSchool='';void run($('account'),async()=>{++epoch;user=null;context={central:false,admin:false,schools:[]};$('mine-list').replaceChildren();$('staff-content').replaceChildren();$('public-area').replaceChildren();workspaceUI();const r=await client.auth.signOut({scope:'local'});if(r.error)throw r.error;await identity();message('Você saiu da conta.');});};
 window.addEventListener('popstate',()=>{const value=new URLSearchParams(location.search).get('servico');service=Object.hasOwn(SERVICES,value)?value:'matricula';const route=accessRoute(location.href);workspace=route.workspace;accessMode=route.mode;selectedSchool=route.school;registering=false;authUI();navigation();void render();});
 authUI();navigation();try{const {createClient}=await import('https://esm.sh/@supabase/supabase-js@2.57.0');const config=window.MANARI_PUBLIC_CONFIG;client=createClient(config.supabaseUrl,config.supabaseAnonKey,{auth:{storageKey:'manari-esic-auth-v1',persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});svc=api(client);client.auth.onAuthStateChange((event,session)=>{if(event==='SIGNED_OUT'||event==='SIGNED_IN'&&session?.user?.id!==user?.id)setTimeout(()=>void identity(),0);});await identity();if(ready)message('Escolha um serviço para começar.');}catch(e){message(friendly(e),true);$('public-area').innerHTML=unavailable();}
+
