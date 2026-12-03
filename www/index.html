@@ -23,6 +23,8 @@
     .citizen-shortcuts{flex:1 1 220px;min-width:0}
     .citizen-shortcuts a{color:inherit;text-decoration:underline;text-underline-offset:3px;line-height:1.6}
     .citizen-shortcuts a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+    .decrees-entry{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;margin:24px auto;padding:22px;width:calc(100% - 32px);max-width:1200px;border:1px solid #cfe2d5;border-radius:16px;background:#f1f8f3;color:#143b25}
+    .decrees-entry h2{margin:0 0 6px;font-size:22px}.decrees-entry p{margin:0}.decrees-entry a{text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
   </style>
 <link rel="stylesheet" href="/visit-counter.css?v=6.49"><script defer src="/visit-counter.js?v=6.49"></script><link rel="stylesheet" href="visual-layout.css?v=6.52"><link rel="stylesheet" href="/portal-emerald.css?v=6.58"><link rel="stylesheet" href="gallery-manager.css?v=6.61"></head>
 <body class="manari-emerald manari-emerald-portal">
@@ -37,6 +39,7 @@
         <button id="scrollServicos" class="menu-link">Serviços</button>
         <button id="newsBtn" class="menu-link">Notícias</button>
         <button id="galleryBtn" class="menu-link">Galeria</button>
+        <a href="/decretos/" class="menu-link" style="text-decoration:none">Decretos</a>
       </nav>
       <div class="top-actions">
         <button id="installBtn" class="ghost-btn hidden">Instalar</button>
@@ -45,6 +48,8 @@
     </header>
 
     <main id="mainView" class="main-view" aria-live="polite"></main>
+
+    <section class="decrees-entry" aria-labelledby="decrees-entry-title"><div><h2 id="decrees-entry-title">Decretos municipais</h2><p>Consulte os atos publicados pela Prefeitura de Manari.</p></div><a class="primary-btn" href="/decretos/">Consultar decretos →</a></section>
 
     <footer class="footer">
       <div class="footer-col">
@@ -62,6 +67,7 @@
         <a href="/noticias">Notícias</a>
         <a href="/galeria.html">Galeria oficial</a>
         <a href="/transparencia/">Portal da Transparência</a>
+        <a href="/decretos/">Decretos municipais</a>
       </nav>
       <div class="footer-col footer-actions">
         <button id="mediaManagerBtn" class="footer-btn" data-nosnippet>⚙ Acesso administrativo</button>
@@ -121,7 +127,7 @@
     })();
   </script>
   <script src="app.js?v=6.34"></script>
-<script src="sidebar-menu.js?v=6.61"></script><script src="enrollment-popup.js?v=6.36"></script><script src="education-enrollment-banner.js?v=6.39"></script><script src="climate-notice.js?v=6.42"></script><script src="weather-now.js?v=6.50"></script><script src="secretariat-logos.js?v=6.48"></script><script defer src="visual-layout-model.js?v=6.64"></script><script defer src="visual-layout-runtime.js?v=6.64"></script><script defer src="visual-layout-editor.js?v=6.65"></script>
+<script src="sidebar-menu.js?v=6.66"></script><script src="enrollment-popup.js?v=6.36"></script><script src="education-enrollment-banner.js?v=6.39"></script><script src="climate-notice.js?v=6.42"></script><script src="weather-now.js?v=6.50"></script><script src="secretariat-logos.js?v=6.48"></script><script defer src="visual-layout-model.js?v=6.64"></script><script defer src="visual-layout-runtime.js?v=6.64"></script><script defer src="visual-layout-editor.js?v=6.65"></script>
 
 <script defer src="gallery-model.js?v=6.61"></script><script defer src="gallery-store.js?v=6.61"></script><script defer src="gallery-manager.js?v=6.61"></script></body>
 </html>

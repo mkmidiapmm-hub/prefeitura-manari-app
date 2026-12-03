@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#073a22">
+  <title>Decretos municipais | Prefeitura de Manari</title>
+  <meta name="description" content="Consulte os decretos municipais de Manari por número, ano ou assunto e acesse os documentos publicados.">
+  <link rel="canonical" href="https://www.manari.pe.gov.br/decretos/">
+  <link rel="icon" href="/app-icon-192.png">
+  <link rel="stylesheet" href="styles.css?v=1">
+  <script defer src="app.js?v=1"></script>
+</head>
+<body>
+  <header class="topbar"><a href="/" class="brand"><img src="/assets/prefeitura-manari-branca.png" alt="Prefeitura Municipal de Manari"></a><a href="/">Voltar ao portal</a></header>
+  <main class="wrap">
+    <nav class="breadcrumb" aria-label="Você está em"><a href="/">Início</a><span aria-hidden="true">›</span><a href="/transparencia/">Transparência</a><span aria-hidden="true">›</span><span aria-current="page">Decretos</span></nav>
+    <section class="intro"><span class="eyebrow">ATOS OFICIAIS</span><h1>Decretos municipais</h1><p>Consulte os decretos da Prefeitura de Manari e acesse os documentos publicados.</p></section>
+    <form id="filters" class="filters" role="search"><label>Buscar por número ou assunto<input id="search" type="search" placeholder="Ex.: 118/2026, feriado, recesso" autocomplete="off"></label><label>Ano<select id="year"><option value="">Todos os anos</option></select></label><button type="submit">Pesquisar</button><button type="button" class="secondary" id="refresh">Atualizar</button></form>
+    <p id="status" role="status" aria-live="polite">Carregando decretos…</p>
+    <section id="results" aria-label="Decretos publicados" aria-busy="true"></section>
+    <noscript><p>Ative o JavaScript para consultar os decretos publicados.</p></noscript>
+  </main>
+  <footer class="wrap"><strong>Prefeitura Municipal de Manari</strong><p><a href="/transparencia/">Portal da Transparência</a> · <a href="/esic/">Solicitar informação pelo e-SIC</a> · <a href="/">Voltar ao portal</a></p></footer>
+</body>
+</html>
