@@ -1,0 +1,174 @@
+{
+  "original_app_git_sha": "df95e48f02cb1b064ac7011e5065157bfd3fcbde",
+  "original_app_bytes": 3264688,
+  "assets": [
+    {
+      "path": "www/assets/embedded/9aeea892eeb8402aaf11316f238ade55148fdb17.png",
+      "sha": "9aeea892eeb8402aaf11316f238ade55148fdb17",
+      "bytes": 16950,
+      "format": "png"
+    },
+    {
+      "path": "www/assets/embedded/4cc53f0e1c48635fa2b5042cf213a886c7a16f8d.webp",
+      "sha": "4cc53f0e1c48635fa2b5042cf213a886c7a16f8d",
+      "bytes": 52858,
+      "format": "webp"
+    },
+    {
+      "path": "www/assets/embedded/35bc66b982498faf08cd562c91e2a007ef4d2874.png",
+      "sha": "35bc66b982498faf08cd562c91e2a007ef4d2874",
+      "bytes": 21473,
+      "format": "png"
+    },
+    {
+      "path": "www/assets/embedded/93137f0e595af8fad7fa98c4b0526c702216c3e4.webp",
+      "sha": "93137f0e595af8fad7fa98c4b0526c702216c3e4",
+      "bytes": 45396,
+      "format": "webp"
+    },
+    {
+      "path": "www/assets/embedded/a9fd2c142d2a07aa854199697a8a4aa3d2cd9902.png",
+      "sha": "a9fd2c142d2a07aa854199697a8a4aa3d2cd9902",
+      "bytes": 27682,
+      "format": "png"
+    },
+    {
+      "path": "www/assets/embedded/7b12ef1120b13aae210e4a324f4042daf396155a.webp",
+      "sha": "7b12ef1120b13aae210e4a324f4042daf396155a",
+      "bytes": 46432,
+      "format": "webp"
+    },
+    {
+      "path": "www/assets/embedded/352a41d797c2060d5b5236066a3bc7cfb1a78565.png",
+      "sha": "352a41d797c2060d5b5236066a3bc7cfb1a78565",
+      "bytes": 30638,
+      "format": "png"
+    },
+    {
+      "path": "www/assets/embedded/6d9fa18a52614673aadc18b5d4180a9f6f8305ca.webp",
+      "sha": "6d9fa18a52614673aadc18b5d4180a9f6f8305ca",
+      "bytes": 38080,
+      "format": "webp"
+    },
+    {
+      "path": "www/assets/embedded/8857643f3a51a362b180949c57b6b616220ccc4c.png",
+      "sha": "8857643f3a51a362b180949c57b6b616220ccc4c",
+      "bytes": 16136,
+      "format": "png"
+    },
+    {
+      "path": "www/assets/embedded/3a94c2765408dff0bd1b52460d130e18b923a9a7.webp",
+      "sha": "3a94c2765408dff0bd1b52460d130e18b923a9a7",
+      "bytes": 61778,
+      "format": "webp"
+    },
+    {
+      "path": "www/assets/embedded/d868151bf0f6a84d491526a1691799f801ed2780.png",
+      "sha": "d868151bf0f6a84d491526a1691799f801ed2780",
+      "bytes": 25706,
+      "format": "png"
+    },
+    {
+      "path": "www/assets/embedded/83d88e1d939f0567f7e8413b4df5f39c14ce7e5a.webp",
+      "sha": "83d88e1d939f0567f7e8413b4df5f39c14ce7e5a",
+      "bytes": 68444,
+      "format": "webp"
+    },
+    {
+      "path": "www/assets/embedded/50243033c3dba4e1ba7dfc9f334150456d98819f.png",
+      "sha": "50243033c3dba4e1ba7dfc9f334150456d98819f",
+      "bytes": 31980,
+      "format": "png"
+    },
+    {
+      "path": "www/assets/embedded/f22d9a71e39306cd063a667ae09ad1b040cc0be6.webp",
+      "sha": "f22d9a71e39306cd063a667ae09ad1b040cc0be6",
+      "bytes": 51570,
+      "format": "webp"
+    },
+    {
+      "path": "www/assets/embedded/135f79226ebdeea799d629b7b42b848abfeec193.png",
+      "sha": "135f79226ebdeea799d629b7b42b848abfeec193",
+      "bytes": 22699,
+      "format": "png"
+    },
+    {
+      "path": "www/assets/embedded/18d8fe4761f1c04b31e6eb13ecbac848ca89d244.webp",
+      "sha": "18d8fe4761f1c04b31e6eb13ecbac848ca89d244",
+      "bytes": 73114,
+      "format": "webp"
+    },
+    {
+      "path": "www/assets/embedded/0a5f8aaad5c0b8c2d672104ffcb6ae48d9912813.png",
+      "sha": "0a5f8aaad5c0b8c2d672104ffcb6ae48d9912813",
+      "bytes": 43218,
+      "format": "png"
+    },
+    {
+      "path": "www/assets/embedded/b95e1d95eb91ac23c3a6d7498e083ed34dc72ef9.webp",
+      "sha": "b95e1d95eb91ac23c3a6d7498e083ed34dc72ef9",
+      "bytes": 113982,
+      "format": "webp"
+    },
+    {
+      "path": "www/assets/embedded/9925019d2597b70718925dfb01797add07c5a1a6.png",
+      "sha": "9925019d2597b70718925dfb01797add07c5a1a6",
+      "bytes": 31940,
+      "format": "png"
+    },
+    {
+      "path": "www/assets/embedded/0d744ecfbec315d657ec44a028990761654b2dd6.png",
+      "sha": "0d744ecfbec315d657ec44a028990761654b2dd6",
+      "bytes": 34312,
+      "format": "png"
+    },
+    {
+      "path": "www/assets/embedded/6bb841ca48d90fd1447906b0973a5a523b5b4c20.png",
+      "sha": "6bb841ca48d90fd1447906b0973a5a523b5b4c20",
+      "bytes": 35492,
+      "format": "png"
+    },
+    {
+      "path": "www/assets/embedded/f9a6b08580d3575c98770c00b11962f4df75f301.png",
+      "sha": "f9a6b08580d3575c98770c00b11962f4df75f301",
+      "bytes": 38237,
+      "format": "png"
+    },
+    {
+      "path": "www/assets/embedded/7ea00cbc97ef0b8762d1d3de6d296100eea6a496.png",
+      "sha": "7ea00cbc97ef0b8762d1d3de6d296100eea6a496",
+      "bytes": 30252,
+      "format": "png"
+    },
+    {
+      "path": "www/assets/embedded/946f5b6c743b9d8231c9a935c89b95928d99f29f.png",
+      "sha": "946f5b6c743b9d8231c9a935c89b95928d99f29f",
+      "bytes": 31838,
+      "format": "png"
+    },
+    {
+      "path": "www/assets/embedded/585b1a5509545963556943095f3c6c81b6a83d29.png",
+      "sha": "585b1a5509545963556943095f3c6c81b6a83d29",
+      "bytes": 32155,
+      "format": "png"
+    },
+    {
+      "path": "www/assets/manari-prefeitura-portal.png",
+      "sha": "e176c21beb2cadfb76224c8b3d4f7ecac65e53db",
+      "bytes": 50692,
+      "format": "webp"
+    },
+    {
+      "path": "www/assets/embedded/3074b3e9d90e47f54ea1a5849fd295a7d19cc127.png",
+      "sha": "3074b3e9d90e47f54ea1a5849fd295a7d19cc127",
+      "bytes": 605726,
+      "format": "png"
+    },
+    {
+      "path": "www/assets/embedded/f30a31c9bc81fabd5f4393d51b472bdae9bf6c4b.png",
+      "sha": "f30a31c9bc81fabd5f4393d51b472bdae9bf6c4b",
+      "bytes": 24534,
+      "format": "png"
+    }
+  ]
+}
