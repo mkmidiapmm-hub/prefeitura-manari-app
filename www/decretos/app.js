@@ -1,5 +1,7 @@
 (() => {
   'use strict';
+  // Compatibilidade com o carregamento antigo, enquanto o service worker é atualizado.
+  document.getElementById('manari-first-paint-gate')?.remove();
   const API = 'https://dxvqiiawthxwkypvsxci.supabase.co';
   const PUBLIC_KEY = 'sb_publishable_Zno2VuYH9oev89OpttorUA_wzNb0EP6';
   const $ = id => document.getElementById(id);
