@@ -87,11 +87,11 @@ test('isolamento de cache também funciona quando o portal é hospedado em subpa
  assert.equal(intercepted,false);
 });
 
-test('comportamento anterior da página inicial permanece no service worker',async()=>{
+test('página inicial mantém scripts e cache sem esconder o conteúdo',async()=>{
  const {context,listeners}=await serviceWorker();
  const response=new Response('<html><head></head><body><main>Portal</main></body></html>',{headers:{'Content-Type':'text/html'}});
  const prepared=await context.prepareResponse({url:'https://portal.example/',mode:'navigate'},response);
- const html=await prepared.text();assert.match(html,/manari-first-paint-gate/);assert.match(html,/sidebar-menu\.js/);
+ const html=await prepared.text();assert.doesNotMatch(html,/manari-first-paint-gate|visibility:\s*hidden/);assert.match(html,/sidebar-menu\.js/);assert.match(html,/<main>Portal<\/main>/);
  let pending;
  listeners.fetch({request:{method:'GET',url:'https://portal.example/',mode:'navigate'},respondWith:promise=>pending=promise});
  assert(pending);assert.equal((await pending).status,200);
