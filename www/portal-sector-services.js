@@ -30,6 +30,7 @@
   }
   function destination(title, department, base) {
     if(department==='assistencia' && ['cras','creas'].includes(norm(title))){const url=new URL('./',base);url.hash=norm(title);return {url:url.href,action:'Conhecer atendimento',symbol:'people'};}
+    if(department==='agricultura' && norm(title)==='cadastro de rebanhos - adagro') return {url:'https://siapec3.adagro.pe.gov.br/siapec3/portaldeservicos.wsp',action:'Atualizar cadastro no SIAPEC 3',symbol:'leaf',external:true};
     if(department==='saude' && norm(title)==='e-sus') return {url:'https://esus.manari.pe.gov.br/',action:'Acessar e-SUS',symbol:'health'};
     if(department==='saude' && norm(title)==='unidades de saude (ubs)'){const url=new URL('./',base);url.hash='saude-unidades';return {url:url.href,action:'Conhecer a rede',symbol:'health'};}
     const education = {'Matrícula Escolar':['matricula','Solicitar pré-matrícula','education'],'Transporte Escolar':['transporte','Solicitar transporte','route'],'Merenda e Alimentação':['alimentacao','Cardápio e atendimento','service'],'Infraestrutura Escolar':['infraestrutura','Informar problema','building'],'Eventos Culturais':['eventos','Ver agenda e inscrições','people'],'Notícias da Prefeitura':['noticias','Acompanhar Educação','document']};
@@ -43,11 +44,12 @@
     return {url:u.href, action:match ? match[1] : 'Registrar manifestação', symbol:match ? match[2] : 'chat'};
   }
   function cards(items, department, base) {
+    if(department==='agricultura' && !items.some(([title])=>norm(title)==='cadastro de rebanhos - adagro')) items=[...items,['Cadastro de Rebanhos - ADAGRO','Atualize o cadastro do seu rebanho no SIAPEC 3. É necessário ter cadastro e senha; sem acesso, procure o escritório da ADAGRO.']];
     if(department==='saude' && !items.some(([title])=>norm(title)==='e-sus')) items=[...items,['e-SUS','Sistema e-SUS da Secretaria Municipal de Saúde']];
     return `<div class="service-grid sector-service-grid">${items.map(([title, description]) => {
       const dest = destination(title, department, base);
       if(department==='saude' && norm(title)==='unidades de saude (ubs)') title='Rede Municipal de Saúde';
-      const attributes = dest ? `href="${esc(dest.url)}" data-sector-request` : `type="button" data-service="${esc(title)}"`;
+      const attributes = dest ? `href="${esc(dest.url)}" data-sector-request${dest.external ? ' target="_blank" rel="noopener noreferrer"' : ''}` : `type="button" data-service="${esc(title)}"`;
       const tag = dest ? 'a' : 'button';
       return `<${tag} class="sector-service-tile" ${attributes} title="${esc(description)}"><span class="sector-service-icon">${icon(title, dest?.symbol)}</span><span class="sector-service-title">${esc(title)}</span><span class="sector-service-action">${esc(dest?.action || 'Consultar serviço')} <span aria-hidden="true">›</span></span></${tag}>`;
     }).join('')}</div>`;
