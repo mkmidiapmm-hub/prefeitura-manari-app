@@ -29,7 +29,27 @@
     return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths[name]}</svg>`;
   }
   function destination(title, department, base) {
-    if(department==='assistencia' && ['cras','creas'].includes(norm(title))){const url=new URL('./',base);url.hash=norm(title);return {url:url.href,action:'Conhecer atendimento',symbol:'people'};}
+    // Só publique atalhos que tenham um destino ou uma ação já implementada.
+    const direct = {
+      'IPTU':'https://www.municipioonline.com.br/pe/prefeitura/manari/contribuinte/imovel/iptu',
+      'Nota Fiscal Eletrônica':'https://www.municipioonline.com.br/pe/prefeitura/manari/contribuinte/notafiscal',
+      'Certidões':'https://www.municipioonline.com.br/pe/prefeitura/manari/contribuinte/certidao',
+      'Tributos':'https://www.municipioonline.com.br/pe/prefeitura/manari/',
+      'Emissão de Guias':'https://www.municipioonline.com.br/pe/prefeitura/manari/',
+      'Portal do Servidor':'https://www.municipioonline.com.br/pe/prefeitura/manari/servidor/login',
+      'Meu Contracheque':'https://www.municipioonline.com.br/pe/prefeitura/manari/servidor/login',
+      'Contracheque Online':'https://www.municipioonline.com.br/pe/prefeitura/manari/servidor/login',
+      'Licitações e Contratos':'https://w3d.app.br/manari/licitacoes/processos-licitatorios/',
+      'Prestação de Contas':'https://w3d.app.br/manari/prestacao-de-contas/prestacao-de-contas-anual/'
+    };
+    if(department==='saude' && title==='Medicamentos') return {url:'https://w3d.app.br/manari/saude/lista-de-medicamentos-e-como-ter-acesso/',action:'Consultar medicamentos',symbol:'health',external:true};
+    if(title==='LGPD') return {url:'https://w3d.app.br/manari/lgpd/lei-geral-de-protecao-de-dados-lgpd/',action:'Consultar informações',symbol:'document',external:true};
+    if(Object.hasOwn(direct,title)) return {url:direct[title],action:'Acessar serviço',symbol:'document',external:true};
+    if(title==='Portal da Transparência') return {url:new URL('./transparencia/',base).href,action:'Consultar informações',symbol:'document'};
+    if(title==='E-SIC') return {url:new URL('./esic/',base).href,action:'Solicitar informação',symbol:'document'};
+    if(department==='rh' && ['Notícias e Comunicados','Documentos do RH','Gestão do RH'].includes(title)) return {local:true,action:title==='Gestão do RH'?'Acessar gestão':'Consultar publicações',symbol:'document'};
+    if(department==='comunicacao' && title==='Notícias da Prefeitura') return {url:new URL('./#feed',base).href,action:'Acompanhar notícias',symbol:'document'};
+    if(department==='comunicacao' && title==='Galeria') return {url:new URL('./galeria.html',base).href,action:'Ver fotos',symbol:'document'};
     if(department==='agricultura' && norm(title)==='aplicativo siapec 3 - adagro') return {url:'https://siapec3.adagro.pe.gov.br/siapec3/portaldeservicos.wsp',action:'Baixar aplicativo',symbol:'leaf',external:true};
     if(department==='saude' && norm(title)==='e-sus') return {url:'https://esus.manari.pe.gov.br/',action:'Acessar e-SUS',symbol:'health'};
     if(department==='saude' && norm(title)==='unidades de saude (ubs)'){const url=new URL('./',base);url.hash='saude-unidades';return {url:url.href,action:'Conhecer a rede',symbol:'health'};}
@@ -46,11 +66,11 @@
   function cards(items, department, base) {
     if(department==='agricultura' && !items.some(([title])=>norm(title)==='aplicativo siapec 3 - adagro')) items=[...items,['Aplicativo SIAPEC 3 - ADAGRO','Acesse a página da ADAGRO e escolha Google Play ou iTunes para baixar o aplicativo SIAPEC 3.']];
     if(department==='saude' && !items.some(([title])=>norm(title)==='e-sus')) items=[...items,['e-SUS','Sistema e-SUS da Secretaria Municipal de Saúde']];
-    return `<div class="service-grid sector-service-grid">${items.map(([title, description]) => {
+    return `<div class="service-grid sector-service-grid">${items.filter(([title])=>destination(title,department,base)).map(([title, description]) => {
       const dest = destination(title, department, base);
       if(department==='saude' && norm(title)==='unidades de saude (ubs)') title='Rede Municipal de Saúde';
-      const attributes = dest ? `href="${esc(dest.url)}" data-sector-request${dest.external ? ' target="_blank" rel="noopener noreferrer"' : ''}` : `type="button" data-service="${esc(title)}"`;
-      const tag = dest ? 'a' : 'button';
+      const attributes = dest.local ? `type="button" data-service="${esc(title)}" data-sector-request` : `href="${esc(dest.url)}" data-sector-request${dest.external ? ' target="_blank" rel="noopener noreferrer"' : ''}`;
+      const tag = dest.local ? 'button' : 'a';
       return `<${tag} class="sector-service-tile" ${attributes} title="${esc(description)}"><span class="sector-service-icon">${icon(title, dest?.symbol)}</span><span class="sector-service-title">${esc(title)}</span><span class="sector-service-action">${esc(dest?.action || 'Consultar serviço')} <span aria-hidden="true">›</span></span></${tag}>`;
     }).join('')}</div>`;
   }

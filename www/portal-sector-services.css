@@ -1,4 +1,5 @@
 /* Somente os atalhos e as publicações das páginas setoriais. */
+[data-service][hidden],.dept-services[hidden],.deptExplore[hidden],.popular-card[hidden],.service-card[hidden]{display:none!important}
 .dept-services{container-type:inline-size}
 .dept-services .sector-service-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px}
 .sector-service-tile{box-sizing:border-box;min-width:0;min-height:122px;border:1px solid #dce5e9;border-radius:18px;background:#fff;box-shadow:0 3px 9px rgba(7,45,75,.06);padding:14px 8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;text-decoration:none;color:var(--ink,#12324b);font:inherit;cursor:pointer}

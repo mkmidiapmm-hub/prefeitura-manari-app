@@ -18,7 +18,7 @@
 // Prefeitura de Manari — modo clássico V6.0
 (() => {
   if(document.body?.classList.contains('mg-page')){document.getElementById('manari-first-paint-gate')?.remove();document.getElementById('manari-classic-gate')?.remove();return;}
-  if(window.__MANARI_CLASSIC_BOOTSTRAP__)return;window.__MANARI_CLASSIC_BOOTSTRAP__=true;const VERSION='6.61';
+  if(window.__MANARI_CLASSIC_BOOTSTRAP__)return;window.__MANARI_CLASSIC_BOOTSTRAP__=true;const VERSION='6.69';
   const reveal=()=>{document.getElementById('manari-classic-gate')?.remove();document.getElementById('manari-first-paint-gate')?.remove()};reveal();
   document.getElementById('manariSocialApp')?.remove();document.body?.classList.remove('manari-social-v2');document.querySelectorAll('#app,.app-shell,.site-shell,main').forEach(el=>el.removeAttribute('aria-hidden'));document.getElementById('manari-v4-boot-gate')?.remove();document.getElementById('manari-preboot')?.remove();
   function addCss(attr,href){if(document.querySelector(`link[${attr}]`))return;const l=document.createElement('link');l.rel='stylesheet';l.href=`${href}?v=${VERSION}`;l.setAttribute(attr,'true');document.head.appendChild(l)}
