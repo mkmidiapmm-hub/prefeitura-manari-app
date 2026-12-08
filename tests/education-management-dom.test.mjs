@@ -33,3 +33,13 @@ test('equipe escolar mantém acesso somente à unidade vinculada',{skip},async()
  const d=await fixture({central:false,admin:false,schools:[id]},'https://portal.example/educacao/?escola='+id+'#gestao'),doc=d.window.document;
  assert.equal(doc.getElementById('edu-open-management').hidden,false);assert.equal(doc.querySelector('[data-staff-tab="schools"]'),null);assert.equal(doc.querySelector('[data-staff-tab="members"]'),null);assert.equal(doc.getElementById('staff-unit').value,id);d.window.close();
 });
+test('solicitação em análise no Diário conserva a situação ao abrir o atendimento',{skip},async()=>{
+ const d=await fixture({central:true,admin:true,schools:[]}),w=d.window,doc=w.document;
+ w.fixtureService.queue=async()=>({rows:[{id:'request-test',school_id:id,service:'matricula',status:'em_analise',protocol:'TESTE-INTEGRACAO',student_name:'Solicitação de teste',school_year:2027,created_at:'2026-12-08T18:00:00Z'}],count:1});
+ w.fixtureService.slots=async()=>[];w.fixtureService.history=async()=>[];
+ doc.getElementById('edu-open-management').click();await tick();
+ doc.querySelector('[data-staff-tab="requests"]').click();await tick();
+ doc.querySelector('[data-open-request="request-test"]').click();await tick();
+ assert.equal(doc.querySelector('[data-action] select[name="status"]').value,'em_analise');
+ d.window.close();
+});
