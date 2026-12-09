@@ -1,0 +1,28 @@
+const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),cp=require('node:child_process'),vm=require('node:vm');
+test('Central de Gestão tem build independente do portal público e mantém o mesmo backend',()=>{
+ const root=path.resolve(__dirname,'..'),out=path.join(root,'dist-gestao');
+ const original=fs.readFileSync(path.join(root,'www/index.html'),'utf8');
+ cp.execFileSync(process.execPath,[path.join(root,'scripts/build-gestao.cjs')],{cwd:root});
+ const html=fs.readFileSync(path.join(out,'index.html'),'utf8');
+ assert.match(html,/Central de Gestão Municipal/);
+ assert.match(html,/noindex,nofollow/);
+ assert.doesNotMatch(html,/id="mainView"|sidebar-menu\.js|service-worker\.js|portal-editor\.js/);
+ for(const asset of [...html.matchAll(/(?:href|src)="\.\/([^"]+)"/g)])assert.ok(fs.existsSync(path.join(out,asset[1])),asset[1]);
+ const cms=fs.readFileSync(path.join(out,'portal-cms.js'),'utf8');
+ assert.match(cms,/https:\/\/www\.manari\.pe\.gov\.br\//);
+ assert.match(cms,/if\(!allowed\(module\)\)/);
+ assert.match(cms,/query=query\.in\('department'/);
+ assert.match(cms,/sectorGroups/);
+ const auth=fs.readFileSync(path.join(out,'portal-auth.js'),'utf8');
+ assert.match(auth,/await window\.ManariSectorCMS\.open\(\)/);
+ assert.match(auth,/admin_create_portal_invite/);
+ assert.match(auth,/data-review-requests/);
+ assert.match(auth,/if\(!await acceptInviteIfPresent\(\)\)open\(\)/);
+ const cfg={window:{}};vm.createContext(cfg);
+ vm.runInContext(fs.readFileSync(path.join(out,'portal-runtime.js'),'utf8'),cfg);
+ vm.runInContext(fs.readFileSync(path.join(out,'management-config.js'),'utf8'),cfg);
+ assert.equal(cfg.window.MANARI_CONFIG.supabaseUrl,cfg.window.MANARI_PUBLIC_CONFIG.supabaseUrl);
+ assert.equal(cfg.window.MANARI_CONFIG.supabaseAnonKey,cfg.window.MANARI_PUBLIC_CONFIG.supabaseAnonKey);
+ assert.equal(fs.readFileSync(path.join(root,'www/index.html'),'utf8'),original);
+ assert.match(fs.readFileSync(path.join(out,'_headers'),'utf8'),/X-Frame-Options: DENY/);
+});
