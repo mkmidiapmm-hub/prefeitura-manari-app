@@ -29,7 +29,7 @@
  function publicFields(r,meta,summary){
   const local=r.source==='central';
   const last=date(local?summary?.last:meta?.source_updated_on);
-  const years=[...new Set((local?summary?.years:meta?.available_years||[]||[]||[]||[])||[])].map(year).filter(Boolean).sort();
+  const years=[...new Set((local?summary?.years:meta?.available_years)||[])].map(year).filter(Boolean).sort();
   return {last,years,how:instructions(r,meta)};
  }
  const api={year,date,recordYears,summarize,getRows,published,instructions,publicFields};
