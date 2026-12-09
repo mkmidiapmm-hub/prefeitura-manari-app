@@ -15,8 +15,7 @@
       "export": "Não se aplica",
       "filters": "Não se aplica"
     },
-    "secondary": [],
-    "notes": "Fonte indicada para consulta. Conteúdo, atualidade e histórico sujeitos a conferência."
+    "secondary": []
   },
   {
     "id": "1.2",
@@ -34,8 +33,7 @@
       "export": "Não se aplica",
       "filters": "Não se aplica"
     },
-    "secondary": [],
-    "notes": "Fonte indicada para consulta. Conteúdo, atualidade e histórico sujeitos a conferência."
+    "secondary": []
   },
   {
     "id": "1.3",
@@ -53,8 +51,7 @@
       "export": "Não se aplica",
       "filters": "Não se aplica"
     },
-    "secondary": [],
-    "notes": "Fonte indicada para consulta. Conteúdo, atualidade e histórico sujeitos a conferência."
+    "secondary": []
   },
   {
     "id": "1.4",
@@ -72,8 +69,7 @@
       "export": "Não se aplica",
       "filters": "Não se aplica"
     },
-    "secondary": [],
-    "notes": "Fonte indicada para consulta. Conteúdo, atualidade e histórico sujeitos a conferência."
+    "secondary": []
   },
   {
     "id": "2.1",
@@ -91,8 +87,7 @@
       "export": "Não se aplica",
       "filters": "Não se aplica"
     },
-    "secondary": [],
-    "notes": "Consulta específica ainda não vinculada. Informação oficial não localizada neste mapa; solicitar ao setor responsável. O e-SIC é canal de solicitação, não evidência de publicação."
+    "secondary": []
   },
   {
     "id": "2.2",
@@ -110,8 +105,7 @@
       "export": "Não se aplica",
       "filters": "Não se aplica"
     },
-    "secondary": [],
-    "notes": "Consulta específica ainda não vinculada. Informação oficial não localizada neste mapa; solicitar ao setor responsável. O e-SIC é canal de solicitação, não evidência de publicação."
+    "secondary": []
   },
   {
     "id": "2.3",
@@ -129,8 +123,7 @@
       "export": "Não se aplica",
       "filters": "Não se aplica"
     },
-    "secondary": [],
-    "notes": "Consulta específica ainda não vinculada. Informação oficial não localizada neste mapa; solicitar ao setor responsável. O e-SIC é canal de solicitação, não evidência de publicação."
+    "secondary": []
   },
   {
     "id": "2.4",
@@ -148,8 +141,7 @@
       "export": "Não se aplica",
       "filters": "Não se aplica"
     },
-    "secondary": [],
-    "notes": "Consulta específica ainda não vinculada. Informação oficial não localizada neste mapa; solicitar ao setor responsável. O e-SIC é canal de solicitação, não evidência de publicação."
+    "secondary": []
   },
   {
     "id": "2.5",
@@ -167,8 +159,7 @@
       "export": "Não se aplica",
       "filters": "Não se aplica"
     },
-    "secondary": [],
-    "notes": "Consulta específica ainda não vinculada. Informação oficial não localizada neste mapa; solicitar ao setor responsável. O e-SIC é canal de solicitação, não evidência de publicação."
+    "secondary": []
   },
   {
     "id": "2.6",
@@ -199,8 +190,7 @@
         "url": "/decretos/",
         "label": "Decretos municipais"
       }
-    ],
-    "notes": "Consulta de referência reúne documentos complementares. Conteúdo, atualidade, histórico e abrangência devem ser conferidos."
+    ]
   },
   {
     "id": "2.7",
@@ -218,8 +208,7 @@
       "export": "Não se aplica",
       "filters": "Não se aplica"
     },
-    "secondary": [],
-    "notes": "Fonte indicada para consulta. Conteúdo, atualidade e histórico sujeitos a conferência."
+    "secondary": []
   },
   {
     "id": "2.8",
@@ -237,8 +226,7 @@
       "export": "Não se aplica",
       "filters": "Não se aplica"
     },
-    "secondary": [],
-    "notes": "Consulta específica ainda não vinculada. Informação oficial não localizada neste mapa; solicitar ao setor responsável. O e-SIC é canal de solicitação, não evidência de publicação."
+    "secondary": []
   },
   {
     "id": "2.9",
@@ -256,8 +244,7 @@
       "export": "Não se aplica",
       "filters": "Não se aplica"
     },
-    "secondary": [],
-    "notes": "Atenção: abrir o Radar não comprova a existência de botão visível no site institucional."
+    "secondary": []
   },
   {
     "id": "3.1",
@@ -275,8 +262,7 @@
       "export": "",
       "filters": ""
     },
-    "secondary": [],
-    "notes": "Atenção: a série histórica foi apontada como insuficiente na avaliação PNTP 2026 informada pela equipe municipal. Conferir os exercícios exigidos e completar o histórico."
+    "secondary": []
   },
   {
     "id": "3.2",
@@ -294,8 +280,7 @@
       "export": "",
       "filters": ""
     },
-    "secondary": [],
-    "notes": "Atenção: a série histórica foi apontada como insuficiente na avaliação PNTP 2026 informada pela equipe municipal. Conferir os exercícios exigidos e completar o histórico."
+    "secondary": []
   },
   {
     "id": "3.3",
@@ -313,8 +298,7 @@
       "export": "",
       "filters": ""
     },
-    "secondary": [],
-    "notes": "Publicação oficial ainda não confirmada nesta consulta. Se não houver registros, solicite atualização ao setor; ausência de dados não significa inexistência de fatos."
+    "secondary": []
   },
   {
     "id": "4.1",
@@ -332,8 +316,7 @@
       "export": "",
       "filters": ""
     },
-    "secondary": [],
-    "notes": "Atenção: a série histórica foi apontada como insuficiente na avaliação PNTP 2026 informada pela equipe municipal. Conferir os exercícios exigidos e completar o histórico."
+    "secondary": []
   },
   {
     "id": "4.2",
@@ -351,8 +334,7 @@
       "export": "",
       "filters": ""
     },
-    "secondary": [],
-    "notes": "Atenção: a série histórica foi apontada como insuficiente na avaliação PNTP 2026 informada pela equipe municipal. Conferir os exercícios exigidos e completar o histórico."
+    "secondary": []
   },
   {
     "id": "4.3",
@@ -370,8 +352,7 @@
       "export": "",
       "filters": ""
     },
-    "secondary": [],
-    "notes": "Atenção: a série histórica foi apontada como insuficiente na avaliação PNTP 2026 informada pela equipe municipal. Conferir os exercícios exigidos e completar o histórico."
+    "secondary": []
   },
   {
     "id": "5.1",
@@ -389,8 +370,7 @@
       "export": "",
       "filters": ""
     },
-    "secondary": [],
-    "notes": "Fonte indicada para consulta. Conteúdo, atualidade e histórico sujeitos a conferência."
+    "secondary": []
   },
   {
     "id": "5.2",
@@ -408,8 +388,7 @@
       "export": "",
       "filters": ""
     },
-    "secondary": [],
-    "notes": "Fonte indicada para consulta. Conteúdo, atualidade e histórico sujeitos a conferência."
+    "secondary": []
   },
   {
     "id": "5.3",
@@ -427,8 +406,7 @@
       "export": "",
       "filters": ""
     },
-    "secondary": [],
-    "notes": "Fonte indicada para consulta. Conteúdo, atualidade e histórico sujeitos a conferência."
+    "secondary": []
   },
   {
     "id": "6.1",
@@ -446,8 +424,7 @@
       "export": "",
       "filters": ""
     },
-    "secondary": [],
-    "notes": "Fonte indicada para consulta. Conteúdo, atualidade e histórico sujeitos a conferência."
+    "secondary": []
   },
   {
     "id": "6.2",
@@ -465,8 +442,7 @@
       "export": "",
       "filters": ""
     },
-    "secondary": [],
-    "notes": "Fonte indicada para consulta. Conteúdo, atualidade e histórico sujeitos a conferência."
+    "secondary": []
   },
   {
     "id": "6.3",
@@ -484,8 +460,7 @@
       "export": "Não se aplica",
       "filters": "Não se aplica"
     },
-    "secondary": [],
-    "notes": "Fonte indicada para consulta. Conteúdo, atualidade e histórico sujeitos a conferência."
+    "secondary": []
   },
   {
     "id": "6.4",
@@ -503,8 +478,7 @@
       "export": "",
       "filters": ""
     },
-    "secondary": [],
-    "notes": "Fonte indicada para consulta. Conteúdo, atualidade e histórico sujeitos a conferência."
+    "secondary": []
   },
   {
     "id": "6.5",
@@ -522,8 +496,7 @@
       "export": "",
       "filters": ""
     },
-    "secondary": [],
-    "notes": "Fonte indicada para consulta. Conteúdo, atualidade e histórico sujeitos a conferência."
+    "secondary": []
   },
   {
     "id": "6.6",
@@ -541,8 +514,7 @@
       "export": "Não se aplica",
       "filters": ""
     },
-    "secondary": [],
-    "notes": "Fonte indicada para consulta. Conteúdo, atualidade e histórico sujeitos a conferência."
+    "secondary": []
   },
   {
     "id": "6.7",
@@ -560,8 +532,7 @@
       "export": "Não se aplica",
       "filters": ""
     },
-    "secondary": [],
-    "notes": "Publicação oficial ainda não confirmada nesta consulta. Se não houver registros, solicite atualização ao setor; ausência de dados não significa inexistência de fatos."
+    "secondary": []
   },
   {
     "id": "7.1",
@@ -579,8 +550,7 @@
       "export": "",
       "filters": ""
     },
-    "secondary": [],
-    "notes": "Fonte indicada para consulta. Conteúdo, atualidade e histórico sujeitos a conferência."
+    "secondary": []
   },
   {
     "id": "7.2",
@@ -598,8 +568,7 @@
       "export": "Não se aplica",
       "filters": ""
     },
-    "secondary": [],
-    "notes": "Fonte indicada para consulta. Conteúdo, atualidade e histórico sujeitos a conferência."
+    "secondary": []
   },
   {
     "id": "8.1",
@@ -617,8 +586,7 @@
       "export": "",
       "filters": ""
     },
-    "secondary": [],
-    "notes": "Fonte indicada para consulta. Conteúdo, atualidade e histórico sujeitos a conferência."
+    "secondary": []
   },
   {
     "id": "8.2",
@@ -636,8 +604,7 @@
       "export": "Não se aplica",
       "filters": ""
     },
-    "secondary": [],
-    "notes": "Fonte indicada para consulta. Conteúdo, atualidade e histórico sujeitos a conferência."
+    "secondary": []
   },
   {
     "id": "8.3",
@@ -655,8 +622,7 @@
       "export": "Não se aplica",
       "filters": ""
     },
-    "secondary": [],
-    "notes": "Fonte indicada para consulta. Conteúdo, atualidade e histórico sujeitos a conferência."
+    "secondary": []
   },
   {
     "id": "8.4",
@@ -683,8 +649,7 @@
         "url": "https://w3d.app.br/manari/licitacoes/inexibilidade/",
         "label": "Inexigibilidade"
       }
-    ],
-    "notes": "Consulta de referência reúne documentos complementares. Conteúdo, atualidade, histórico e abrangência devem ser conferidos."
+    ]
   },
   {
     "id": "8.5",
@@ -702,8 +667,7 @@
       "export": "Não se aplica",
       "filters": ""
     },
-    "secondary": [],
-    "notes": "Fonte indicada para consulta. Conteúdo, atualidade e histórico sujeitos a conferência."
+    "secondary": []
   },
   {
     "id": "8.6",
@@ -721,8 +685,7 @@
       "export": "Não se aplica",
       "filters": "Não se aplica"
     },
-    "secondary": [],
-    "notes": "Fonte indicada para consulta. Conteúdo, atualidade e histórico sujeitos a conferência."
+    "secondary": []
   },
   {
     "id": "8.7",
@@ -740,8 +703,7 @@
       "export": "",
       "filters": ""
     },
-    "secondary": [],
-    "notes": "Publicação oficial ainda não confirmada nesta consulta. Se não houver registros, solicite atualização ao setor; ausência de dados não significa inexistência de fatos."
+    "secondary": []
   },
   {
     "id": "9.1",
@@ -759,8 +721,7 @@
       "export": "",
       "filters": ""
     },
-    "secondary": [],
-    "notes": "Fonte indicada para consulta. Conteúdo, atualidade e histórico sujeitos a conferência."
+    "secondary": []
   },
   {
     "id": "9.2",
@@ -791,8 +752,7 @@
         "url": "https://w3d.app.br/manari/contratos/termo-de-prorrogacao-de-contratos/",
         "label": "Termo de prorrogação de contratos"
       }
-    ],
-    "notes": "Consulta de referência reúne documentos complementares. Conteúdo, atualidade, histórico e abrangência devem ser conferidos."
+    ]
   },
   {
     "id": "9.3",
@@ -810,8 +770,7 @@
       "export": "",
       "filters": ""
     },
-    "secondary": [],
-    "notes": "Fonte indicada para consulta. Conteúdo, atualidade e histórico sujeitos a conferência."
+    "secondary": []
   },
   {
     "id": "9.4",
@@ -829,8 +788,7 @@
       "export": "",
       "filters": ""
     },
-    "secondary": [],
-    "notes": "Publicação oficial ainda não confirmada nesta consulta. Se não houver registros, solicite atualização ao setor; ausência de dados não significa inexistência de fatos."
+    "secondary": []
   },
   {
     "id": "10.1",
@@ -848,8 +806,7 @@
       "export": "",
       "filters": ""
     },
-    "secondary": [],
-    "notes": "Publicação oficial ainda não confirmada nesta consulta. Se não houver registros, solicite atualização ao setor; ausência de dados não significa inexistência de fatos."
+    "secondary": []
   },
   {
     "id": "10.2",
@@ -867,8 +824,7 @@
       "export": "",
       "filters": "Não se aplica"
     },
-    "secondary": [],
-    "notes": "Publicação oficial ainda não confirmada nesta consulta. Se não houver registros, solicite atualização ao setor; ausência de dados não significa inexistência de fatos."
+    "secondary": []
   },
   {
     "id": "10.3",
@@ -886,8 +842,7 @@
       "export": "",
       "filters": "Não se aplica"
     },
-    "secondary": [],
-    "notes": "Publicação oficial ainda não confirmada nesta consulta. Se não houver registros, solicite atualização ao setor; ausência de dados não significa inexistência de fatos."
+    "secondary": []
   },
   {
     "id": "10.4",
@@ -905,8 +860,7 @@
       "export": "",
       "filters": ""
     },
-    "secondary": [],
-    "notes": "Publicação oficial ainda não confirmada nesta consulta. Se não houver registros, solicite atualização ao setor; ausência de dados não significa inexistência de fatos."
+    "secondary": []
   },
   {
     "id": "11.1",
@@ -924,8 +878,7 @@
       "export": "Não se aplica",
       "filters": ""
     },
-    "secondary": [],
-    "notes": "Fonte indicada para consulta. Conteúdo, atualidade e histórico sujeitos a conferência."
+    "secondary": []
   },
   {
     "id": "11.2",
@@ -943,8 +896,7 @@
       "export": "Não se aplica",
       "filters": ""
     },
-    "secondary": [],
-    "notes": "Fonte indicada para consulta. Conteúdo, atualidade e histórico sujeitos a conferência."
+    "secondary": []
   },
   {
     "id": "11.3",
@@ -962,8 +914,7 @@
       "export": "Não se aplica",
       "filters": "Não se aplica"
     },
-    "secondary": [],
-    "notes": "Fonte indicada para consulta. Conteúdo, atualidade e histórico sujeitos a conferência."
+    "secondary": []
   },
   {
     "id": "11.4",
@@ -981,8 +932,7 @@
       "export": "Não se aplica",
       "filters": "Não se aplica"
     },
-    "secondary": [],
-    "notes": "Fonte indicada para consulta. Conteúdo, atualidade e histórico sujeitos a conferência."
+    "secondary": []
   },
   {
     "id": "11.5",
@@ -1000,8 +950,7 @@
       "export": "Não se aplica",
       "filters": ""
     },
-    "secondary": [],
-    "notes": "Atenção: a série histórica foi apontada como insuficiente na avaliação PNTP 2026 informada pela equipe municipal. Conferir os exercícios exigidos e completar o histórico."
+    "secondary": []
   },
   {
     "id": "11.6",
@@ -1019,8 +968,7 @@
       "export": "Não se aplica",
       "filters": ""
     },
-    "secondary": [],
-    "notes": "Atenção: atualidade e série histórica do RREO foram apontadas como pendentes na avaliação PNTP 2026 informada pela equipe municipal. Conferir os períodos e relatórios exigidos."
+    "secondary": []
   },
   {
     "id": "11.7",
@@ -1038,8 +986,7 @@
       "export": "Não se aplica",
       "filters": "Não se aplica"
     },
-    "secondary": [],
-    "notes": "Fonte indicada para consulta. Conteúdo, atualidade e histórico sujeitos a conferência."
+    "secondary": []
   },
   {
     "id": "11.8",
@@ -1057,8 +1004,7 @@
       "export": "Não se aplica",
       "filters": "Não se aplica"
     },
-    "secondary": [],
-    "notes": "Atenção: a lei e seus anexos não foram localizados na avaliação PNTP 2026 informada pela equipe municipal. A existência de documentos antigos não substitui a legislação vigente; consultar o acervo e cobrar a publicação da versão vigente."
+    "secondary": []
   },
   {
     "id": "11.9",
@@ -1076,8 +1022,7 @@
       "export": "Não se aplica",
       "filters": "Não se aplica"
     },
-    "secondary": [],
-    "notes": "Atenção: a lei e seus anexos não foram localizados na avaliação PNTP 2026 informada pela equipe municipal. A existência de documentos antigos não substitui a legislação vigente; consultar o acervo e cobrar a publicação da versão vigente."
+    "secondary": []
   },
   {
     "id": "11.10",
@@ -1095,8 +1040,7 @@
       "export": "Não se aplica",
       "filters": "Não se aplica"
     },
-    "secondary": [],
-    "notes": "Atenção: a lei e seus anexos não foram localizados na avaliação PNTP 2026 informada pela equipe municipal. A existência de documentos antigos não substitui a legislação vigente; consultar o acervo e cobrar a publicação da versão vigente."
+    "secondary": []
   },
   {
     "id": "12.1",
@@ -1114,8 +1058,7 @@
       "export": "Não se aplica",
       "filters": "Não se aplica"
     },
-    "secondary": [],
-    "notes": "Consulta específica ainda não vinculada. A identificação atual do SIC depende de confirmação oficial. O canal de pedidos existente não comprova o atendimento deste critério."
+    "secondary": []
   },
   {
     "id": "12.2",
@@ -1133,8 +1076,7 @@
       "export": "Não se aplica",
       "filters": "Não se aplica"
     },
-    "secondary": [],
-    "notes": "Consulta específica ainda não vinculada. Endereço, telefone, e-mail e horário do SIC devem ser confirmados e publicados. O canal de pedidos não substitui esses dados."
+    "secondary": []
   },
   {
     "id": "12.3",
@@ -1152,8 +1094,7 @@
       "export": "Não se aplica",
       "filters": "Não se aplica"
     },
-    "secondary": [],
-    "notes": "Fonte indicada para consulta. Conteúdo, atualidade e histórico sujeitos a conferência."
+    "secondary": []
   },
   {
     "id": "12.4",
@@ -1171,8 +1112,7 @@
       "export": "Não se aplica",
       "filters": "Não se aplica"
     },
-    "secondary": [],
-    "notes": "Fonte indicada para consulta. Conteúdo, atualidade e histórico sujeitos a conferência."
+    "secondary": []
   },
   {
     "id": "12.5",
@@ -1190,8 +1130,7 @@
       "export": "Não se aplica",
       "filters": "Não se aplica"
     },
-    "secondary": [],
-    "notes": "Fonte indicada para consulta. Conteúdo, atualidade e histórico sujeitos a conferência."
+    "secondary": []
   },
   {
     "id": "12.6",
@@ -1209,8 +1148,7 @@
       "export": "Não se aplica",
       "filters": "Não se aplica"
     },
-    "secondary": [],
-    "notes": "Consulta específica ainda não vinculada. Prazos, autoridades recursais e procedimento local aguardam confirmação. O canal de pedidos não substitui a regulamentação."
+    "secondary": []
   },
   {
     "id": "12.7",
@@ -1228,8 +1166,7 @@
       "export": "",
       "filters": ""
     },
-    "secondary": [],
-    "notes": "Publicação oficial ainda não confirmada nesta consulta. Se não houver registros, solicite atualização ao setor; ausência de dados não significa inexistência de fatos."
+    "secondary": []
   },
   {
     "id": "12.8",
@@ -1247,8 +1184,7 @@
       "export": "",
       "filters": ""
     },
-    "secondary": [],
-    "notes": "Publicação oficial ainda não confirmada nesta consulta. Se não houver registros, solicite atualização ao setor; ausência de dados não significa inexistência de fatos."
+    "secondary": []
   },
   {
     "id": "12.9",
@@ -1266,8 +1202,7 @@
       "export": "",
       "filters": ""
     },
-    "secondary": [],
-    "notes": "Publicação oficial ainda não confirmada nesta consulta. Se não houver registros, solicite atualização ao setor; ausência de dados não significa inexistência de fatos."
+    "secondary": []
   },
   {
     "id": "13.1",
@@ -1294,8 +1229,7 @@
         "url": "/transparencia/",
         "label": "Transparência"
       }
-    ],
-    "notes": "Consulta de referência reúne documentos complementares. Conteúdo, atualidade, histórico e abrangência devem ser conferidos."
+    ]
   },
   {
     "id": "13.2",
@@ -1313,8 +1247,7 @@
       "export": "Não se aplica",
       "filters": "Não se aplica"
     },
-    "secondary": [],
-    "notes": "Fonte indicada para consulta. Conteúdo, atualidade e histórico sujeitos a conferência."
+    "secondary": []
   },
   {
     "id": "13.3",
@@ -1341,8 +1274,7 @@
         "url": "/transparencia/",
         "label": "Transparência"
       }
-    ],
-    "notes": "Consulta de referência reúne documentos complementares. Conteúdo, atualidade, histórico e abrangência devem ser conferidos."
+    ]
   },
   {
     "id": "13.4",
@@ -1369,8 +1301,7 @@
         "url": "/transparencia/",
         "label": "Transparência"
       }
-    ],
-    "notes": "Consulta de referência reúne documentos complementares. Conteúdo, atualidade, histórico e abrangência devem ser conferidos."
+    ]
   },
   {
     "id": "13.5",
@@ -1388,8 +1319,7 @@
       "export": "Não se aplica",
       "filters": "Não se aplica"
     },
-    "secondary": [],
-    "notes": "Atenção: este mapa de critérios não comprova a existência de um mapa completo do site institucional."
+    "secondary": []
   },
   {
     "id": "14.1",
@@ -1407,8 +1337,7 @@
       "export": "Não se aplica",
       "filters": "Não se aplica"
     },
-    "secondary": [],
-    "notes": "Consulta específica ainda não vinculada. Endereço, telefone e horário da Ouvidoria devem ser confirmados. O canal de pedidos não comprova atendimento presencial."
+    "secondary": []
   },
   {
     "id": "14.2",
@@ -1426,8 +1355,7 @@
       "export": "Não se aplica",
       "filters": "Não se aplica"
     },
-    "secondary": [],
-    "notes": "Fonte indicada para consulta. Conteúdo, atualidade e histórico sujeitos a conferência."
+    "secondary": []
   },
   {
     "id": "14.3",
@@ -1445,8 +1373,7 @@
       "export": "Não se aplica",
       "filters": "Não se aplica"
     },
-    "secondary": [],
-    "notes": "Publicação oficial ainda não confirmada nesta consulta. Se não houver registros, solicite atualização ao setor; ausência de dados não significa inexistência de fatos."
+    "secondary": []
   },
   {
     "id": "15.1",
@@ -1464,8 +1391,7 @@
       "export": "Não se aplica",
       "filters": "Não se aplica"
     },
-    "secondary": [],
-    "notes": "Fonte indicada para consulta. Conteúdo, atualidade e histórico sujeitos a conferência."
+    "secondary": []
   },
   {
     "id": "15.2",
@@ -1483,8 +1409,7 @@
       "export": "Não se aplica",
       "filters": "Não se aplica"
     },
-    "secondary": [],
-    "notes": "Fonte indicada para consulta. Conteúdo, atualidade e histórico sujeitos a conferência."
+    "secondary": []
   },
   {
     "id": "15.3",
@@ -1515,8 +1440,7 @@
         "url": "/ouvidoria/",
         "label": "Ouvidoria"
       }
-    ],
-    "notes": "Consulta de referência reúne documentos complementares. Conteúdo, atualidade, histórico e abrangência devem ser conferidos."
+    ]
   },
   {
     "id": "15.4",
@@ -1534,8 +1458,7 @@
       "export": "Não se aplica",
       "filters": "Não se aplica"
     },
-    "secondary": [],
-    "notes": "Publicação oficial ainda não confirmada nesta consulta. Se não houver registros, solicite atualização ao setor; ausência de dados não significa inexistência de fatos."
+    "secondary": []
   },
   {
     "id": "15.5",
@@ -1553,8 +1476,7 @@
       "export": "Não se aplica",
       "filters": "Não se aplica"
     },
-    "secondary": [],
-    "notes": "Publicação oficial ainda não confirmada nesta consulta. Se não houver registros, solicite atualização ao setor; ausência de dados não significa inexistência de fatos."
+    "secondary": []
   },
   {
     "id": "15.6",
@@ -1572,8 +1494,7 @@
       "export": "Não se aplica",
       "filters": "Não se aplica"
     },
-    "secondary": [],
-    "notes": "Publicação oficial ainda não confirmada nesta consulta. Se não houver registros, solicite atualização ao setor; ausência de dados não significa inexistência de fatos."
+    "secondary": []
   },
   {
     "id": "16.1",
@@ -1591,8 +1512,7 @@
       "export": "Não se aplica",
       "filters": "Não se aplica"
     },
-    "secondary": [],
-    "notes": "Publicação oficial ainda não confirmada nesta consulta. Se não houver registros, solicite atualização ao setor; ausência de dados não significa inexistência de fatos."
+    "secondary": []
   },
   {
     "id": "16.2",
@@ -1610,8 +1530,7 @@
       "export": "",
       "filters": ""
     },
-    "secondary": [],
-    "notes": "Publicação oficial ainda não confirmada nesta consulta. Se não houver registros, solicite atualização ao setor; ausência de dados não significa inexistência de fatos."
+    "secondary": []
   },
   {
     "id": "16.3",
@@ -1629,8 +1548,7 @@
       "export": "",
       "filters": ""
     },
-    "secondary": [],
-    "notes": "Publicação oficial ainda não confirmada nesta consulta. Se não houver registros, solicite atualização ao setor; ausência de dados não significa inexistência de fatos."
+    "secondary": []
   },
   {
     "id": "16.4",
@@ -1648,8 +1566,7 @@
       "export": "",
       "filters": ""
     },
-    "secondary": [],
-    "notes": "Consulta específica ainda não vinculada. Informação oficial não localizada neste mapa; solicitar ao setor responsável. O e-SIC é canal de solicitação, não evidência de publicação."
+    "secondary": []
   },
   {
     "id": "17.1",
@@ -1667,8 +1584,7 @@
       "export": "",
       "filters": ""
     },
-    "secondary": [],
-    "notes": "Publicação oficial ainda não confirmada nesta consulta. Se não houver registros, solicite atualização ao setor; ausência de dados não significa inexistência de fatos."
+    "secondary": []
   },
   {
     "id": "17.2",
@@ -1686,8 +1602,7 @@
       "export": "",
       "filters": ""
     },
-    "secondary": [],
-    "notes": "Publicação oficial ainda não confirmada nesta consulta. Se não houver registros, solicite atualização ao setor; ausência de dados não significa inexistência de fatos."
+    "secondary": []
   },
   {
     "id": "17.3",
@@ -1714,8 +1629,7 @@
         "url": "/transparencia/consultas/emendas-pix/",
         "label": "Execução de emendas Pix"
       }
-    ],
-    "notes": "Consulta de referência reúne documentos complementares. Conteúdo, atualidade, histórico e abrangência devem ser conferidos."
+    ]
   },
   {
     "id": "18.1",
@@ -1746,8 +1660,7 @@
         "url": "https://w3d.app.br/manari/saude/relatorio-de-gestao-anual-de-saude/",
         "label": "Relatório de gestão anual de saúde"
       }
-    ],
-    "notes": "Consulta de referência reúne documentos complementares. Conteúdo, atualidade, histórico e abrangência devem ser conferidos."
+    ]
   },
   {
     "id": "18.2",
@@ -1774,8 +1687,7 @@
         "url": "https://w3d.app.br/manari/saude/escala-dos-profissionais-de-saude/",
         "label": "Escala dos profissionais de saúde"
       }
-    ],
-    "notes": "Consulta de referência reúne documentos complementares. Conteúdo, atualidade, histórico e abrangência devem ser conferidos."
+    ]
   },
   {
     "id": "18.3",
@@ -1793,8 +1705,7 @@
       "export": "Não se aplica",
       "filters": "Não se aplica"
     },
-    "secondary": [],
-    "notes": "Publicação oficial ainda não confirmada nesta consulta. Se não houver registros, solicite atualização ao setor; ausência de dados não significa inexistência de fatos."
+    "secondary": []
   },
   {
     "id": "18.4",
@@ -1812,8 +1723,7 @@
       "export": "Não se aplica",
       "filters": ""
     },
-    "secondary": [],
-    "notes": "Fonte indicada para consulta. Conteúdo, atualidade e histórico sujeitos a conferência."
+    "secondary": []
   },
   {
     "id": "18.5",
@@ -1831,8 +1741,7 @@
       "export": "Não se aplica",
       "filters": ""
     },
-    "secondary": [],
-    "notes": "Publicação oficial ainda não confirmada nesta consulta. Se não houver registros, solicite atualização ao setor; ausência de dados não significa inexistência de fatos."
+    "secondary": []
   },
   {
     "id": "18.6",
@@ -1850,8 +1759,7 @@
       "export": "Não se aplica",
       "filters": "Não se aplica"
     },
-    "secondary": [],
-    "notes": "Consulta específica ainda não vinculada. Informação oficial não localizada neste mapa; solicitar ao setor responsável. O e-SIC é canal de solicitação, não evidência de publicação."
+    "secondary": []
   },
   {
     "id": "19.1",
@@ -1869,8 +1777,7 @@
       "export": "Não se aplica",
       "filters": ""
     },
-    "secondary": [],
-    "notes": "Fonte indicada para consulta. Conteúdo, atualidade e histórico sujeitos a conferência."
+    "secondary": []
   },
   {
     "id": "19.2",
@@ -1893,8 +1800,7 @@
         "url": "https://w3d.app.br/manari/educacao/creches-municipais-e-lista-de-espera/",
         "label": "Creches municipais e lista de espera"
       }
-    ],
-    "notes": "Fonte indicada para consulta. Conteúdo, atualidade e histórico sujeitos a conferência."
+    ]
   },
   {
     "id": "19.3",
@@ -1921,8 +1827,7 @@
         "url": "https://w3d.app.br/manari/conselho-de-acompanhamento-e-controle-social-do-fundeb/",
         "label": "Conselho de acompanhamento e controle social do Fundeb"
       }
-    ],
-    "notes": "Consulta de referência reúne documentos complementares. Conteúdo, atualidade, histórico e abrangência devem ser conferidos."
+    ]
   },
   {
     "id": "19.4",
@@ -1940,7 +1845,6 @@
       "export": "Não se aplica",
       "filters": "Não se aplica"
     },
-    "secondary": [],
-    "notes": "Consulta específica ainda não vinculada. Informação oficial não localizada neste mapa; solicitar ao setor responsável. O e-SIC é canal de solicitação, não evidência de publicação."
+    "secondary": []
   }
 ];if(typeof module!=='undefined'&&module.exports)module.exports=registry;else root.ManariAuditorRegistry=registry;})(typeof window!=='undefined'?window:globalThis);
