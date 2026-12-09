@@ -2,10 +2,10 @@ const {test}=require('node:test'),assert=require('node:assert/strict'),fs=requir
 const config=require('../scripts/gestao-modulos-proprios.json'),C=require('../www/transparency-catalog.js');
 const expected=Object.values(config).flat();
 const root=path.resolve(__dirname,'..');
-test('a configuração contém exatamente os 25 módulos solicitados, com 81 módulos ativos de referência',()=>{
- assert.equal(expected.length,25);assert.equal(new Set(expected).size,25);assert.equal(Object.keys(config).length,10);
+test('a configuração contém exatamente os 28 módulos solicitados, com 81 módulos ativos de referência',()=>{
+ assert.equal(expected.length,28);assert.equal(new Set(expected).size,28);assert.equal(Object.keys(config).length,10);
  const schemas=[...C.modules,{module:'transporte_escolar',department_code:'educacao',active:true},{module:'ouvidoria_relatorios',department_code:'ouvidoria',active:true}];
- assert.equal(schemas.length,81);assert.equal(schemas.filter(m=>!expected.includes(m.module)).length,56);
+ assert.equal(schemas.length,81);assert.equal(schemas.filter(m=>!expected.includes(m.module)).length,53);
  for(const [dep,modules] of Object.entries(config))for(const module of modules)assert.ok(schemas.some(m=>m.module===module&&m.department_code===dep),module);
  assert.ok(!expected.includes('pagamentos'));assert.ok(expected.includes('ordem_pagamentos'));assert.ok(expected.includes('emendas'));assert.ok(!expected.includes('convenios'));
 });
@@ -15,7 +15,7 @@ test('build separado restringe navegação por perfil e mantém PNTP e código p
  try{
   fs.mkdirSync(path.join(temp,'scripts'));fs.mkdirSync(path.join(temp,'www'));
   for(const file of ['build-gestao.cjs','gestao-modulos-proprios.json'])fs.copyFileSync(path.join(root,'scripts',file),path.join(temp,'scripts',file));
-  for(const file of ['portal-runtime.js','transparency-catalog.js','transparency-utils.js','portal-pntp-review.js','portal-auth.js','portal-cms.js','portal-access-requests.js','portal-auth.css','portal-cms.css','portal-feed.css','app-icon-192.png'])fs.copyFileSync(path.join(root,'www',file),path.join(temp,'www',file));
+  for(const file of ['portal-runtime.js','transparency-catalog.js','transparency-utils.js','portal-pntp-review.js','portal-auditor-registry.js','portal-auth.js','portal-cms.js','portal-access-requests.js','portal-auth.css','portal-cms.css','portal-feed.css','app-icon-192.png'])fs.copyFileSync(path.join(root,'www',file),path.join(temp,'www',file));
   const original=fs.readFileSync(path.join(temp,'www/portal-cms.js'),'utf8');
   cp.execFileSync(process.execPath,[path.join(temp,'scripts/build-gestao.cjs')],{cwd:temp});
   const src=fs.readFileSync(path.join(temp,'dist-gestao/portal-cms.js'),'utf8');

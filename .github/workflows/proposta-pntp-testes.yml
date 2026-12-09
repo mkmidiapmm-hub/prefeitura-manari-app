@@ -4,6 +4,7 @@ on:
     branches:
       - proposta/pntp-fontes-unificadas
       - proposta/gestao-modulos-proprios
+      - proposta/guia-auditor-pntp
   workflow_dispatch:
 permissions:
   contents: read

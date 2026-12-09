@@ -8,7 +8,14 @@
  'carta':'carta_servicos','satisfacao':'satisfacao','governo-digital':'governo_digital',
  'unidades-saude':'saude_servicos','regulacao':'saude_filas','medicamentos':'saude_estoques',
  'fundeb':'conselho_fundeb','transporte-escolar':'transporte_escolar','relatorio-ouvidoria':'ouvidoria_relatorios',
- 'dados-abertos':'dados_abertos'
+ 'dados-abertos':'dados_abertos',
+ 'estrutura':'estrutura',
+ 'atendimento-sic':'sic_atendimento',
+ 'atendimento-ouvidoria':'ouvidoria_atendimento',
+ 'projetos-incentivados':'projetos_incentivados',
+ 'conselho-saude':'conselho_saude',
+ 'creches':'creches',
+ 'conselho-assistencia':'conselho_assistencia'
  });
  const norm=v=>String(v??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
  const isPix=r=>[r.data?.transfer_type,r.data?.type].some(v=>/\b(?:pix|transferencia especial)\b/.test(norm(v)));
@@ -66,7 +73,7 @@
    list.push(...part);if(part.length<1000)break;if(offset>=49000)throw Error('Limite de consulta excedido');
   }
   const rows=slug==='emendas-pix'?list.filter(isPix):list;
-  const cols=[{key:'title',label:'Título'},{key:'summary',label:'Resumo'},...schema.fields.map(f=>({key:'data:'+f.key,label:f.label,type:f.type})),...(schema.allows_statement?statementFields.map(([k,label])=>({key:'data:'+k,label})):[]),{key:'published',label:'Publicado em'},{key:'updated',label:'Atualizado em'},{key:'file',label:'Documento',link:true},{key:'source',label:'Fonte oficial',link:true}];
+  const cols=[{key:'title',label:'Título'},{key:'summary',label:'Resumo'},...schema.fields.map(f=>({key:'data:'+f.key,label:f.label,type:f.type,link:f.type==='url'})),...(schema.allows_statement?statementFields.map(([k,label])=>({key:'data:'+k,label})):[]),{key:'published',label:'Publicado em'},{key:'updated',label:'Atualizado em'},{key:'file',label:'Documento',link:true},{key:'source',label:'Fonte oficial',link:true}];
   return {cols,rows:rows.map(r=>({date:dateKey(r),year:yearKey(r),updated:r.updated_at||r.published_at||'',cells:{title:r.title,summary:r.summary,published:r.published_at,updated:r.updated_at,file:r.file_url,source:r.source_url,...Object.fromEntries([...schema.fields.map(f=>f.key),...(schema.allows_statement?statementFields.map(f=>f[0]):[])].map(k=>['data:'+k,r.data?.[k]??'']))}}))};
  }
  async function load(){

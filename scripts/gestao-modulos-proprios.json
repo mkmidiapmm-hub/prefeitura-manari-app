@@ -1,7 +1,8 @@
 {
   "administracao": [
     "concursos_selecoes",
-    "carta_servicos"
+    "carta_servicos",
+    "estrutura"
   ],
   "assistencia": [
     "conselho_assistencia"
@@ -36,7 +37,9 @@
     "esic_sigilo",
     "esic_desclassificadas",
     "satisfacao",
-    "ouvidoria_relatorios"
+    "ouvidoria_relatorios",
+    "sic_atendimento",
+    "ouvidoria_atendimento"
   ],
   "saude": [
     "saude_servicos",

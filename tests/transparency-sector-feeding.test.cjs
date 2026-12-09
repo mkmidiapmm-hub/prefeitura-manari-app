@@ -1,8 +1,8 @@
 const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs');
 const {routes,isPix,csvCell}=require('../www/transparencia/consultas/consulta.js');
-test('as 23 consultas locais têm um módulo de gestão e preservam suas bases históricas',()=>{
+test('as 30 consultas locais têm um módulo de gestão e preservam suas bases históricas',()=>{
  const slugs=fs.readdirSync('www/transparencia/consultas',{withFileTypes:true}).filter(f=>f.isDirectory()).map(f=>f.name).sort();
- assert.equal(Object.keys(routes).length,23);assert.deepEqual(Object.keys(routes).sort(),slugs);
+ assert.equal(Object.keys(routes).length,30);assert.deepEqual(Object.keys(routes).sort(),slugs);
  for(const slug of slugs){assert.ok(fs.existsSync('www/transparencia/consultas/'+slug+'/dados.json'));assert.match(fs.readFileSync('www/transparencia/consultas/'+slug+'/index.html','utf8'),/consulta\.js/);}
  const source=fs.readFileSync('www/transparencia/consultas/consulta.js','utf8');
  assert.match(source,/status:'eq\.published'/);assert.match(source,/module:'eq\.'\+chosen/);

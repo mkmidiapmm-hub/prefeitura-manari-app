@@ -1,0 +1,27 @@
+name: Monitoramento diário do Guia PNTP
+on:
+  schedule:
+    - cron: '0 10 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: pntp-monitor
+  cancel-in-progress: false
+jobs:
+  verificar:
+    if: github.ref == 'refs/heads/main' && vars.PNTP_MONITOR_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verificar fontes e registrar resultados
+        env:
+          PNTP_WRITE_RESULTS: 'true'
+          PNTP_MONITOR_SERVICE_KEY: ${{ secrets.PNTP_MONITOR_SERVICE_KEY }}
+        run: node scripts/check-pntp-links.cjs
