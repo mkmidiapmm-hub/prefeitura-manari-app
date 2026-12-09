@@ -3,6 +3,8 @@
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
 const root=path.resolve(__dirname,'..'),www=path.join(root,'www'),out=path.join(root,'dist-gestao');
 const publicBase='https://www.manari.pe.gov.br/';
+const ownModules=Object.values(require('./gestao-modulos-proprios.json')).flat();
+if(new Set(ownModules).size!==ownModules.length)throw Error('Módulos próprios duplicados');
 const files=['portal-runtime.js','transparency-catalog.js','transparency-utils.js','portal-pntp-review.js','portal-auth.js','portal-cms.js','portal-access-requests.js','portal-auth.css','portal-cms.css','portal-feed.css','app-icon-192.png'];
 fs.mkdirSync(out,{recursive:true});
 for(const file of files)fs.copyFileSync(path.join(www,file),path.join(out,file));
@@ -14,6 +16,12 @@ function patch(file,changes){
 // Os módulos continuam utilizando o mesmo Supabase, RLS, armazenamento e cadastros.
 // As consultas públicas e a gestão institucional anterior permanecem no portal.
 patch('portal-cms.js',[
+ ["  const CFG = window.MANARI_CONFIG || {};","  const CFG = window.MANARI_CONFIG || {};\n  const ownModules=new Set("+JSON.stringify(ownModules)+");\n  const centralVisible=module=>ownModules.has(module);\n  let reviewSchemas=[];"],
+ ["    schemas=(data||[]).filter(s=>allowed(s.module));","    reviewSchemas=(data||[]).filter(s=>allowed(s.module));\n    schemas=reviewSchemas.filter(s=>centralVisible(s.module));"],
+ ["    if(!allowed(module))throw Error('Módulo não autorizado.');","    if(!allowed(module))throw Error('Módulo não autorizado.');\n    if(!centralVisible(module))throw Error('Módulo oculto nesta Central.');"],
+ ["open({client,staff,schemas,host:document.querySelector('.mpcms-view')})","open({client,staff,schemas:reviewSchemas,host:document.querySelector('.mpcms-view')})"],
+ ["<strong>Nenhum módulo autorizado.</strong><span>Peça ao administrador para liberar o setor correto para este usuário.</span>","<strong>Nenhum módulo próprio de alimentação disponível neste perfil.</strong><span>As informações mantidas nas plataformas externas não são recadastradas aqui. Consulte as Pendências da Transparência, conforme suas permissões.</span>"],
+ ["window.ManariSectorCMS={open,close,sectorGroups};","window.ManariSectorCMS={open,close,sectorGroups,centralVisible};"],
  ["const consultationUrl=module=>Object.hasOwn(consultationSlugs,module)?'transparencia/consultas/'+consultationSlugs[module]+'/':'transparencia/?mod='+encodeURIComponent(module);","const consultationUrl=module=>new URL(Object.hasOwn(consultationSlugs,module)?'transparencia/consultas/'+consultationSlugs[module]+'/':'transparencia/?mod='+encodeURIComponent(module),'"+publicBase+"').href;"],
  ["el.querySelector('.mpcms-close').addEventListener('click',close);","el.querySelector('.mpcms-close').addEventListener('click',()=>{close();window.ManariPortalAuth?.openCentral?.();});"],
  ["if(client)return client;\n    if(!CFG.supabaseUrl","if(window.ManariPortalAuth){client=await window.ManariPortalAuth.getClient();return client;}\n    if(client)return client;\n    if(!CFG.supabaseUrl"]
