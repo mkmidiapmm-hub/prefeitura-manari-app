@@ -22,10 +22,16 @@
   throw Error('Limite de consulta excedido');
  }
  function instructions(r,meta){
-  const filter=r.aspects.filters==='Não se aplica'?'Filtro: não se aplica na matriz.':r.source==='central'?'Filtro: selecione Ano/Mês ou pesquise por assunto.':'Filtro: '+(meta?.filter_help||'aguardando conferência na fonte.');
-  const exp=r.aspects.export==='Não se aplica'?'Exportação: não se aplica na matriz.':r.source==='central'?'Exportação: use Exportar CSV com resultados; PDF é impressão.':'Exportação: '+(meta?.export_help||'aguardando conferência do formato disponível.');
-  return filter+' '+exp;
+  const filter=r.aspects.filters==='Não se aplica'?'Filtro: não se aplica na matriz.':r.source==='central'?'Filtro: selecione Ano/Mês ou pesquise por assunto.':meta?.filter_help?'Filtro: '+meta.filter_help:'';
+  const exp=r.aspects.export==='Não se aplica'?'Exportação: não se aplica na matriz.':r.source==='central'?'Exportação: use Exportar CSV com resultados; PDF é impressão.':meta?.export_help?'Exportação: '+meta.export_help:'';
+  return [filter,exp].filter(Boolean).join(' ');
  }
- const api={year,date,recordYears,summarize,getRows,published,instructions};
+ function publicFields(r,meta,summary){
+  const local=r.source==='central';
+  const last=date(local?summary?.last:meta?.source_updated_on);
+  const years=[...new Set((local?summary?.years:meta?.available_years||[]||[]||[]||[])||[])].map(year).filter(Boolean).sort();
+  return {last,years,how:instructions(r,meta)};
+ }
+ const api={year,date,recordYears,summarize,getRows,published,instructions,publicFields};
  if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.ManariAuditorData=api;
 })(typeof window!=='undefined'?window:globalThis);
