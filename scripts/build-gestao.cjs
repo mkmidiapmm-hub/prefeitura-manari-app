@@ -17,6 +17,7 @@ function patch(file,changes){
 // As consultas públicas e a gestão institucional anterior permanecem no portal.
 patch('portal-cms.js',[
  ["  const CFG = window.MANARI_CONFIG || {};","  const CFG = window.MANARI_CONFIG || {};\n  const ownModules=new Set("+JSON.stringify(ownModules)+");\n  const centralVisible=module=>ownModules.has(module);\n  let reviewSchemas=[];"],
+ ["const permitted=moduleSchemas.filter(m=>m.active!==false&&","const permitted=moduleSchemas.filter(m=>centralVisible(m.module)&&m.active!==false&&"],
  ["    schemas=(data||[]).filter(s=>allowed(s.module));","    reviewSchemas=(data||[]).filter(s=>allowed(s.module));\n    schemas=reviewSchemas.filter(s=>centralVisible(s.module));"],
  ["    if(!allowed(module))throw Error('Módulo não autorizado.');","    if(!allowed(module))throw Error('Módulo não autorizado.');\n    if(!centralVisible(module))throw Error('Módulo oculto nesta Central.');"],
  ["open({client,staff,schemas,host:document.querySelector('.mpcms-view')})","open({client,staff,schemas:reviewSchemas,host:document.querySelector('.mpcms-view')})"],
