@@ -17,7 +17,7 @@
  if(typeof module!=='undefined'&&module.exports){module.exports=api;return;}
  const doc=root.document,byId=id=>doc.getElementById(id);
  const slug=location.pathname.replace(/\/index\.html$/,'/').split('/').filter(Boolean).pop();
- const chosen=routes[slug], scriptBase=new URL('../../../',doc.currentScript.src);
+ const chosen=routes[slug], scriptBase=new URL('../../',doc.currentScript.src);
  const head=doc.querySelector('thead tr'),body=doc.querySelector('tbody');
  const legacyColumns=[...head.querySelectorAll('th')].map(th=>({key:'legacy:'+th.textContent,label:th.textContent,link:th.textContent==='Documento'}));
  let columns=[],records=[],filtered=[],warnings=[];
