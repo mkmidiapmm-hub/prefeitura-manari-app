@@ -11,7 +11,7 @@
  '11.9':'https://w3d.app.br/manari/planejamento-orcamentario/lei-de-diretrizes-orcamentarias-ldo/',
  '11.10':'https://w3d.app.br/manari/planejamento-orcamentario/lei-orcamentaria-anual-loa/'
  };
- const consultation=c=>essentialLinks[c.id]||(['portal','acessibilidade'].includes(c.module)?'index.html':c.module==='esic'?'https://w3d.app.br/ouvidoria/manari/menu_lateral/':c.module==='ouvidoria'?'ouvidoria/':'transparencia/?mod='+encodeURIComponent(c.module));
+ const consultation=c=>essentialLinks[c.id]||'/transparencia/mapa/#criterio-'+encodeURIComponent(c.id);
  const selectCriteria=(criteria,reviews,{q='',mode='',department='' }={})=>criteria.filter(c=>
  (!department||c.department===department)&&
  (!['essential','essential_pending'].includes(mode)||c.classification==='Essencial')&&
