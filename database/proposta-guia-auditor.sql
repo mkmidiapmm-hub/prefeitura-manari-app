@@ -42,4 +42,28 @@ create policy auditor_check_read on public.portal_pntp_link_checks for select to
 update public.portal_module_schemas
 set fields=fields||'[{"key":"social_url","type":"url","label":"Perfil oficial em rede social (URL HTTPS)","required":false}]'::jsonb
 where module='estrutura' and not exists(select 1 from jsonb_array_elements(fields) f where f->>'key'='social_url');
+-- Diagnóstico interno: acesso restrito ao escopo de revisão existente.
+create table if not exists public.portal_pntp_cycle_observations(
+ criterion_id text not null references public.portal_pntp_criteria(id),
+ cycle integer not null,
+ observation text not null,
+ primary key(criterion_id,cycle)
+);
+alter table public.portal_pntp_cycle_observations enable row level security;
+revoke all on public.portal_pntp_cycle_observations from anon,authenticated;
+grant select on public.portal_pntp_cycle_observations to authenticated;
+drop policy if exists auditor_observation_read on public.portal_pntp_cycle_observations;
+create policy auditor_observation_read on public.portal_pntp_cycle_observations for select to authenticated using(portal_private.can_review_criterion(criterion_id));
+insert into public.portal_pntp_cycle_observations(criterion_id,cycle,observation) values
+('3.1',2026,'Atenção: a série histórica foi apontada como insuficiente na avaliação PNTP 2026 informada pela equipe municipal. Conferir os exercícios exigidos e completar o histórico.'),
+('3.2',2026,'Atenção: a série histórica foi apontada como insuficiente na avaliação PNTP 2026 informada pela equipe municipal. Conferir os exercícios exigidos e completar o histórico.'),
+('4.1',2026,'Atenção: a série histórica foi apontada como insuficiente na avaliação PNTP 2026 informada pela equipe municipal. Conferir os exercícios exigidos e completar o histórico.'),
+('4.2',2026,'Atenção: a série histórica foi apontada como insuficiente na avaliação PNTP 2026 informada pela equipe municipal. Conferir os exercícios exigidos e completar o histórico.'),
+('4.3',2026,'Atenção: a série histórica foi apontada como insuficiente na avaliação PNTP 2026 informada pela equipe municipal. Conferir os exercícios exigidos e completar o histórico.'),
+('11.5',2026,'Atenção: a série histórica foi apontada como insuficiente na avaliação PNTP 2026 informada pela equipe municipal. Conferir os exercícios exigidos e completar o histórico.'),
+('11.6',2026,'Atenção: atualidade e série histórica do RREO foram apontadas como pendentes na avaliação PNTP 2026 informada pela equipe municipal. Conferir os períodos e relatórios exigidos.'),
+('11.8',2026,'Atenção: a lei e seus anexos não foram localizados na avaliação PNTP 2026 informada pela equipe municipal. A existência de documentos antigos não substitui a legislação vigente; consultar o acervo e cobrar a publicação da versão vigente.'),
+('11.9',2026,'Atenção: a lei e seus anexos não foram localizados na avaliação PNTP 2026 informada pela equipe municipal. A existência de documentos antigos não substitui a legislação vigente; consultar o acervo e cobrar a publicação da versão vigente.'),
+('11.10',2026,'Atenção: a lei e seus anexos não foram localizados na avaliação PNTP 2026 informada pela equipe municipal. A existência de documentos antigos não substitui a legislação vigente; consultar o acervo e cobrar a publicação da versão vigente.')
+on conflict(criterion_id,cycle) do nothing;
 commit;
