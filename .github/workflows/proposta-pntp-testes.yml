@@ -3,6 +3,7 @@ on:
   push:
     branches:
       - proposta/pntp-fontes-unificadas
+      - proposta/gestao-modulos-proprios
   workflow_dispatch:
 permissions:
   contents: read
