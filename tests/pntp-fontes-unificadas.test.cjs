@@ -4,7 +4,7 @@ const rows=[...html.matchAll(/<article id="criterio-([^"]+)"[\s\S]*?<\/article>/
 const get=id=>rows.find(m=>m[1]===id)?.[0]||'';
 test('96 critérios possuem exatamente um destino e aviso explícito',()=>{
  assert.equal(rows.length,96);assert.equal(new Set(rows.map(x=>x[1])).size,96);
- for(const [row,id] of rows){assert.equal((row.match(/<a href=/g)||[]).length,1,id);assert.match(row,/class="source-note"/,id);}
+ for(const [row,id] of rows){assert.equal((row.match(/<a\b[^>]*\bhref=/g)||[]).length,1,id);assert.match(row,/class="source-note"/,id);}
 });
 test('13 critérios antes sem consulta agora possuem consultas próprias, sem simular registros',()=>{
  const missing=['2.1','2.2','2.3','2.4','2.5','2.8','12.1','12.2','12.6','14.1','16.4','18.6','19.4'];
