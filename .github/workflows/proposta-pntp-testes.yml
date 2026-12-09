@@ -1,0 +1,23 @@
+name: Testes isolados da proposta PNTP
+on:
+  push:
+    branches:
+      - proposta/pntp-fontes-unificadas
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  testes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Testes da proposta e regressões
+        run: node --test tests/*.test.mjs tests/*.test.cjs
+      - name: Compilar central independente
+        run: node scripts/build-gestao.cjs
