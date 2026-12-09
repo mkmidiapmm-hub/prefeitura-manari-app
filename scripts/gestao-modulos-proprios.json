@@ -1,0 +1,47 @@
+{
+  "administracao": [
+    "concursos_selecoes",
+    "carta_servicos"
+  ],
+  "assistencia": [
+    "conselho_assistencia"
+  ],
+  "convenios": [
+    "emendas"
+  ],
+  "educacao": [
+    "creches",
+    "conselho_fundeb",
+    "transporte_escolar"
+  ],
+  "financas": [
+    "divida_ativa",
+    "ordem_pagamentos",
+    "renuncias_receitas",
+    "projetos_incentivados"
+  ],
+  "juridico": [
+    "governo_digital"
+  ],
+  "licitacoes": [
+    "sancionados"
+  ],
+  "obras": [
+    "obras_medicoes",
+    "obras_paralisadas",
+    "obras_publicas"
+  ],
+  "ouvidoria": [
+    "esic_relatorios",
+    "esic_sigilo",
+    "esic_desclassificadas",
+    "satisfacao",
+    "ouvidoria_relatorios"
+  ],
+  "saude": [
+    "saude_servicos",
+    "saude_filas",
+    "saude_estoques",
+    "conselho_saude"
+  ]
+}
