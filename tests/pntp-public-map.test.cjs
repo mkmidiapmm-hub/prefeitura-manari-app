@@ -9,7 +9,7 @@ test('mapa público inclui todos os 96 critérios, sem duplicações e com desti
   const url=m[1],file=path.join('www',url.endsWith('/')?url+'index.html':url);
   assert.ok(fs.existsSync(file),url+' sem arquivo');
  }
- assert.match(html,/Sem registros publicados não significa inexistência/);
+ assert.doesNotMatch(html,/Pendência de conferência|Não confirmada|Não confirmados/);
  assert.match(fs.readFileSync('www/transparencia/index.html','utf8'),/href="\.\/mapa\//);
  assert.match(fs.readFileSync('www/sitemap.xml','utf8'),/transparencia\/mapa\//);
 });
