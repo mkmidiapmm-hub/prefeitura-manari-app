@@ -5,7 +5,25 @@
   const U=window.ManariTransparencyUtils;
   const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const norm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
-  let client=null, session=null, staff=null, schemas=[], activeModule=null, records=[];
+  let client=null, session=null, staff=null, schemas=[], activeModule=null, records=[], groups=[], selectedSector=null, requestEpoch=0;
+  const sectorNames={administracao:'Administração',financas:'Finanças',rh:'Recursos Humanos',obras:'Infraestrutura e Obras',convenios:'Convênios e Emendas',licitacoes:'Licitações e Contratos',saude:'Saúde',educacao:'Educação',ouvidoria:'Ouvidoria e e-SIC',juridico:'Jurídico',controle_interno:'Controle Interno',assistencia:'Assistência Social',agricultura:'Agricultura',transportes:'Transportes',patrimonio:'Patrimônio e Frota',esportes:'Esporte'};
+  // A lista de abas é derivada das permissões efetivas, nunca de parâmetros da URL.
+  function sectorGroups(profile,moduleSchemas,departments){
+    if(!profile||profile.active===false)return [];
+    const permitted=moduleSchemas.filter(m=>m.active!==false&&(profile.role==='admin'||(profile.can_manage_documents===true&&Array.isArray(profile.modules)&&profile.modules.includes(m.module))));
+    if(profile.role!=='admin'){
+      const d=departments.find(d=>d.code===profile.department||d.name===profile.department);
+      return permitted.length?[{id:d?.code||'meu_setor',name:d?.name||profile.department||'Meu setor',modules:permitted}]:[];
+    }
+    const byCode=new Map();
+    for(const m of permitted){
+      const code=m.department_code||'outros';
+      if(!byCode.has(code))byCode.set(code,{id:code,name:departments.find(d=>d.code===code)?.name||sectorNames[code]||'Outros módulos',modules:[]});
+      byCode.get(code).modules.push(m);
+    }
+    const order=new Map(departments.map((d,i)=>[d.code,i]));
+    return [...byCode.values()].sort((a,b)=>(order.get(a.id)??999)-(order.get(b.id)??999)||a.name.localeCompare(b.name,'pt-BR'));
+  }
   const consultationSlugs={"obras_publicas":"obras","obras_medicoes":"execucao-obras","obras_paralisadas":"obras-paralisadas","emendas":"emendas","ordem_pagamentos":"pagamentos","divida_ativa":"divida-ativa","renuncias_receitas":"renuncias","concursos_selecoes":"concursos","sancionados":"sancionados","esic_sigilo":"classificados","esic_desclassificadas":"desclassificados","esic_relatorios":"relatorio-esic","carta_servicos":"carta","satisfacao":"satisfacao","governo_digital":"governo-digital","saude_servicos":"unidades-saude","saude_filas":"regulacao","saude_estoques":"medicamentos","conselho_fundeb":"fundeb","transporte_escolar":"transporte-escolar","ouvidoria_relatorios":"relatorio-ouvidoria","dados_abertos":"dados-abertos"};
   const consultationUrl=module=>Object.hasOwn(consultationSlugs,module)?'transparencia/consultas/'+consultationSlugs[module]+'/':'transparencia/?mod='+encodeURIComponent(module);
 
@@ -37,49 +55,93 @@
   }
   async function loadSchemas(){
     const c=await getClient();
-    const {data}=await c.from('portal_module_schemas').select('*').eq('active',true).order('sort_order');
+    const {data,error}=await c.from('portal_module_schemas').select('*').eq('active',true).order('sort_order');
+    if(error)throw error;
     schemas=(data||[]).filter(s=>allowed(s.module));
+    const {data:departments}=await c.from('portal_departments').select('code,name,sort_order').eq('active',true).order('sort_order');
+    groups=sectorGroups(staff,schemas,departments||[]);
+    // A autorização do banco continua sendo a fonte de verdade para leitura e gravação.
+    staffDepartmentAliases=staff.role==='admin'?[]:[staff.department,...(departments||[]).filter(d=>[d.code,d.name].includes(staff.department)).flatMap(d=>[d.code,d.name])].filter(Boolean);
   }
+  let staffDepartmentAliases=[];
   async function loadRecords(module){
-    const c=await getClient();
-    records=[];for(let offset=0;;offset+=1000){const {data,error}=await c.from('portal_records').select('*').eq('module',module).order('updated_at',{ascending:false}).range(offset,offset+999);if(error)throw error;records.push(...(data||[]));if(!data||data.length<1000)break;}
+    if(!allowed(module))throw Error('Módulo não autorizado.');
+    const c=await getClient(),result=[];
+    if(staff.role!=='admin'&&!staffDepartmentAliases.length)return result;
+    for(let offset=0;;offset+=1000){
+      let query=c.from('portal_records').select('*').eq('module',module);
+      if(staff.role!=='admin')query=query.in('department',[...new Set(staffDepartmentAliases)]);
+      const {data,error}=await query.order('updated_at',{ascending:false}).order('id').range(offset,offset+999);
+      if(error)throw error;result.push(...(data||[]));if(!data||data.length<1000)break;
+    }
+    return result;
   }
   function ensure(){
     if(document.querySelector('.mpcms-overlay'))return;
     const el=document.createElement('div');el.className='mpcms-overlay';
-    el.innerHTML=`<section class="mpcms-shell" role="dialog" aria-modal="true" aria-label="Sistema de Gestão do Portal"><aside class="mpcms-side"><div class="mpcms-brand"><img src="app-icon-192.png" alt=""><div><b>MANARI</b><span>Gestão do Portal</span></div></div><div class="mpcms-user"></div><nav class="mpcms-modules"></nav><button class="mpcms-exit" type="button">Sair do painel</button></aside><main class="mpcms-main"><header class="mpcms-top"><button class="mpcms-mobile-menu" type="button" aria-label="Abrir menu">☰</button><div><h1>Sistema de Gestão do Portal</h1><p></p></div><button class="mpcms-close" type="button" aria-label="Fechar">×</button></header><div class="mpcms-view"></div></main></section>`;
+    el.innerHTML=`<section class="mpcms-shell" role="dialog" aria-modal="true" aria-label="Sistema de Gestão do Portal"><aside class="mpcms-side"><div class="mpcms-brand"><img src="app-icon-192.png" alt=""><div><b>MANARI</b><span>Gestão do Portal</span></div></div><div class="mpcms-user"></div><nav class="mpcms-modules" aria-label="Módulos do setor"></nav><button class="mpcms-exit" type="button">Voltar à central administrativa</button><button class="mpcms-logout" type="button">Sair da conta</button></aside><main class="mpcms-main"><header class="mpcms-top"><button class="mpcms-mobile-menu" type="button" aria-label="Abrir menu">☰</button><div><h1>Central de Gestão do Portal</h1><p></p></div><button class="mpcms-close" type="button" aria-label="Fechar">×</button></header><nav class="mpcms-sector-tabs" aria-label="Setores autorizados"></nav><div class="mpcms-view"></div></main></section>`;
     document.body.appendChild(el);
     el.querySelector('.mpcms-close').addEventListener('click',close);
-    el.querySelector('.mpcms-exit').addEventListener('click',close);
+    el.querySelector('.mpcms-exit').addEventListener('click',()=>{close();window.ManariPortalAuth?.openCentral?.();});
+    el.querySelector('.mpcms-logout').addEventListener('click',async()=>{const c=await getClient();const {error}=await c.auth.signOut();if(error){alert(error.message);return;}close();staff=null;session=null;schemas=[];groups=[];records=[];window.ManariPortalAuth?.open();});
     el.querySelector('.mpcms-mobile-menu').addEventListener('click',()=>el.querySelector('.mpcms-side').classList.toggle('open')); el.addEventListener('click',e=>{if(innerWidth<=900&&el.querySelector('.mpcms-side.open')&&!e.target.closest('.mpcms-side')&&!e.target.closest('.mpcms-mobile-menu'))el.querySelector('.mpcms-side').classList.remove('open')});
   }
-  function close(){document.querySelector('.mpcms-overlay')?.classList.remove('open');document.body.style.overflow='';}
+  function close(){requestEpoch++;document.querySelector('.mpcms-overlay')?.classList.remove('open');document.querySelector('.mpcms-side')?.classList.remove('open');document.body.style.overflow='';}
   async function open(module){
     ensure();
     const ok=await identity();
-    if(!ok){window.ManariPortalAuth?.open();return;}
+    if(!ok){window.ManariPortalAuth?.openCentral?.();return false;}
     await loadSchemas();
+    selectedSector=staff.role==='admin'?null:(groups[0]?.id||null);
+    activeModule=null;records=[];
     document.querySelector('.mpcms-overlay').classList.add('open');document.body.style.overflow='hidden';
-    renderSidebar();
-    const target=(module&&schemas.find(s=>s.module===module))||schemas[0];
-    if(target)await openModule(target.module); else renderNoAccess();
+    const target=module&&schemas.find(s=>s.module===module);
+    if(target){await openModule(target.module);return true;}
+    if(!groups.length){renderSidebar();renderSectorTabs();renderNoAccess();return true;}
+    showSector(selectedSector);return true;
   }
   function renderNoAccess(){document.querySelector('.mpcms-view').innerHTML='<div class="mpcms-empty"><strong>Nenhum módulo autorizado.</strong><span>Peça ao administrador para liberar o setor correto para este usuário.</span></div>';}
+  function renderSectorTabs(){
+    const nav=document.querySelector('.mpcms-sector-tabs');
+    const all=staff.role==='admin'?'<button type="button" data-sector-home aria-pressed="'+(selectedSector===null)+'">Visão geral</button>':'';
+    nav.innerHTML=all+groups.map(g=>'<button type="button" data-sector-tab="'+esc(g.id)+'" aria-pressed="'+(selectedSector===g.id)+'">'+esc(g.name)+'</button>').join('');
+    nav.querySelector('[data-sector-home]')?.addEventListener('click',()=>showSector(null));
+    nav.querySelectorAll('[data-sector-tab]').forEach(b=>b.addEventListener('click',()=>showSector(b.dataset.sectorTab)));
+  }
+  function showSector(id){
+    if(id===null&&staff.role!=='admin')return;
+    const group=groups.find(g=>g.id===id);
+    if(id!==null&&!group)return;
+    requestEpoch++;activeModule=null;records=[];selectedSector=id;
+    renderSectorTabs();renderSidebar();
+    document.querySelector('.mpcms-side')?.classList.remove('open');
+    document.querySelector('.mpcms-top p').textContent=group?.name||'Visão geral dos setores';
+    const host=document.querySelector('.mpcms-view');
+    if(!group){
+      host.innerHTML='<div class="mpcms-workspace-head"><span class="mpcms-kicker">GESTÃO MUNICIPAL</span><h2>Setores da Prefeitura</h2><p>Escolha um setor para acessar seus serviços, documentos e publicações. As áreas permanecem conectadas ao mesmo portal.</p></div><div class="mpcms-workspace-grid">'+groups.map(g=>'<button type="button" class="mpcms-workspace-card" data-open-sector="'+esc(g.id)+'"><span class="mpcms-card-symbol" aria-hidden="true">▦</span><strong>'+esc(g.name)+'</strong><small>'+g.modules.length+' módulo(s) disponível(is)</small><span class="mpcms-card-action">Abrir setor →</span></button>').join('')+'</div>';
+      host.querySelectorAll('[data-open-sector]').forEach(b=>b.onclick=()=>showSector(b.dataset.openSector));return;
+    }
+    host.innerHTML='<div class="mpcms-workspace-head"><span class="mpcms-kicker">ÁREA DE TRABALHO</span><h2>'+esc(group.name)+'</h2><p>Escolha a informação que deseja atualizar. '+(roleCanPublish()?'Você pode revisar e publicar registros autorizados.':'Você pode cadastrar e preparar rascunhos para revisão.')+'</p></div><div class="mpcms-workspace-grid">'+group.modules.map(m=>'<button type="button" class="mpcms-workspace-card" data-open-work-module="'+esc(m.module)+'"><span class="mpcms-card-symbol" aria-hidden="true">▤</span><strong>'+esc(m.title)+'</strong><small>'+esc(m.description||'Cadastro e gestão das informações oficiais')+'</small><span class="mpcms-card-action">Abrir módulo →</span></button>').join('')+'</div>';
+    host.querySelectorAll('[data-open-work-module]').forEach(b=>b.onclick=()=>openModule(b.dataset.openWorkModule));
+  }
   function renderSidebar(){
     const user=document.querySelector('.mpcms-user');
-    user.innerHTML=`<strong>${esc(staff.full_name||staff.email||'Responsável')}</strong><span>${esc(staff.department||'Prefeitura de Manari')}</span><small>${esc(staff.role==='admin'?'Administrador geral':staff.role==='manager'?'Secretário':'Supervisor')}</small>`;
-    const nav=document.querySelector('.mpcms-modules');
-    nav.innerHTML='<button type="button" data-pntp-review><span>✓</span><div><b>Pendências da Transparência</b><small>Conferência dos critérios PNTP</small></div></button>'+schemas.map(s=>`<button type="button" data-cms-module="${esc(s.module)}"><span>▦</span><div><b>${esc(s.title)}</b><small>${esc(s.description||'')}</small></div></button>`).join('');
-    nav.querySelector('[data-pntp-review]').onclick=()=>{document.querySelector('.mpcms-side').classList.remove('open');window.ManariPntpReview.open({client,staff,schemas,host:document.querySelector('.mpcms-view')});};
-    nav.querySelectorAll('[data-cms-module]').forEach(b=>b.addEventListener('click',()=>openModule(b.dataset.cmsModule)));
+    user.innerHTML='<strong>'+esc(staff.full_name||staff.email||'Responsável')+'</strong><span>'+esc(staff.department||'Prefeitura de Manari')+'</span><small>'+esc(staff.role==='admin'?'Administrador geral':staff.role==='manager'?'Secretário / Coordenador':'Supervisor')+'</small>';
+    const nav=document.querySelector('.mpcms-modules'),group=groups.find(g=>g.id===selectedSector);
+    nav.innerHTML='<button type="button" data-workspace-home><span>▦</span><div><b>'+esc(group?'Início do setor':'Setores da Prefeitura')+'</b><small>Área de trabalho</small></div></button><button type="button" data-pntp-review><span>✓</span><div><b>Pendências da Transparência</b><small>Conferência dos critérios PNTP</small></div></button>'+(group?.modules||[]).map(m=>'<button type="button" data-cms-module="'+esc(m.module)+'"><span>▤</span><div><b>'+esc(m.title)+'</b><small>'+esc(m.description||'')+'</small></div></button>').join('');
+    nav.querySelector('[data-workspace-home]').onclick=()=>showSector(selectedSector);
+    nav.querySelector('[data-pntp-review]').onclick=()=>{requestEpoch++;activeModule=null;records=[];document.querySelector('.mpcms-side').classList.remove('open');document.querySelector('.mpcms-top p').textContent='Pendências da Transparência';window.ManariPntpReview.open({client,staff,schemas,host:document.querySelector('.mpcms-view')});};
+    nav.querySelectorAll('[data-cms-module]').forEach(b=>{b.classList.toggle('active',b.dataset.cmsModule===activeModule);b.addEventListener('click',()=>openModule(b.dataset.cmsModule));});
   }
   async function openModule(module){
-    const schema=schemas.find(s=>s.module===module);if(!schema)return;
-    activeModule=module;document.querySelectorAll('[data-cms-module]').forEach(b=>b.classList.toggle('active',b.dataset.cmsModule===module));
+    const schema=schemas.find(s=>s.module===module),group=groups.find(g=>g.modules.some(m=>m.module===module));
+    if(!schema||!group||!allowed(module))return;
+    const epoch=++requestEpoch;
+    selectedSector=group.id;activeModule=module;records=[];renderSectorTabs();renderSidebar();
     document.querySelector('.mpcms-side')?.classList.remove('open');
-    const top=document.querySelector('.mpcms-top p');top.textContent=`${schema.title} • ${staff.department||'Prefeitura de Manari'}`;
+    document.querySelector('.mpcms-top p').textContent=group.name+' • '+schema.title;
     const view=document.querySelector('.mpcms-view');view.innerHTML='<div class="mpcms-loading">Carregando registros…</div>';
-    try{await loadRecords(module);renderModule(schema);}catch(e){view.innerHTML=`<div class="mpcms-empty"><strong>Não foi possível carregar.</strong><span>${esc(e.message||'Erro de conexão')}</span></div>`;}
+    try{const data=await loadRecords(module);if(epoch!==requestEpoch)return;records=data;renderModule(schema);}catch(e){if(epoch===requestEpoch)view.innerHTML='<div class="mpcms-empty"><strong>Não foi possível carregar.</strong><span>'+esc(e.message||'Erro de conexão')+'</span></div>';}
   }
   function statusLabel(s){return s==='published'?'Publicado':s==='archived'?'Arquivado':'Rascunho';}
   function roleCanPublish(){return ['admin','manager','rh'].includes(staff?.role)}
@@ -167,5 +229,5 @@
     host.querySelector('[data-confirm]').onclick=async e=>{if(!payload.length)return;const b=e.currentTarget;b.disabled=true;try{const c=await getClient();const {error}=await c.from('portal_records').insert(payload);if(error)throw error;await openModule(schema.module)}catch(err){host.querySelector('[data-message]').textContent='Importação não concluída: '+err.message;b.disabled=false}};
   }
 
-  window.ManariSectorCMS={open,close};
+  window.ManariSectorCMS={open,close,sectorGroups};
 })();
