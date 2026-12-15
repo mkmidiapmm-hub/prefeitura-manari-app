@@ -246,11 +246,179 @@
     if(field.type==='currency')return `<label>${label}<input type="number" min="0" step="0.01" inputmode="decimal" name="${key}" value="${esc(v)}"${req}></label>`;
     return `<label>${label}<input type="${['date','month','number','email','url'].includes(field.type)?field.type:'text'}" name="${key}" value="${esc(v)}"${field.type==='number'?' min="0"':''}${req}></label>`;
   }
+
+  // Scanner local de documentos. Nenhuma imagem é transmitida durante a captura ou edição.
+  const scanMaxPages=15,scanMaxBytes=20*1024*1024;
+  const scannedAttachments=new WeakMap();
+  const scanDistance=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+  const scanInset=(w,h)=>[{x:w*.035,y:h*.035},{x:w*.965,y:h*.035},{x:w*.965,y:h*.965},{x:w*.035,y:h*.965}];
+  function scanQuadValid(q,w,h){
+    if(q.length!==4||q.some(p=>!Number.isFinite(p.x)||!Number.isFinite(p.y)||p.x<0||p.y<0||p.x>w||p.y>h))return false;
+    let area=0;
+    for(let i=0;i<4;i++){const a=q[i],b=q[(i+1)%4],c=q[(i+2)%4];if((b.x-a.x)*(c.y-b.y)-(b.y-a.y)*(c.x-b.x)<=0)return false;area+=a.x*b.y-a.y*b.x;}
+    return area/2>w*h*.035;
+  }
+  function scanDetect(rgba,w,h){
+    // Largest bright connected component, using an adaptive Otsu threshold.
+    const n=w*h,gray=new Uint8Array(n),hist=new Uint32Array(256);
+    let sum=0;for(let i=0;i<n;i++){const v=Math.round(.299*rgba[i*4]+.587*rgba[i*4+1]+.114*rgba[i*4+2]);gray[i]=v;hist[v]++;sum+=v;}
+    let count=0,left=0,best=-1,t=0;
+    for(let i=0;i<256;i++){count+=hist[i];left+=i*hist[i];if(!count||count===n)continue;const delta=left/count-(sum-left)/(n-count);const score=count*(n-count)*delta*delta;if(score>best){best=score;t=i;}}
+    if(best<0)return null;
+    const threshold=Math.max(75,Math.min(235,t+8)),seen=new Uint8Array(n),queue=new Int32Array(n);
+    let largest=null,largestCount=0;
+    for(let k=0;k<n;k++){
+      if(seen[k]||gray[k]<threshold)continue;
+      let start=0,end=1;queue[0]=k;seen[k]=1;
+      let minS=Infinity,maxS=-Infinity,minD=Infinity,maxD=-Infinity,tl,tr,br,bl;
+      let edges=0;
+      while(start<end){
+        const p=queue[start++],x=p%w,y=Math.floor(p/w),a=x+y,d=x-y;
+        if(a<minS){minS=a;tl={x,y};}if(a>maxS){maxS=a;br={x,y};}
+        if(d>maxD){maxD=d;tr={x,y};}if(d<minD){minD=d;bl={x,y};}
+        if(x===0)edges|=1;if(x===w-1)edges|=2;if(y===0)edges|=4;if(y===h-1)edges|=8;
+        const ns=[x>0?p-1:-1,x<w-1?p+1:-1,y>0?p-w:-1,y<h-1?p+w:-1];
+        for(const v of ns)if(v>=0&&!seen[v]&&gray[v]>=threshold){seen[v]=1;queue[end++]=v;}
+      }
+      const q=[tl,tr,br,bl],touch=[1,2,4,8].filter(v=>edges&v).length;
+      if(end>largestCount&&end>n*.11&&end<n*.94&&touch<3&&scanQuadValid(q,w,h)){largest=q;largestCount=end;}
+    }
+    return largest;
+  }
+  function scanProjector(q){
+    // Homography from the unit square to the selected quadrilateral.
+    const [a,b,c,d]=q,dx1=b.x-c.x,dx2=d.x-c.x,dx3=a.x-b.x+c.x-d.x,dy1=b.y-c.y,dy2=d.y-c.y,dy3=a.y-b.y+c.y-d.y;
+    const det=dx1*dy2-dx2*dy1;if(Math.abs(det)<1e-8)throw Error('Ajuste os quatro cantos da folha.');
+    const g=(dx3*dy2-dx2*dy3)/det,h=(dx1*dy3-dx3*dy1)/det;
+    return (u,v)=>{const z=g*u+h*v+1;return {x:((b.x-a.x+g*b.x)*u+(d.x-a.x+h*d.x)*v+a.x)/z,y:((b.y-a.y+g*b.y)*u+(d.y-a.y+h*d.y)*v+a.y)/z};};
+  }
+  function scanEnhance(pixels,w,h,mode){
+    if(mode==='original')return pixels;
+    // Estimate local paper illumination using tile luminance percentiles, then
+    // apply a gentle tonal correction; color mode preserves stamps and handwriting.
+    const tile=96,cols=Math.ceil(w/tile),rows=Math.ceil(h/tile),bg=new Float32Array(cols*rows);
+    for(let ty=0;ty<rows;ty++)for(let tx=0;tx<cols;tx++){
+      const hist=new Uint32Array(256);let n=0;
+      for(let y=ty*tile;y<Math.min(h,(ty+1)*tile);y+=3)for(let x=tx*tile;x<Math.min(w,(tx+1)*tile);x+=3){
+        const i=(y*w+x)*4,l=Math.round(.299*pixels[i]+.587*pixels[i+1]+.114*pixels[i+2]);hist[l]++;n++;
+      }
+      let acc=0,v=255;for(let j=0;j<256;j++){acc+=hist[j];if(acc>=n*.86){v=j;break;}}
+      bg[ty*cols+tx]=Math.max(145,v);
+    }
+    for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+      const fx=Math.max(0,Math.min(cols-1,x/tile-.5)),fy=Math.max(0,Math.min(rows-1,y/tile-.5)),x0=Math.floor(fx),y0=Math.floor(fy),x1=Math.min(cols-1,x0+1),y1=Math.min(rows-1,y0+1),u=fx-x0,v=fy-y0;
+      const light=(bg[y0*cols+x0]*(1-u)+bg[y0*cols+x1]*u)*(1-v)+(bg[y1*cols+x0]*(1-u)+bg[y1*cols+x1]*u)*v;
+      const i=(y*w+x)*4,l=.299*pixels[i]+.587*pixels[i+1]+.114*pixels[i+2];
+      const target=Math.max(0,Math.min(255,(l-8)*247/Math.max(125,light-8)));
+      if(mode==='gray'){pixels[i]=pixels[i+1]=pixels[i+2]=target;}
+      else{const delta=(target-l)*.86;pixels[i]+=delta;pixels[i+1]+=delta;pixels[i+2]+=delta;}
+    }
+    return pixels;
+  }
+  function scanRectify(source,q,mode,maxSide=2200){
+    if(!scanQuadValid(q,source.width,source.height))throw Error('Ajuste os quatro cantos sem cruzar as linhas.');
+    const get=scanProjector(q),rawW=(scanDistance(q[0],q[1])+scanDistance(q[3],q[2]))/2,rawH=(scanDistance(q[0],q[3])+scanDistance(q[1],q[2]))/2,scale=Math.min(1,maxSide/Math.max(rawW,rawH));
+    const w=Math.max(1,Math.round(rawW*scale)),h=Math.max(1,Math.round(rawH*scale));
+    const c=document.createElement('canvas');c.width=w;c.height=h;
+    const ctx=c.getContext('2d'),src=source.getContext('2d').getImageData(0,0,source.width,source.height).data,dst=ctx.createImageData(w,h),sw=source.width,sh=source.height;
+    for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+      const p=get(x/Math.max(1,w-1),y/Math.max(1,h-1)),sx=Math.max(0,Math.min(sw-1,p.x)),sy=Math.max(0,Math.min(sh-1,p.y)),ix=Math.floor(sx),iy=Math.floor(sy),nx=Math.min(sw-1,ix+1),ny=Math.min(sh-1,iy+1),u=sx-ix,v=sy-iy,i=(y*w+x)*4;
+      const aa=(iy*sw+ix)*4,bb=(iy*sw+nx)*4,cc=(ny*sw+ix)*4,dd=(ny*sw+nx)*4;
+      for(let k=0;k<3;k++)dst.data[i+k]=(src[aa+k]*(1-u)+src[bb+k]*u)*(1-v)+(src[cc+k]*(1-u)+src[dd+k]*u)*v;dst.data[i+3]=255;
+    }
+    scanEnhance(dst.data,w,h,mode);ctx.putImageData(dst,0,0);return c;
+  }
+  async function scanLoad(file){
+    if(!file||(!file.type.startsWith('image/')&&!/\.(jpe?g|png|webp|heic|heif)$/i.test(file.name||'')))throw Error('Selecione uma fotografia de documento.');
+    if(file.size>40*1024*1024)throw Error('A fotografia excede 40 MB. Use uma resolução menor.');
+    let img=null,url=null;
+    try{
+      if(typeof createImageBitmap==='function'){try{img=await createImageBitmap(file,{imageOrientation:'from-image'});}catch{}}
+      if(!img){url=URL.createObjectURL(file);img=await new Promise((resolve,reject)=>{const i=new Image();i.onload=()=>resolve(i);i.onerror=()=>reject(Error('Formato de foto não suportado pelo navegador. Tente JPEG.'));i.src=url;});}
+      const w=img.width||img.naturalWidth,h=img.height||img.naturalHeight;if(!w||!h)throw Error('Imagem inválida.');
+      const scale=Math.min(1,2600/Math.max(w,h)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(w*scale));c.height=Math.max(1,Math.round(h*scale));const ctx=c.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(img,0,0,c.width,c.height);return c;
+    }finally{if(url)URL.revokeObjectURL(url);img?.close?.();}
+  }
+  function scanAuto(source){
+    const small=document.createElement('canvas'),scale=Math.min(1,300/Math.max(source.width,source.height));small.width=Math.max(1,Math.round(source.width*scale));small.height=Math.max(1,Math.round(source.height*scale));const ctx=small.getContext('2d');ctx.drawImage(source,0,0,small.width,small.height);
+    const q=scanDetect(ctx.getImageData(0,0,small.width,small.height).data,small.width,small.height);
+    return q?.map(p=>({x:p.x*source.width/small.width,y:p.y*source.height/small.height}))||null;
+  }
+  function scanPdfParts(pages){
+    // Minimal standards-compatible PDF with JPEG image XObjects and cross-reference offsets.
+    if(!pages.length||pages.length>scanMaxPages)throw Error('Adicione de 1 a '+scanMaxPages+' páginas.');
+    const parts=[],offsets=[0];let offset=0;
+    const ascii=s=>Uint8Array.from(s,c=>c.charCodeAt(0));
+    function add(data){if(typeof data==='string')data=ascii(data);parts.push(data);offset+=data.length;}
+    function object(id,header,stream){offsets[id]=offset;add(id+' 0 obj\n'+header);if(stream){add('\nstream\n');add(stream);add('\nendstream');}add('\nendobj\n');}
+    add('%PDF-1.4\n%');add(new Uint8Array([226,227,207,211]));add('\n');
+    object(1,'<< /Type /Catalog /Pages 2 0 R >>');
+    object(2,'<< /Type /Pages /Count '+pages.length+' /Kids ['+pages.map((_,i)=>(3+3*i)+' 0 R').join(' ')+'] >>');
+    pages.forEach((p,i)=>{
+      const pageId=3+i*3,imageId=pageId+1,contentId=pageId+2,scale=842/Math.max(p.width,p.height),w=(p.width*scale).toFixed(3),h=(p.height*scale).toFixed(3);
+      object(pageId,'<< /Type /Page /Parent 2 0 R /MediaBox [0 0 '+w+' '+h+'] /Resources << /XObject << /Im0 '+imageId+' 0 R >> >> /Contents '+contentId+' 0 R >>');
+      object(imageId,'<< /Type /XObject /Subtype /Image /Width '+p.width+' /Height '+p.height+' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+p.bytes.length+' >>',p.bytes);
+      const stream=ascii('q\n'+w+' 0 0 '+h+' 0 0 cm\n/Im0 Do\nQ\n');
+      object(contentId,'<< /Length '+stream.length+' >>',stream);
+    });
+    const xref=offset;add('xref\n0 '+offsets.length+'\n0000000000 65535 f \n');for(let i=1;i<offsets.length;i++)add(String(offsets[i]).padStart(10,'0')+' 00000 n \n');
+    add('trailer\n<< /Size '+offsets.length+' /Root 1 0 R >>\nstartxref\n'+xref+'\n%%EOF\n');
+    if(offset>scanMaxBytes)throw Error('O PDF excede 20 MB. Digitalize em grupos menores.');
+    return parts;
+  }
+  function bindDocumentScanner(form){
+    const fileInput=form.querySelector('[name=_file]'),area=form.querySelector('[data-scan-area]'),camera=form.querySelector('[data-scan-camera]'),gallery=form.querySelector('[data-scan-gallery]'),status=form.querySelector('[data-attachment-status]');
+    if(!fileInput||!area||!camera||!gallery||!status)return;
+    let pages=[],source=null,quad=null,mode='color',busy=false,sequence=0,drag=-1;
+    const button=(label,fn,primary=false)=>{const b=document.createElement('button');b.type='button';b.className=primary?'mpcms-primary':'mpcms-secondary';b.textContent=label;b.onclick=fn;return b;};
+    const say=t=>{status.textContent=t;};
+    fileInput.addEventListener('change',()=>{if(fileInput.files?.length){scannedAttachments.delete(form);say('Arquivo selecionado: '+fileInput.files[0].name);}});
+    function launch(input){if(busy)return;input.value='';input.click();}
+    function reset(){sequence++;busy=false;source=null;quad=null;pages=[];area.replaceChildren();area.hidden=true;drag=-1;}
+    form.querySelector('[data-start-scan]').onclick=()=>launch(camera);
+    form.querySelector('[data-scan-from-gallery]').onclick=()=>launch(gallery);
+    function rotateSource(){if(!source)return;const c=document.createElement('canvas');c.width=source.height;c.height=source.width;const x=c.getContext('2d');x.translate(c.width,0);x.rotate(Math.PI/2);x.drawImage(source,0,0);const oldHeight=source.height;quad=[quad[3],quad[0],quad[1],quad[2]].map(p=>({x:oldHeight-p.y,y:p.x}));source=c;render();}
+    async function receive(file){
+      if(!file||busy)return;if(pages.length>=scanMaxPages){say('Limite de '+scanMaxPages+' páginas por PDF.');return;}
+      const seq=++sequence;busy=true;say('Preparando fotografia no celular…');
+      try{const img=await scanLoad(file);if(seq!==sequence||!form.isConnected)return;source=img;const detected=scanAuto(img);quad=detected||scanInset(img.width,img.height);say(detected?'Contorno sugerido automaticamente. Confira os quatro cantos.':'Contorno não confirmado. Arraste os quatro cantos até a borda do papel.');area.hidden=false;render();}
+      catch(e){if(seq===sequence)say(e.message||'Não foi possível abrir a imagem.');}finally{if(seq===sequence)busy=false;}
+    }
+    for(const input of [camera,gallery])input.addEventListener('change',()=>{const file=input.files?.[0];input.value='';receive(file);});
+    function render(){
+      area.replaceChildren();area.hidden=false;
+      const heading=document.createElement('h3');heading.textContent='Digitalização de documento — '+pages.length+' página(s) pronta(s)';area.append(heading);
+      const instructions=document.createElement('p');instructions.textContent=source?'Arraste os quatro pontos verdes até as extremidades da folha. Confira o resultado antes de guardar a página.':'Capture a próxima folha ou anexe o PDF ao formulário.';area.append(instructions);
+      const tools=document.createElement('div');tools.style.cssText='display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;';
+      if(source){
+        const canvas=document.createElement('canvas'),scale=Math.min(1,800/Math.max(source.width,source.height));canvas.width=Math.max(1,Math.round(source.width*scale));canvas.height=Math.max(1,Math.round(source.height*scale));canvas.style.cssText='display:block;max-width:100%;width:auto;max-height:55vh;height:auto;object-fit:contain;margin:12px auto;touch-action:none;border:1px solid #b5d1c9;border-radius:8px;background:#e6efec;';canvas.setAttribute('aria-label','Imagem da folha com quatro cantos ajustáveis');
+        const ctx=canvas.getContext('2d');
+        function paint(){ctx.drawImage(source,0,0,canvas.width,canvas.height);const q=quad.map(p=>({x:p.x*canvas.width/source.width,y:p.y*canvas.height/source.height}));ctx.strokeStyle='#008f63';ctx.lineWidth=3;ctx.beginPath();q.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.closePath();ctx.stroke();for(const p of q){ctx.beginPath();ctx.arc(p.x,p.y,Math.max(7,canvas.width/65),0,Math.PI*2);ctx.fillStyle='#00a86b';ctx.fill();ctx.strokeStyle='#fff';ctx.stroke();}}
+        function point(e){const r=canvas.getBoundingClientRect();return {x:Math.max(0,Math.min(source.width,(e.clientX-r.left)*source.width/r.width)),y:Math.max(0,Math.min(source.height,(e.clientY-r.top)*source.height/r.height))};}
+        canvas.onpointerdown=e=>{if(busy)return;const p=point(e);drag=quad.map((v,i)=>({i,d:scanDistance(v,p)})).sort((a,b)=>a.d-b.d)[0].i;canvas.setPointerCapture?.(e.pointerId);quad[drag]=p;paint();};
+        canvas.onpointermove=e=>{if(drag<0||busy)return;quad[drag]=point(e);paint();};canvas.onpointerup=canvas.onpointercancel=()=>{drag=-1;};
+        paint();area.append(canvas);
+        const select=document.createElement('select');select.setAttribute('aria-label','Melhoria da imagem');for(const [value,label] of [['color','Cor aprimorada — preserva carimbos'],['gray','Tons de cinza — melhora leitura'],['original','Cor original — apenas recorte']]){const option=document.createElement('option');option.value=value;option.textContent=label;select.append(option);}select.value=mode;select.onchange=()=>{mode=select.value;preview.replaceChildren();};area.append(select);
+        const preview=document.createElement('div');preview.setAttribute('aria-live','polite');
+        tools.append(button('Detectar contorno',()=>{if(busy)return;const d=scanAuto(source);quad=d||scanInset(source.width,source.height);paint();preview.replaceChildren();say(d?'Contorno sugerido. Confira os cantos.':'Ajuste os cantos manualmente.');}),button('Girar 90°',()=>{if(!busy)rotateSource();}),button('Ver prévia melhorada',()=>{if(busy)return;try{const c=scanRectify(source,quad,mode,1000);c.style.cssText='display:block;max-width:100%;height:auto;max-height:55vh;margin:10px auto;border:1px solid #b5d1c9;';preview.replaceChildren(c);say('Prévia processada. Confira texto, assinaturas e carimbos.');}catch(e){say(e.message);}}),button('Refazer foto',()=>launch(camera)));
+        area.append(tools,preview);
+        area.append(button('Guardar esta página',async()=>{if(busy)return;busy=true;const seq=sequence;say('Corrigindo perspectiva e qualidade…');try{const c=scanRectify(source,quad,mode),blob=await new Promise((resolve,reject)=>c.toBlob(b=>b?resolve(b):reject(Error('Não foi possível gerar a página.')),'image/jpeg',.89));const bytes=new Uint8Array(await blob.arrayBuffer());if(seq!==sequence||!form.isConnected)return;const total=pages.reduce((a,p)=>a+p.bytes.length,0)+bytes.length;if(total>scanMaxBytes-50000)throw Error('Limite de 20 MB por PDF. Use menos páginas.');pages.push({width:c.width,height:c.height,bytes});source=null;quad=null;render();say('Página '+pages.length+' guardada no celular.');}catch(e){if(seq===sequence)say(e.message);}finally{if(seq===sequence)busy=false;}},true));
+      }else{
+        if(pages.length){const summary=document.createElement('p');summary.textContent=pages.map((p,i)=>'Página '+(i+1)+' ('+Math.round(p.bytes.length/1024)+' KB)').join(' • ');area.append(summary);}
+        if(pages.length<scanMaxPages)tools.append(button('Escanear próxima página',()=>launch(camera),true),button('Usar foto da galeria',()=>launch(gallery)));
+        if(pages.length)tools.append(button('Remover última página',()=>{if(busy)return;pages.pop();render();say('Última página removida.');}),button('Anexar PDF digitalizado',()=>{if(busy)return;try{const count=pages.length,parts=scanPdfParts(pages),blob=new Blob(parts,{type:'application/pdf'}),file=new File([blob],'documento-digitalizado-'+Date.now()+'.pdf',{type:'application/pdf'});if(file.size>scanMaxBytes)throw Error('O PDF excede 20 MB.');fileInput.value='';scannedAttachments.set(form,file);reset();say('PDF anexado: '+count+' página(s) • '+(file.size/1024/1024).toFixed(2)+' MB. '+(trainingProfile?'Modo de treinamento: não será publicado.':'O documento será enviado somente ao salvar e publicar.'));}catch(e){say(e.message);}},true));
+        area.append(tools);
+      }
+      const bottom=document.createElement('div');bottom.style.cssText='display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;';bottom.append(button('Cancelar digitalização',()=>{reset();say(scannedAttachments.has(form)?'PDF anterior mantido.':fileInput.files?.length?'Arquivo anterior mantido.':'Digitalização cancelada.');}));area.append(bottom);
+    }
+    form.querySelector('[data-remove-attachment]').onclick=()=>{fileInput.value='';scannedAttachments.delete(form);reset();say('Nenhum novo documento selecionado.');};
+  }
+
   function renderForm(schema,record){
     const view=document.querySelector('.mpcms-view'),data=record?.data||{};
-    view.innerHTML=`<div class="mpcms-form-page"><button class="mpcms-back" type="button">← Voltar para ${esc(schema.title)}</button><div class="mpcms-form-card"><div class="mpcms-form-title"><div><span class="mpcms-kicker">${record?'EDITAR REGISTRO':'NOVO REGISTRO'}</span><h2>${record?'Editar':'Cadastrar'} ${esc(schema.title)}</h2><p>Preencha os campos oficiais abaixo. Você pode salvar como rascunho antes de publicar.</p></div></div><form id="mpcmsForm"><section><h3>Identificação</h3><div class="mpcms-grid2"><label>Título do registro<input name="_title" value="${esc(record?.title||'')}" required></label><label>Resumo curto<input name="_summary" value="${esc(record?.summary||'')}"></label></div></section><section><h3>Informações do módulo</h3>${schema.allows_statement?`<label class="mpcms-statement-toggle"><input type="checkbox" name="_statement" ${data._statement===true?'checked':''}> Publicar declaração oficial de não ocorrência</label><div data-statement-fields><label>Período<input name="_period" value="${esc(data._period||'')}"></label><label>Justificativa oficial<textarea name="_justification">${esc(data._justification||'')}</textarea></label><label>Autoridade responsável<input name="_authority" value="${esc(data._authority||'')}"></label><label>Data da declaração<input type="date" name="_reference_date" value="${esc(data._reference_date||'')}"></label></div>`:''}<div class="mpcms-grid2" data-module-fields>${(schema.fields||[]).map(f=>inputFor(f,data[f.key])).join('')}</div></section><section><h3>Documento / comprovante</h3><div class="mpcms-grid2"><label>Arquivo oficial<input type="file" name="_file" accept="application/pdf,image/jpeg,image/png,image/webp,text/csv,application/json,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"></label><label>Link público direto do documento, se houver<input type="url" name="_source_url" value="${esc(record?.source_url||'')}" placeholder="https://…"></label></div>${record?.file_url?`<div class="mpcms-current-file">Arquivo atual: <a href="${esc(U.safeUrl(record.file_url))}" target="_blank" rel="noopener">visualizar</a></div>`:''}</section><div class="mpcms-form-actions"><button class="mpcms-secondary" type="submit" data-save="draft">Salvar rascunho</button>${roleCanPublish()?'<button class="mpcms-primary" type="submit" data-save="published">Salvar e publicar</button>':'<button class="mpcms-primary" type="submit" data-save="draft">Enviar para revisão</button>'}${record&&roleCanPublish()?'<button class="mpcms-danger" type="button" data-archive-form>Arquivar</button>':''}</div><div class="mpcms-form-status"></div></form></div></div>`;
+    view.innerHTML=`<div class="mpcms-form-page"><button class="mpcms-back" type="button">← Voltar para ${esc(schema.title)}</button><div class="mpcms-form-card"><div class="mpcms-form-title"><div><span class="mpcms-kicker">${record?'EDITAR REGISTRO':'NOVO REGISTRO'}</span><h2>${record?'Editar':'Cadastrar'} ${esc(schema.title)}</h2><p>Preencha os campos oficiais abaixo. Você pode salvar como rascunho antes de publicar.</p></div></div><form id="mpcmsForm"><section><h3>Identificação</h3><div class="mpcms-grid2"><label>Título do registro<input name="_title" value="${esc(record?.title||'')}" required></label><label>Resumo curto<input name="_summary" value="${esc(record?.summary||'')}"></label></div></section><section><h3>Informações do módulo</h3>${schema.allows_statement?`<label class="mpcms-statement-toggle"><input type="checkbox" name="_statement" ${data._statement===true?'checked':''}> Publicar declaração oficial de não ocorrência</label><div data-statement-fields><label>Período<input name="_period" value="${esc(data._period||'')}"></label><label>Justificativa oficial<textarea name="_justification">${esc(data._justification||'')}</textarea></label><label>Autoridade responsável<input name="_authority" value="${esc(data._authority||'')}"></label><label>Data da declaração<input type="date" name="_reference_date" value="${esc(data._reference_date||'')}"></label></div>`:''}<div class="mpcms-grid2" data-module-fields>${(schema.fields||[]).map(f=>inputFor(f,data[f.key])).join('')}</div></section><section><h3>Documento / comprovante</h3><div class="mpcms-grid2"><div><label>Arquivo oficial<input type="file" name="_file" accept="application/pdf,image/jpeg,image/png,image/webp,text/csv,application/json,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"></label><div style="display:flex;flex-wrap:wrap;gap:8px;margin:8px 0"><button type="button" class="mpcms-primary" data-start-scan>Escanear documento</button><button type="button" class="mpcms-secondary" data-scan-from-gallery>Digitalizar foto da galeria</button><button type="button" class="mpcms-secondary" data-remove-attachment>Remover seleção</button></div><input type="file" accept="image/*" capture="environment" data-scan-camera aria-label="Capturar documento com a câmera" style="position:absolute;width:1px;height:1px;opacity:0;padding:0;pointer-events:none" tabindex="-1"><input type="file" accept="image/*" data-scan-gallery aria-label="Escolher foto para digitalizar" style="position:absolute;width:1px;height:1px;opacity:0;padding:0;pointer-events:none" tabindex="-1"><p data-attachment-status role="status" style="font-size:13px;overflow-wrap:anywhere">Nenhum novo documento selecionado.</p></div><label>Link público direto do documento, se houver<input type="url" name="_source_url" value="${esc(record?.source_url||'')}" placeholder="https://…"></label></div><div data-scan-area hidden style="padding:14px;background:#f5faf8;border:1px solid #c4ded4;border-radius:12px;margin:12px 0"></div>${record?.file_url?`<div class="mpcms-current-file">Arquivo atual: <a href="${esc(U.safeUrl(record.file_url))}" target="_blank" rel="noopener">visualizar</a></div>`:''}</section><div class="mpcms-form-actions"><button class="mpcms-secondary" type="submit" data-save="draft">Salvar rascunho</button>${roleCanPublish()?'<button class="mpcms-primary" type="submit" data-save="published">Salvar e publicar</button>':'<button class="mpcms-primary" type="submit" data-save="draft">Enviar para revisão</button>'}${record&&roleCanPublish()?'<button class="mpcms-danger" type="button" data-archive-form>Arquivar</button>':''}</div><div class="mpcms-form-status"></div></form></div></div>`;
     view.querySelector('.mpcms-back').addEventListener('click',()=>openModule(schema.module));
-    const form=view.querySelector('#mpcmsForm');const toggle=form.querySelector('[name=_statement]');function statementMode(){const on=toggle?.checked;form.querySelector('[data-statement-fields]')?.toggleAttribute('hidden',!on);form.querySelectorAll('[data-module-fields] input,[data-module-fields] select,[data-module-fields] textarea').forEach(n=>n.disabled=!!on);}
+    const form=view.querySelector('#mpcmsForm');bindDocumentScanner(form);const toggle=form.querySelector('[name=_statement]');function statementMode(){const on=toggle?.checked;form.querySelector('[data-statement-fields]')?.toggleAttribute('hidden',!on);form.querySelectorAll('[data-module-fields] input,[data-module-fields] select,[data-module-fields] textarea').forEach(n=>n.disabled=!!on);}
     if(toggle){toggle.onchange=statementMode;statementMode();}
     // Drafts can be incomplete; publication validation runs both here and in the database.
     form.noValidate=true;
@@ -272,7 +440,7 @@
     try{
       const fd=new FormData(form),payloadData={};if(!String(fd.get('_title')||'').trim())throw Error('Informe o título do registro.');(schema.fields||[]).forEach(f=>{let v=fd.get(f.key);if(f.type==='number'||f.type==='currency'){v=v===''?null:Number(v)}payloadData[f.key]=v;});
       if(fd.get('_statement')==='on'){for(const k of Object.keys(payloadData))delete payloadData[k];payloadData._statement=true;for(const k of ['_period','_justification','_authority','_reference_date'])payloadData[k]=String(fd.get(k)||'').trim();}
-      const file=fd.get('_file');
+      const file=scannedAttachments.get(form)||fd.get('_file');
       if(status==='published'){const errors=U.validate(schema,{title:String(fd.get('_title')||''),data:payloadData,file_url:file?.size?'https://documento.local/selecionado':record?.file_url,source_url:String(fd.get('_source_url')||'')});if(errors.length)throw Error(errors.join(' '));}
       if(file?.size&&status!=='published')throw Error('Salve o rascunho sem o arquivo. Anexe o documento público ao publicar.');
       const uploaded=await uploadFile(file,schema.module);
