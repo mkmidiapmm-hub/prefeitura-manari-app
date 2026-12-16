@@ -173,6 +173,99 @@
     nav.querySelector('[data-sector-home]')?.addEventListener('click',()=>showSector(null));
     nav.querySelectorAll('[data-sector-tab]').forEach(b=>b.addEventListener('click',()=>showSector(b.dataset.sectorTab)));
   }
+
+  // Visual de contratações: somente navegação e leitura dos registros já autorizados.
+  function procurementNavigation(nav,group){
+    const shell=document.querySelector('.mpcms-shell');
+    const active=group?.id==='licitacoes';
+    shell.classList.toggle('mpcms-procurement',active);
+    shell.querySelector('.mpcms-top h1').textContent=active?'Licitações e Contratos':'Central de Gestão do Portal';
+    if(!active)return;
+    const buckets=[
+      ['Processos de contratação',['licitacoes','dispensas_inexigibilidades','atas_srp','plano_contratacoes']],
+      ['Contratos',['contratos','fiscais_contratos']],
+      ['Cadastros',['fornecedores','sancionados']]
+    ];
+    for(const [title,ids] of buckets){
+      const buttons=[...nav.querySelectorAll('[data-cms-module]')].filter(b=>ids.includes(b.dataset.cmsModule));
+      if(!buttons.length)continue;
+      const menu=document.createElement('details');menu.className='mpcms-proc-menu';
+      const summary=document.createElement('summary');summary.textContent=title;
+      const body=document.createElement('div');body.className='mpcms-proc-submenu';
+      menu.append(summary,body);nav.append(menu);
+      for(const button of buttons){body.append(button);button.addEventListener('click',()=>{menu.open=false;});}
+    }
+    const pending=nav.querySelector('[data-pntp-review]');if(pending)nav.append(pending);
+    nav.querySelectorAll('.mpcms-proc-menu').forEach(menu=>menu.addEventListener('toggle',()=>{if(menu.open)nav.querySelectorAll('.mpcms-proc-menu[open]').forEach(other=>{if(other!==menu)other.open=false;});}));
+  }
+  function procurementDashboard(group,host){
+    const epoch=requestEpoch;
+    const allowedModules=group.modules.filter(s=>allowed(s.module));
+    const primary=allowedModules.filter(s=>['licitacoes','contratos'].includes(s.module));
+    host.innerHTML='<section class="mpcms-proc-heading"><div><span class="mpcms-kicker">PREFEITURA MUNICIPAL DE MANARI</span><h2>Tela inicial</h2><p>Acompanhe os registros de contratação e contratos disponíveis na Central de Gestão.</p></div></section><section aria-label="Indicadores de registros" class="mpcms-proc-indicators"></section><section class="mpcms-proc-card"><div class="mpcms-proc-section-title"><h3>Serviços do setor</h3><span>'+allowedModules.length+' módulo(s) autorizado(s)</span></div><div class="mpcms-workspace-grid">'+allowedModules.map(m=>'<button type="button" class="mpcms-workspace-card" data-open-work-module="'+esc(m.module)+'"><span class="mpcms-card-symbol" aria-hidden="true">▤</span><strong>'+esc(m.title)+'</strong><small>'+esc(m.description||'Gerenciar registros')+'</small><span class="mpcms-card-action">Abrir módulo →</span></button>').join('')+'</div></section><div class="mpcms-proc-recent"></div>';
+    host.querySelectorAll('[data-open-work-module]').forEach(b=>b.onclick=()=>openModule(b.dataset.openWorkModule));
+    const indicator=host.querySelector('.mpcms-proc-indicators');
+    const recent=host.querySelector('.mpcms-proc-recent');
+    if(!primary.length){indicator.hidden=true;return;}
+    const tileDefs=primary.flatMap(m=>[['draft','Rascunhos'],['published','Publicados'],['archived','Arquivados']].map(([status,label])=>({module:m.module,title:m.title,status,label})));
+    for(const item of tileDefs){
+      const b=document.createElement('button');b.type='button';b.className='mpcms-proc-indicator';
+      b.dataset.procModule=item.module;b.dataset.procStatus=item.status;
+      b.dataset.kind=item.status;b.disabled=true;
+      const label=document.createElement('span');label.textContent=item.title+' · '+item.label;
+      const value=document.createElement('strong');value.textContent='…';
+      const hint=document.createElement('small');hint.textContent='Carregando…';
+      b.append(label,value,hint);indicator.append(b);
+      b.onclick=async()=>{
+        if(requestEpoch!==epoch)return;
+        const opening=openModule(item.module),expected=requestEpoch;await opening;
+        if(requestEpoch!==expected||activeModule!==item.module)return;
+        const filter=document.querySelector('.mpcms-view [data-status]');if(filter){filter.value=item.status;renderRows(schemas.find(s=>s.module===item.module));}
+      };
+    }
+    for(const m of primary){
+      const section=document.createElement('section');section.className='mpcms-proc-card';
+      const h=document.createElement('h3');h.textContent='Últimos registros alterados — '+m.title;
+      const status=document.createElement('p');status.textContent='Carregando registros…';status.setAttribute('role','status');
+      section.append(h,status);recent.append(section);
+      loadRecords(m.module).then(list=>{
+        if(requestEpoch!==epoch||selectedSector!==group.id)return;
+        for(const tile of indicator.querySelectorAll('[data-proc-module]')){
+          if(tile.dataset.procModule!==m.module)continue;
+          tile.querySelector('strong').textContent=String(list.filter(r=>r.status===tile.dataset.procStatus).length);
+          tile.querySelector('small').textContent='Consultar registros';tile.disabled=false;
+        }
+        if(!list.length){status.textContent='Sem informações';return;}
+        status.remove();
+        const wrap=document.createElement('div');wrap.className='mpcms-table-wrap';
+        const table=document.createElement('table');table.className='mpcms-table mpcms-proc-recent-table';
+        const head=table.createTHead().insertRow();
+        for(const label of ['Registro','Última alteração','Status','Ação']){const th=document.createElement('th');th.scope='col';th.textContent=label;head.append(th);}
+        const body=table.createTBody();
+        for(const record of list.slice(0,5)){
+          const row=body.insertRow();
+          row.insertCell().textContent=record.title||'Sem título';
+          const date=new Date(record.updated_at||'');row.insertCell().textContent=Number.isNaN(date.getTime())?'Não informada':date.toLocaleDateString('pt-BR');
+          row.insertCell().textContent=statusLabel(record.status);
+          const button=document.createElement('button');button.type='button';button.className='mpcms-secondary';button.textContent='Visualizar';
+          button.onclick=async()=>{
+            if(requestEpoch!==epoch)return;
+            const opening=openModule(m.module),expected=requestEpoch;await opening;
+            if(requestEpoch!==expected||activeModule!==m.module)return;
+            const current=records.find(r=>r.id===record.id);
+            if(current)renderPreview(schemas.find(s=>s.module===m.module),current);
+          };
+          row.insertCell().append(button);
+        }
+        wrap.append(table);section.append(wrap);
+      }).catch(()=>{
+        if(requestEpoch!==epoch)return;
+        status.textContent='Não foi possível consultar os registros. Abra o módulo para tentar novamente.';
+        for(const tile of indicator.querySelectorAll('[data-proc-module]'))if(tile.dataset.procModule===m.module){tile.querySelector('strong').textContent='—';tile.querySelector('small').textContent='Consulta indisponível';}
+      });
+    }
+  }
+
   function showSector(id){
     if(id===null&&staff.role!=='admin')return;
     const group=groups.find(g=>g.id===id);
@@ -187,6 +280,7 @@
       host.querySelector('[data-training-picker]').onclick=chooseTraining;
       host.querySelectorAll('[data-open-sector]').forEach(b=>b.onclick=()=>showSector(b.dataset.openSector));return;
     }
+    if(group.id==='licitacoes'){procurementDashboard(group,host);return;}
     host.innerHTML='<div class="mpcms-workspace-head"><span class="mpcms-kicker">ÁREA DE TRABALHO</span><h2>'+esc(group.name)+'</h2><p>Escolha a informação que deseja atualizar. '+(roleCanPublish()?'Você pode revisar e publicar registros autorizados.':'Você pode cadastrar e preparar rascunhos para revisão.')+'</p></div><div class="mpcms-workspace-grid">'+group.modules.map(m=>'<button type="button" class="mpcms-workspace-card" data-open-work-module="'+esc(m.module)+'"><span class="mpcms-card-symbol" aria-hidden="true">▤</span><strong>'+esc(m.title)+'</strong><small>'+esc(m.description||'Cadastro e gestão das informações oficiais')+'</small><span class="mpcms-card-action">Abrir módulo →</span></button>').join('')+'</div>';
     host.querySelectorAll('[data-open-work-module]').forEach(b=>b.onclick=()=>openModule(b.dataset.openWorkModule));
   }
@@ -198,6 +292,7 @@
     nav.querySelector('[data-workspace-home]').onclick=()=>showSector(selectedSector);
     nav.querySelector('[data-pntp-review]').onclick=()=>{requestEpoch++;activeModule=null;records=[];document.querySelector('.mpcms-side').classList.remove('open');document.querySelector('.mpcms-top p').textContent='Pendências da Transparência';const host=document.querySelector('.mpcms-view');const inner=document.createElement('div');host.replaceChildren(inner);window.ManariPntpReview.open({client:trainingProfile?reviewTrainingClient(client,staff,schemas):client,staff,schemas,host:inner});};
     nav.querySelectorAll('[data-cms-module]').forEach(b=>{b.classList.toggle('active',b.dataset.cmsModule===activeModule);b.addEventListener('click',()=>openModule(b.dataset.cmsModule));});
+    procurementNavigation(nav,group);
   }
   async function openModule(module){
     const schema=schemas.find(s=>s.module===module),group=groups.find(g=>g.modules.some(m=>m.module===module));

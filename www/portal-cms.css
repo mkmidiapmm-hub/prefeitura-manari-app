@@ -29,3 +29,76 @@
 .mpcms-exit,.mpcms-logout{flex-shrink:0}.mpcms-logout{border:1px solid rgba(255,255,255,.18);background:transparent;color:#fff;border-radius:12px;min-height:44px;font:inherit;font-weight:700;cursor:pointer}
 @media(max-width:900px){.mpcms-sector-tabs{padding:9px 12px;gap:7px}.mpcms-workspace-head h2{font-size:23px}.mpcms-workspace-grid{gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr))}.mpcms-workspace-card{padding:15px;min-height:145px}}
 @media(max-width:440px){.mpcms-workspace-grid{grid-template-columns:1fr}.mpcms-workspace-card{min-height:118px}.mpcms-sector-tabs button{font-size:12px}}
+
+/* Licitações e Contratos — identidade administrativa azul, restrita ao setor. */
+.mpcms-procurement{--proc-top-dark:#1f3f73;--proc-top:#2f66ad;--proc-primary:#1769c2;--proc-bg:#f5f7fa;--proc-text:#1e293b;--proc-line:#cbd5e1;--proc-shadow:0 2px 8px rgb(15 23 42 / 12%);color:var(--proc-text);background:var(--proc-bg);font:16px/1.5 "Open Sans","Segoe UI",Arial,sans-serif}
+.mpcms-procurement .mpcms-side{background:var(--proc-top);color:#fff}
+.mpcms-procurement .mpcms-brand img{border-radius:6px}
+.mpcms-procurement .mpcms-modules button:hover,.mpcms-procurement .mpcms-modules button.active{background:#1f3f73;color:#fff}
+.mpcms-procurement .mpcms-top{background:#fff;box-shadow:var(--proc-shadow);border-bottom:0}
+.mpcms-procurement .mpcms-top h1,.mpcms-procurement .mpcms-module-head h2,.mpcms-procurement .mpcms-form-title h2,.mpcms-procurement .mpcms-preview h2{color:var(--proc-text)}
+.mpcms-procurement .mpcms-sector-tabs button[aria-pressed=true],.mpcms-procurement .mpcms-primary{background:var(--proc-primary);border-color:var(--proc-primary);color:#fff}
+.mpcms-procurement .mpcms-kicker,.mpcms-procurement .mpcms-card-action{color:#11539b}
+.mpcms-procurement .mpcms-proc-menu{position:relative;min-width:0}
+.mpcms-procurement .mpcms-proc-menu summary{cursor:pointer;list-style:none;color:#fff;font-size:14px;font-weight:700;padding:10px;min-height:44px;display:flex;align-items:center;gap:8px}
+.mpcms-procurement .mpcms-proc-menu summary::-webkit-details-marker{display:none}
+.mpcms-procurement .mpcms-proc-menu summary::after{content:"▾";margin-left:auto}
+.mpcms-procurement .mpcms-proc-menu[open] summary::after{content:"▴"}
+.mpcms-procurement .mpcms-proc-submenu{background:#fff;color:var(--proc-text);padding:6px;border-radius:6px;box-shadow:var(--proc-shadow)}
+.mpcms-procurement .mpcms-proc-submenu button{color:var(--proc-text);border-radius:4px;min-height:44px}
+.mpcms-procurement .mpcms-proc-submenu button small{opacity:1;color:inherit}
+.mpcms-procurement .mpcms-proc-heading{margin:0 0 20px}
+.mpcms-procurement .mpcms-proc-heading h2{font-size:24px;margin:4px 0;color:var(--proc-text)}
+.mpcms-procurement .mpcms-proc-heading p{margin:6px 0;color:#52606f}
+.mpcms-procurement .mpcms-proc-indicators{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:0 0 20px}
+.mpcms-procurement .mpcms-proc-indicator{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;min-height:132px;padding:16px;border:0;border-radius:6px;background:var(--proc-top);color:white;box-shadow:var(--proc-shadow);font:inherit;cursor:pointer;text-align:center}
+.mpcms-procurement .mpcms-proc-indicator[data-kind=draft]{background:#375a8b}
+.mpcms-procurement .mpcms-proc-indicator[data-kind=archived]{background:#52606f}
+.mpcms-procurement .mpcms-proc-indicator strong{font-size:32px;line-height:1.2}
+.mpcms-procurement .mpcms-proc-indicator span{font-size:15px;font-weight:700}
+.mpcms-procurement .mpcms-proc-indicator small{font-size:12px;color:#fff}
+.mpcms-procurement .mpcms-proc-indicator:disabled{cursor:default}
+.mpcms-procurement .mpcms-proc-card{background:#fff;box-shadow:var(--proc-shadow);border:1px solid #e1e7ee;border-radius:6px;margin:0 0 20px;padding:22px;min-width:0}
+.mpcms-procurement .mpcms-proc-card h3{margin:0 0 16px;color:var(--proc-text);font-size:18px}
+.mpcms-procurement .mpcms-proc-card p{color:#52606f;margin:0}
+.mpcms-procurement .mpcms-proc-section-title{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;align-items:baseline}
+.mpcms-procurement .mpcms-proc-section-title span{color:#52606f;font-size:13px}
+.mpcms-procurement .mpcms-workspace-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.mpcms-procurement .mpcms-workspace-card{border-radius:6px;color:var(--proc-text);border-color:var(--proc-line);min-height:145px}
+.mpcms-procurement .mpcms-workspace-card:hover{border-color:var(--proc-primary);background:#f4f8fe}
+.mpcms-procurement .mpcms-card-symbol{background:#e8f0fb;color:#11539b;border-radius:6px}
+.mpcms-procurement .mpcms-proc-recent-table th{background:#eef2f7;color:#334155}
+.mpcms-procurement .mpcms-proc-recent-table tbody tr:nth-child(even){background:#f8fafc}
+.mpcms-procurement .mpcms-proc-recent-table td{overflow-wrap:anywhere}
+.mpcms-procurement :is(button,summary,a):focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+@media(min-width:901px){
+ .mpcms-shell.mpcms-procurement{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
+ .mpcms-procurement .mpcms-side{position:relative;z-index:10;display:flex;flex-direction:row;align-items:center;flex-wrap:wrap;gap:9px 16px;overflow:visible;padding:38px 24px 12px}
+ .mpcms-procurement .mpcms-side::before{content:"CENTRAL DE GESTÃO MUNICIPAL • LICITAÇÕES E CONTRATOS";position:absolute;inset:0 0 auto;background:var(--proc-top-dark);text-align:center;padding:5px 8px;font-size:11px;font-weight:700;letter-spacing:.04em}
+ .mpcms-procurement .mpcms-brand{border:0;padding:0;gap:9px}
+ .mpcms-procurement .mpcms-brand img{width:42px;height:42px}
+ .mpcms-procurement .mpcms-brand b{font-size:16px}
+ .mpcms-procurement .mpcms-brand span{font-size:11px;opacity:1}
+ .mpcms-procurement .mpcms-modules{flex:1 1 460px;flex-direction:row;align-items:center;flex-wrap:wrap;gap:4px}
+ .mpcms-procurement .mpcms-modules>button{width:auto;align-items:center;padding:10px;border-radius:5px}
+ .mpcms-procurement .mpcms-modules>button>span,.mpcms-procurement .mpcms-modules>button small{display:none}
+ .mpcms-procurement .mpcms-proc-submenu{position:absolute;z-index:12;top:100%;left:0;width:min(290px,80vw)}
+ .mpcms-procurement .mpcms-user{order:2;padding:6px 10px;border-radius:5px;max-width:250px;overflow-wrap:anywhere}
+ .mpcms-procurement .mpcms-user strong{font-size:13px}
+ .mpcms-procurement .mpcms-user span,.mpcms-procurement .mpcms-user small{font-size:11px;margin-top:0;opacity:1}
+ .mpcms-procurement .mpcms-exit,.mpcms-procurement .mpcms-logout{order:3;margin:0;padding:6px 10px;border-radius:5px;font-size:12px;min-height:38px}
+ .mpcms-procurement .mpcms-main{overflow:auto;width:100%}
+}
+@media(max-width:900px){
+ .mpcms-procurement .mpcms-top{background:var(--proc-top);color:#fff}
+ .mpcms-procurement .mpcms-top h1,.mpcms-procurement .mpcms-top p{color:#fff}
+ .mpcms-procurement .mpcms-proc-indicators,.mpcms-procurement .mpcms-workspace-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .mpcms-procurement .mpcms-proc-card{padding:16px}
+ .mpcms-procurement .mpcms-proc-recent-table{display:table;min-width:560px;width:100%}
+ .mpcms-procurement .mpcms-proc-recent-table thead{display:table-header-group}
+ .mpcms-procurement .mpcms-proc-recent-table tbody{display:table-row-group}
+ .mpcms-procurement .mpcms-proc-recent-table tr{display:table-row}
+ .mpcms-procurement .mpcms-proc-recent-table td,.mpcms-procurement .mpcms-proc-recent-table th{display:table-cell;width:auto;padding:12px}
+ .mpcms-procurement .mpcms-proc-recent-table td::before{content:none}
+}
+@media(max-width:520px){.mpcms-procurement .mpcms-proc-indicators,.mpcms-procurement .mpcms-workspace-grid{grid-template-columns:1fr}.mpcms-procurement .mpcms-proc-indicator{min-height:112px}}
