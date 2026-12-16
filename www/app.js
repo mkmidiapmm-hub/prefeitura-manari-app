@@ -38,7 +38,7 @@
     'Contracheque Online':'./servidor/',
     'Portal do Servidor':'./servidor/',
     'Licitações e Contratos':'https://w3d.app.br/manari/licitacoes/processos-licitatorios/',
-    'Portal da Transparência':'https://w3d.app.br/manari/',
+    'Portal da Transparência':'/transparencia/',
     'Prestação de Contas':'https://w3d.app.br/manari/',
     'IPTU':'https://www.municipioonline.com.br/pe/prefeitura/manari/contribuinte/imovel/iptu',
     'Tributos':'https://www.municipioonline.com.br/pe/prefeitura/manari/',
@@ -245,7 +245,7 @@
   }
   function values(items){return `<div class="quick-values">${items.map(v=>`<div class="quick-value"><div class="quick-value-icon">${v[0]}</div><strong>${v[1]}</strong></div>`).join('')}</div>`}
   function serviceCards(items,department){if(department&&window.ManariSectorServices)return window.ManariSectorServices.cards(items,department,location.href);const symbols=['▣','⌁','⌂','✚','◉','✓'];return `<div class="service-grid">${items.map((s,i)=>`<article class="service-card"><div class="service-icon">${symbols[i%symbols.length]}</div><div><h3>${s[0]}</h3><p>${s[1]}</p><button class="service-link" data-service="${s[0]}">Acessar serviço</button></div></article>`).join('')}</div>`}
-  function popular(items){return `<div class="popular-grid">${items.slice(0,5).map(s=>`<article class="popular-card"><strong>${s[0]}</strong><p>${s[1]}</p><button class="service-link" data-service="${s[0]}">Abrir</button></article>`).join('')}</div>`}
+  function popular(items){return `<div class="popular-grid">${items.slice(0,6).map(s=>`<article class="popular-card"><strong>${s[0]}</strong><p>${s[1]}</p><button class="service-link" data-service="${s[0]}">Abrir</button></article>`).join('')}</div>`}
   function programs(items){return `<div class="program-band"><div><h2>Áreas de atuação</h2><p>Competências, serviços e informações oficiais da Prefeitura.</p></div>${items.map(x=>`<div><h3>${x}</h3><p>Consulte informações, serviços e ações relacionados a esta área.</p></div>`).join('')}</div>`}
 
   function homeTemplate(){
@@ -254,7 +254,7 @@
       ${strip(null)}
       <section class="home-feature-row"><article class="feature-card"><img src="assets/embedded/3a94c2765408dff0bd1b52460d130e18b923a9a7.webp" alt=""><div><h3>Infraestrutura e Gestão Urbana</h3><p>Mais ruas pavimentadas, iluminação e serviços que transformam Manari.</p><button data-dept="infraestrutura">Saiba mais ›</button></div></article><article class="feature-card"><img src="assets/embedded/4cc53f0e1c48635fa2b5042cf213a886c7a16f8d.webp" alt=""><div><h3>Saúde em Ação</h3><p>Mais atendimentos, prevenção e cuidado para nossa população.</p><button data-dept="saude">Saiba mais ›</button></div></article><article class="feature-card"><img src="assets/embedded/93137f0e595af8fad7fa98c4b0526c702216c3e4.webp" alt=""><div><h3>Educação e Cultura</h3><p>Ensino de qualidade, cultura e oportunidades para o futuro.</p><button data-dept="educacao">Saiba mais ›</button></div></article></section>
       <section class="action-band"><div><h2>Informações oficiais</h2><p>Atendimento e canais institucionais da Prefeitura.</p></div><div class="stat"><strong>0800-666-9090</strong><span>atendimento ao cidadão</span></div><div class="stat"><strong>7h às 13h</strong><span>segunda a sexta-feira</span></div><div class="stat"><strong>Rua Nova, s/n</strong><span>Centro • Manari-PE</span></div></section>
-      <section class="section" id="servicos"><div class="section-head"><div><h2>Serviços mais acessados</h2><p>Acesso rápido aos serviços do cidadão.</p></div></div>${popular([['Carta de Serviços','Consulte os serviços públicos disponíveis.'],['Nota Fiscal Eletrônica','Acesse emissão e validação de NFS-e.'],['Ouvidoria','Registre manifestações e solicitações.'],['Contracheque Online','Acesso do servidor ao contracheque.'],['Licitações e Contratos','Consulte processos licitatórios e contratos.']])}${window.ManariSecurity.shortcut()}</section>
+      <section class="section" id="servicos"><div class="section-head"><div><h2>Serviços mais acessados</h2><p>Acesso rápido aos serviços do cidadão.</p></div></div>${popular([['Carta de Serviços','Consulte os serviços públicos disponíveis.'],['Nota Fiscal Eletrônica','Acesse emissão e validação de NFS-e.'],['Ouvidoria','Registre manifestações e solicitações.'],['Contracheque Online','Acesso do servidor ao contracheque.'],['Licitações e Contratos','Consulte processos licitatórios e contratos.'],['Portal da Transparência','Consulte receitas, despesas, contratos e informações públicas.']])}${window.ManariSecurity.shortcut()}</section>
       ${programs(['Transparência','Acesso à Informação','Licitações e Contratos','Notícias Oficiais'])}
     </div>`;
     const newsFeatures=dynamicHomeFeatures();
@@ -444,7 +444,7 @@
   document.getElementById('openServices').onclick=()=>document.getElementById('servicos')?.scrollIntoView({behavior:'smooth'});
   document.getElementById('newsBtn').onclick=()=>openSimple('Notícias oficiais',officialNewsHtml());
   document.getElementById('galleryBtn').onclick=()=>openSimple('Galeria oficial',officialGalleryHtml());
-  document.getElementById('mobileMenu').onclick=()=>openSimple('Mais opções',`<p><strong>Prefeitura Municipal de Manari</strong><br>Rua Nova, s/n, Centro, CEP 56.565-000<br>0800-666-9090<br>prefeitura@manari.pe.gov.br</p><p><strong>Transportes</strong><br>Secretário: Márcio Pereira da Silva • (81) 98291-2473</p><p><strong>Controle Interno</strong><br>Responsável: Magda Fernanda Vieira • controleinterno@manari.pe.gov.br</p><p><a href="https://w3d.app.br/manari/" target="_blank" rel="noopener noreferrer">Portal da Transparência ↗</a></p>`);
+  document.getElementById('mobileMenu').onclick=()=>openSimple('Mais opções',`<p><strong>Prefeitura Municipal de Manari</strong><br>Rua Nova, s/n, Centro, CEP 56.565-000<br>0800-666-9090<br>prefeitura@manari.pe.gov.br</p><p><strong>Transportes</strong><br>Secretário: Márcio Pereira da Silva • (81) 98291-2473</p><p><strong>Controle Interno</strong><br>Responsável: Magda Fernanda Vieira • controleinterno@manari.pe.gov.br</p><p><a href="/transparencia/">Portal da Transparência →</a></p>`);
   document.getElementById('mediaManagerBtn').onclick=openAdmin;
   document.getElementById('closeAdmin').onclick=()=>adminModal.classList.add('hidden');
   document.getElementById('closeSimpleModal').onclick=()=>simpleModal.classList.add('hidden');
