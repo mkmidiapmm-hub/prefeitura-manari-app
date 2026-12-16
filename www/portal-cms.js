@@ -168,6 +168,7 @@
   function renderNoAccess(){document.querySelector('.mpcms-view').innerHTML='<div class="mpcms-empty"><strong>Nenhum módulo autorizado.</strong><span>Peça ao administrador para liberar o setor correto para este usuário.</span></div>';}
   function renderSectorTabs(){
     const nav=document.querySelector('.mpcms-sector-tabs');
+    nav.hidden=selectedSector==='licitacoes'&&staff.role!=='admin'&&groups.length===1;
     const all=staff.role==='admin'?'<button type="button" data-sector-home aria-pressed="'+(selectedSector===null)+'">Visão geral</button>':'';
     nav.innerHTML=all+groups.map(g=>'<button type="button" data-sector-tab="'+esc(g.id)+'" aria-pressed="'+(selectedSector===g.id)+'">'+esc(g.name)+'</button>').join('');
     nav.querySelector('[data-sector-home]')?.addEventListener('click',()=>showSector(null));
@@ -181,6 +182,7 @@
     shell.classList.toggle('mpcms-procurement',active);
     shell.querySelector('.mpcms-top h1').textContent=active?'Licitações e Contratos':'Central de Gestão do Portal';
     if(!active)return;
+    const home=nav.querySelector('[data-workspace-home] b');if(home)home.textContent='Tela inicial';
     const buckets=[
       ['Processos de contratação',['licitacoes','dispensas_inexigibilidades','atas_srp','plano_contratacoes']],
       ['Contratos',['contratos','fiscais_contratos']],
@@ -193,7 +195,17 @@
       const summary=document.createElement('summary');summary.textContent=title;
       const body=document.createElement('div');body.className='mpcms-proc-submenu';
       menu.append(summary,body);nav.append(menu);
-      for(const button of buttons){body.append(button);button.addEventListener('click',()=>{menu.open=false;});}
+      for(const button of buttons){
+        const id=button.dataset.cmsModule;
+        if(['licitacoes','contratos'].includes(id)){
+          const label=button.querySelector('b');if(label)label.textContent='Pesquisar '+(id==='licitacoes'?'processos':'contratos');
+          button.querySelector('small')?.remove();
+          const add=document.createElement('button');add.type='button';add.textContent=id==='licitacoes'?'Incluir processo':'Incluir contrato';
+          add.onclick=async()=>{menu.open=false;const opening=openModule(id),epoch=requestEpoch;await opening;if(requestEpoch===epoch&&activeModule===id&&document.querySelector('.mpcms-view [data-new]'))renderForm(schemas.find(s=>s.module===id));};
+          body.append(button,add);
+        }else body.append(button);
+        button.addEventListener('click',()=>{menu.open=false;});
+      }
     }
     const pending=nav.querySelector('[data-pntp-review]');if(pending)nav.append(pending);
     nav.querySelectorAll('.mpcms-proc-menu').forEach(menu=>menu.addEventListener('toggle',()=>{if(menu.open)nav.querySelectorAll('.mpcms-proc-menu[open]').forEach(other=>{if(other!==menu)other.open=false;});}));
@@ -202,8 +214,7 @@
     const epoch=requestEpoch;
     const allowedModules=group.modules.filter(s=>allowed(s.module));
     const primary=allowedModules.filter(s=>['licitacoes','contratos'].includes(s.module));
-    host.innerHTML='<section class="mpcms-proc-heading"><div><span class="mpcms-kicker">PREFEITURA MUNICIPAL DE MANARI</span><h2>Tela inicial</h2><p>Acompanhe os registros de contratação e contratos disponíveis na Central de Gestão.</p></div></section><section aria-label="Indicadores de registros" class="mpcms-proc-indicators"></section><section class="mpcms-proc-card"><div class="mpcms-proc-section-title"><h3>Serviços do setor</h3><span>'+allowedModules.length+' módulo(s) autorizado(s)</span></div><div class="mpcms-workspace-grid">'+allowedModules.map(m=>'<button type="button" class="mpcms-workspace-card" data-open-work-module="'+esc(m.module)+'"><span class="mpcms-card-symbol" aria-hidden="true">▤</span><strong>'+esc(m.title)+'</strong><small>'+esc(m.description||'Gerenciar registros')+'</small><span class="mpcms-card-action">Abrir módulo →</span></button>').join('')+'</div></section><div class="mpcms-proc-recent"></div>';
-    host.querySelectorAll('[data-open-work-module]').forEach(b=>b.onclick=()=>openModule(b.dataset.openWorkModule));
+    host.innerHTML='<section class="mpcms-proc-heading"><div><span class="mpcms-kicker">PREFEITURA MUNICIPAL DE MANARI</span><h2>Tela inicial</h2><p>Acompanhe os registros de contratação e contratos disponíveis na Central de Gestão.</p></div></section><section aria-label="Indicadores de registros" class="mpcms-proc-indicators"></section><div class="mpcms-proc-recent"></div>';
     const indicator=host.querySelector('.mpcms-proc-indicators');
     const recent=host.querySelector('.mpcms-proc-recent');
     if(!primary.length){indicator.hidden=true;return;}
@@ -306,7 +317,128 @@
   }
   function statusLabel(s){return s==='published'?'Publicado':s==='archived'?'Arquivado':'Rascunho';}
   function roleCanPublish(){return ['admin','manager','rh'].includes(staff?.role)}
+
+  // A pesquisa usa exclusivamente os campos já cadastrados no schema autorizado.
+  function procurementFilterFields(schema){
+    return (schema.fields||[]).filter(f=>['process_number','contract_number','number','exercise','modality','status_detail','supplier','name','object','type','opening_date','start_date','end_date'].includes(f.key));
+  }
+  function procurementFieldText(f,value){
+    if(value===null||value===undefined||value==='')return '';
+    if(f.type==='currency'&&Number.isFinite(Number(value)))return Number(value).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+    if(f.type==='date'&&/^\d{4}-\d{2}-\d{2}$/.test(String(value)))return String(value).split('-').reverse().join('/');
+    return String(value);
+  }
+  let procurementPage=1;
+  function renderProcurementSearch(schema){
+    const view=document.querySelector('.mpcms-view');
+    const fields=procurementFilterFields(schema);
+    const columns=(schema.fields||[]).filter(f=>['process_number','contract_number','number','exercise','modality','object','supplier','name','estimated_value','homologated_value','amount','status_detail','type'].includes(f.key)).slice(0,6);
+    procurementPage=1;
+    view.innerHTML='<section class="mpcms-proc-title"><div><span class="mpcms-kicker">PESQUISA</span><h2>'+esc(schema.title)+'</h2></div><div class="mpcms-proc-actions"><a href="'+esc(consultationUrl(schema.module))+'" target="_blank" rel="noopener">Ver consulta pública</a><button class="mpcms-secondary" type="button" data-import>Importar CSV</button><button class="mpcms-primary" type="button" data-new>Incluir</button></div></section><form data-proc-search><details class="mpcms-proc-card" open><summary>Filtro de pesquisa</summary><div class="mpcms-proc-filter-grid"><label>Busca geral<input type="search" data-search placeholder="Título, objeto ou informação"></label><label>Status da publicação<select data-status><option value="">Todos</option><option value="published">Publicado</option><option value="draft">Rascunho</option><option value="archived">Arquivado</option></select></label><div data-proc-fields class="mpcms-proc-filter-fields"></div></div><div class="mpcms-proc-center"><button class="mpcms-secondary" type="reset">Limpar</button><button class="mpcms-primary" type="submit">Pesquisar</button></div></details></form><section class="mpcms-proc-card"><div class="mpcms-proc-section-title"><h3>Resultados da pesquisa</h3><button class="mpcms-secondary" type="button" data-proc-export>Exportar XLSX</button></div><div class="mpcms-table-wrap"><table class="mpcms-table mpcms-proc-results"><thead><tr></tr></thead><tbody></tbody></table></div><div class="mpcms-proc-pagination"><button class="mpcms-secondary" type="button" data-proc-prev>Anterior</button><span data-proc-count role="status"></span><button class="mpcms-secondary" type="button" data-proc-next>Próxima</button></div></section>';
+    const grid=view.querySelector('[data-proc-fields]');
+    for(const f of fields){
+      const l=document.createElement('label');l.textContent=f.label||f.key;let input;
+      if(f.type==='select'||['modality','status_detail','exercise','type'].includes(f.key)){
+        input=document.createElement('select');input.add(new Option('Todos',''));
+        const values=[...new Set([...(f.options||[]),...records.map(r=>r.data?.[f.key])].filter(v=>v!==null&&v!==undefined&&v!=='').map(String))].sort((a,b)=>a.localeCompare(b,'pt-BR',{numeric:true}));
+        for(const v of values)input.add(new Option(v,v));
+      }else{input=document.createElement('input');input.type=f.type==='date'?'date':'search';}
+      input.dataset.procFilter=f.key;l.append(input);grid.append(l);
+    }
+    const header=view.querySelector('thead tr');for(const label of ['Registro',...columns.map(f=>f.label||f.key),'Última alteração','Status da publicação','Ações']){const th=document.createElement('th');th.scope='col';th.textContent=label;header.append(th);}
+    view.querySelector('[data-import]').onclick=()=>renderImport(schema);
+    view.querySelector('[data-new]').onclick=()=>renderForm(schema);
+    const form=view.querySelector('[data-proc-search]');
+    form.onsubmit=e=>{e.preventDefault();procurementPage=1;renderProcurementRows(schema);};
+    form.onreset=()=>{setTimeout(()=>{if(form.isConnected){procurementPage=1;renderProcurementRows(schema);}},0);};
+    view.querySelector('[data-proc-prev]').onclick=()=>{procurementPage--;renderProcurementRows(schema);};
+    view.querySelector('[data-proc-next]').onclick=()=>{procurementPage++;renderProcurementRows(schema);};
+    renderProcurementRows(schema);
+  }
+  function renderProcurementRows(schema){
+    const view=document.querySelector('.mpcms-view');if(!view?.querySelector('[data-proc-search]'))return;
+    const q=norm(view.querySelector('[data-search]').value),st=view.querySelector('[data-status]').value;
+    const filters=[...view.querySelectorAll('[data-proc-filter]')].filter(el=>el.value);
+    const rows=records.filter(r=>(!st||r.status===st)&&(!q||norm([r.title,r.summary,JSON.stringify(r.data)].join(' ')).includes(q))&&filters.every(el=>el.tagName==='SELECT'||el.type==='date'?String(r.data?.[el.dataset.procFilter]??'')===el.value:norm(r.data?.[el.dataset.procFilter]).includes(norm(el.value))));
+    const columns=(schema.fields||[]).filter(f=>['process_number','contract_number','number','exercise','modality','object','supplier','name','estimated_value','homologated_value','amount','status_detail','type'].includes(f.key)).slice(0,6);
+    const pages=Math.max(1,Math.ceil(rows.length/50));procurementPage=Math.max(1,Math.min(procurementPage,pages));
+    const offset=(procurementPage-1)*50,tbody=view.querySelector('tbody');tbody.replaceChildren();
+    for(const r of rows.slice(offset,offset+50)){
+      const tr=tbody.insertRow();const title=tr.insertCell();const link=document.createElement('button');link.type='button';link.className='mpcms-proc-record-link';link.textContent=r.title;link.onclick=()=>renderPreview(schema,r);title.append(link);
+      for(const f of columns)tr.insertCell().textContent=procurementFieldText(f,r.data?.[f.key])||'—';
+      const dt=new Date(r.updated_at||'');tr.insertCell().textContent=Number.isNaN(dt.getTime())?'—':dt.toLocaleDateString('pt-BR');
+      const badge=document.createElement('span');badge.className='mpcms-status '+r.status;badge.textContent=statusLabel(r.status);tr.insertCell().append(badge);
+      const actions=tr.insertCell();const add=(label,fn)=>{const button=document.createElement('button');button.type='button';button.className='mpcms-secondary';button.textContent=label;button.onclick=fn;actions.append(button);};
+      add('Visualizar',()=>renderPreview(schema,r));if(roleCanPublish()||r.status==='draft')add('Editar',()=>renderForm(schema,r));if(roleCanPublish()&&r.status!=='published')add('Publicar',()=>changeStatus(r.id,'published'));if(roleCanPublish()&&r.status!=='archived')add('Arquivar',()=>{if(confirm('Arquivar este registro?'))changeStatus(r.id,'archived');});
+    }
+    if(!rows.length){const cell=tbody.insertRow().insertCell();cell.colSpan=columns.length+4;cell.textContent='Sem informações';}
+    view.querySelector('[data-proc-count]').textContent=rows.length?'Mostrando de '+(offset+1)+' a '+Math.min(offset+50,rows.length)+' do total de '+rows.length+' registros':'Mostrando 0 de 0 registros';
+    view.querySelector('[data-proc-prev]').disabled=procurementPage===1;view.querySelector('[data-proc-next]').disabled=procurementPage===pages;
+    const exp=view.querySelector('[data-proc-export]');exp.disabled=!rows.length;
+    exp.onclick=()=>{try{procurementExport(schema,rows);}catch(e){alert('Não foi possível exportar: '+e.message);}};
+  }
+  // XLSX local, sem bibliotecas externas. Valores de texto são inlineStr, nunca fórmulas.
+  function procurementExport(schema,rows){
+    const fields=schema.fields||[],labels=['Título','Resumo',...fields.map(f=>f.label||f.key),'Status da publicação','Última alteração','Documento','Fonte'];
+    const x=v=>String(v??'').replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g,'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]));
+    const col=i=>{let s='';for(i++;i;i=Math.floor((i-1)/26))s=String.fromCharCode(65+(i-1)%26)+s;return s;};
+    const lines=[labels,...rows.map(r=>[r.title,r.summary,...fields.map(f=>{const v=r.data?.[f.key];return ['number','currency'].includes(f.type)&&v!==null&&v!==''&&v!==undefined&&Number.isFinite(Number(v))?Number(v):procurementFieldText(f,v);}),statusLabel(r.status),r.updated_at,r.file_url,r.source_url])];
+    const sheet='<?xml version="1.0" encoding="UTF-8"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetData>'+lines.map((row,i)=>'<row r="'+(i+1)+'">'+row.map((v,j)=>'<c r="'+col(j)+(i+1)+'"'+(typeof v==='number'?' t="n"><v>'+v+'</v>':' t="inlineStr"><is><t xml:space="preserve">'+x(v)+'</t></is>')+'</c>').join('')+'</row>').join('')+'</sheetData></worksheet>';
+    const files={
+      '[Content_Types].xml':'<?xml version="1.0"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/></Types>',
+      '_rels/.rels':'<?xml version="1.0"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>',
+      'xl/workbook.xml':'<?xml version="1.0"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="Registros" sheetId="1" r:id="rId1"/></sheets></workbook>',
+      'xl/_rels/workbook.xml.rels':'<?xml version="1.0"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/></Relationships>',
+      'xl/worksheets/sheet1.xml':sheet
+    };
+    const enc=new TextEncoder(),parts=[],central=[];let offset=0,centralSize=0;
+    const crc=b=>{let c=0xffffffff;for(const v of b){c^=v;for(let i=0;i<8;i++)c=(c>>>1)^((c&1)?0xedb88320:0);}return (c^0xffffffff)>>>0;};
+    for(const [name,content] of Object.entries(files)){
+      const n=enc.encode(name),d=enc.encode(content),sum=crc(d),h=new Uint8Array(30),v=new DataView(h.buffer);v.setUint32(0,0x04034b50,true);v.setUint16(4,20,true);v.setUint16(12,33,true);v.setUint32(14,sum,true);v.setUint32(18,d.length,true);v.setUint32(22,d.length,true);v.setUint16(26,n.length,true);parts.push(h,n,d);
+      const c=new Uint8Array(46),z=new DataView(c.buffer);z.setUint32(0,0x02014b50,true);z.setUint16(4,20,true);z.setUint16(6,20,true);z.setUint16(14,33,true);z.setUint32(16,sum,true);z.setUint32(20,d.length,true);z.setUint32(24,d.length,true);z.setUint16(28,n.length,true);z.setUint32(42,offset,true);central.push(c,n);centralSize+=c.length+n.length;offset+=h.length+n.length+d.length;
+    }
+    const end=new Uint8Array(22),e=new DataView(end.buffer),count=Object.keys(files).length;e.setUint32(0,0x06054b50,true);e.setUint16(8,count,true);e.setUint16(10,count,true);e.setUint32(12,centralSize,true);e.setUint32(16,offset,true);
+    const url=URL.createObjectURL(new Blob([...parts,...central,end],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));const a=document.createElement('a');a.href=url;a.download=schema.module+'.xlsx';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
+  }
+  // Reorganiza os elementos já existentes; mantém seus nomes, valores e eventos.
+  function procurementFormTabs(form,schema,record){
+    const sections=[...form.children].filter(el=>el.tagName==='SECTION');if(sections.length!==3)return;
+    const [ident,fields,docs]=sections,grid=fields.querySelector('[data-module-fields]');
+    const sets=schema.module==='licitacoes'?[['Dados gerais',['process_number','modality','exercise','status_detail']],['Edital',['object','opening_date']],['Orçamento e resultado',['estimated_value','homologated_value']]]:schema.module==='contratos'?[['Dados gerais',['contract_number','process_number','exercise','object','amount','start_date','end_date']],['Parte contratada',['supplier','document']],['Termos',['amendments']]]:[['Dados gerais',(schema.fields||[]).map(f=>f.key)]];
+    const labels=[...grid.children],used=new Set(),panels=[];
+    const make=(name)=>{const panel=document.createElement('section');panel.className='mpcms-proc-tabpanel';panel.setAttribute('role','tabpanel');panels.push({name,panel});return panel;};
+    const general=make(sets[0][0]);general.append(...[...ident.children].filter(x=>x.tagName!=='H3'));
+    const declaration=fields.querySelector('.mpcms-statement-toggle'),statement=fields.querySelector('[data-statement-fields]');
+    if(declaration){general.append(declaration);if(statement)general.append(statement);}
+    // Retém o contêiner original usado pela validação da declaração. Os campos ficam
+    // dentro dele, distribuídos em painéis irmãos, sem alterar FormData ou desabilitação.
+    const fieldContainers=[];
+    for(let i=0;i<sets.length;i++){
+      const [name,keys]=sets[i],panel=i===0?general:make(name);const container=document.createElement('div');container.className='mpcms-grid2';container.dataset.moduleFields='';fieldContainers.push(container);panel.append(container);
+      for(const label of labels){const k=label.querySelector('[name]')?.name;if(keys.includes(k)&&!used.has(label)){used.add(label);container.append(label);}}
+    }
+    const docPanel=make('Documentos');
+    const docGrid=document.createElement('div');docGrid.className='mpcms-grid2';docGrid.dataset.moduleFields='';docPanel.append(docGrid);
+    for(const label of labels)if(!used.has(label)){used.add(label);docGrid.append(label);}
+    if(!docGrid.children.length)docGrid.hidden=true;
+    docPanel.append(...[...docs.children].filter(x=>x.tagName!=='H3'));
+    ident.remove();fields.remove();docs.remove();
+    const bar=document.createElement('div');bar.className='mpcms-proc-tabbar';
+    const tabs=document.createElement('div');tabs.className='mpcms-proc-tabs';tabs.setAttribute('role','tablist');tabs.setAttribute('aria-label','Cadastro');
+    const state=document.createElement('span');state.className='mpcms-proc-form-state';state.textContent='Publicação: '+(record?statusLabel(record.status):'Novo registro');
+    bar.append(tabs,state);
+    const buttons=[];
+    function select(index,focus=false){panels.forEach(({panel},i)=>{panel.hidden=i!==index;buttons[i].setAttribute('aria-selected',String(i===index));buttons[i].tabIndex=i===index?0:-1;});if(focus)buttons[index].focus();}
+    panels.forEach(({name,panel},i)=>{const button=document.createElement('button');button.type='button';button.textContent=name;button.id='mpcms-proc-tab-'+i;button.setAttribute('role','tab');panel.id='mpcms-proc-panel-'+i;panel.setAttribute('aria-labelledby',button.id);button.setAttribute('aria-controls',panel.id);button.onclick=()=>select(i);button.onkeydown=e=>{const next=e.key==='ArrowRight'?(i+1)%panels.length:e.key==='ArrowLeft'?(i+panels.length-1)%panels.length:e.key==='Home'?0:e.key==='End'?panels.length-1:null;if(next!==null){e.preventDefault();select(next,true);}};buttons.push(button);tabs.append(button);});
+    const actions=form.querySelector('.mpcms-form-actions');
+    form.prepend(bar,...panels.map(p=>p.panel));form.prepend(actions);
+    // Campos obrigatórios mantêm a regra original de validação no momento de publicar.
+    for(const label of form.querySelectorAll('label')){if(label.querySelector('[required]')){const mark=document.createElement('span');mark.className='mpcms-proc-required';mark.textContent=' *';label.insertBefore(mark,label.querySelector('[required]'));}if(label.querySelector('textarea'))label.classList.add('mpcms-proc-wide');}
+    select(0);
+  }
+
   function renderModule(schema){
+    if(selectedSector==='licitacoes'){renderProcurementSearch(schema);return;}
     const published=records.filter(r=>r.status==='published').length,draft=records.filter(r=>r.status==='draft').length,archived=records.filter(r=>r.status==='archived').length;
     const view=document.querySelector('.mpcms-view');
     view.innerHTML=`<section class="mpcms-module-head"><div><span class="mpcms-kicker">MÓDULO</span><h2>${esc(schema.title)}</h2><p>${esc(schema.description||'Gerencie as informações oficiais deste módulo.')}</p></div><div class="mpcms-row-actions"><a href="${esc(consultationUrl(schema.module))}" target="_blank" rel="noopener">Ver consulta pública</a><button class="mpcms-secondary" data-import>Importar CSV</button><button class="mpcms-primary" type="button" data-new>+ Adicionar novo</button></div></section><section class="mpcms-stats"><div><b>${records.length}</b><span>Total</span></div><div><b>${published}</b><span>Publicados</span></div><div><b>${draft}</b><span>Rascunhos</span></div><div><b>${archived}</b><span>Arquivados</span></div></section><section class="mpcms-toolbar"><input type="search" placeholder="Pesquisar registros deste módulo…" data-search><select data-status><option value="">Todos os status</option><option value="published">Publicado</option><option value="draft">Rascunho</option><option value="archived">Arquivado</option></select></section><div class="mpcms-table-wrap"><table class="mpcms-table"><thead><tr><th>Registro</th><th>Atualizado</th><th>Status</th><th>Ações</th></tr></thead><tbody></tbody></table></div><div class="mpcms-empty-table"></div>`;
@@ -317,6 +449,7 @@
     renderRows(schema);
   }
   function renderRows(schema){
+    if(selectedSector==='licitacoes'){procurementPage=1;renderProcurementRows(schema);return;}
     const view=document.querySelector('.mpcms-view');if(!view)return;
     const q=norm(view.querySelector('[data-search]')?.value),st=view.querySelector('[data-status]')?.value||'';
     const rows=records.filter(r=>(!st||r.status===st)&&(!q||norm([r.title,r.summary,JSON.stringify(r.data)].join(' ')).includes(q)));
@@ -549,7 +682,7 @@
     const view=document.querySelector('.mpcms-view'),data=record?.data||{};
     view.innerHTML=`<div class="mpcms-form-page"><button class="mpcms-back" type="button">← Voltar para ${esc(schema.title)}</button><div class="mpcms-form-card"><div class="mpcms-form-title"><div><span class="mpcms-kicker">${record?'EDITAR REGISTRO':'NOVO REGISTRO'}</span><h2>${record?'Editar':'Cadastrar'} ${esc(schema.title)}</h2><p>Preencha os campos oficiais abaixo. Você pode salvar como rascunho antes de publicar.</p></div></div><form id="mpcmsForm"><section><h3>Identificação</h3><div class="mpcms-grid2"><label>Título do registro<input name="_title" value="${esc(record?.title||'')}" required></label><label>Resumo curto<input name="_summary" value="${esc(record?.summary||'')}"></label></div></section><section><h3>Informações do módulo</h3>${schema.allows_statement?`<label class="mpcms-statement-toggle"><input type="checkbox" name="_statement" ${data._statement===true?'checked':''}> Publicar declaração oficial de não ocorrência</label><div data-statement-fields><label>Período<input name="_period" value="${esc(data._period||'')}"></label><label>Justificativa oficial<textarea name="_justification">${esc(data._justification||'')}</textarea></label><label>Autoridade responsável<input name="_authority" value="${esc(data._authority||'')}"></label><label>Data da declaração<input type="date" name="_reference_date" value="${esc(data._reference_date||'')}"></label></div>`:''}<div class="mpcms-grid2" data-module-fields>${(schema.fields||[]).map(f=>inputFor(f,data[f.key])).join('')}</div></section><section><h3>Documento / comprovante</h3><div class="mpcms-grid2"><div><label>Arquivo oficial<input type="file" name="_file" accept="application/pdf,image/jpeg,image/png,image/webp,text/csv,application/json,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"></label><div style="display:flex;flex-wrap:wrap;gap:8px;margin:8px 0"><button type="button" class="mpcms-primary" data-start-scan>Escanear documento</button><button type="button" class="mpcms-secondary" data-scan-from-gallery>Digitalizar foto da galeria</button><button type="button" class="mpcms-secondary" data-remove-attachment>Remover seleção</button></div><input type="file" accept="image/*" capture="environment" data-scan-camera aria-label="Capturar documento com a câmera" style="position:absolute;width:1px;height:1px;opacity:0;padding:0;pointer-events:none" tabindex="-1"><input type="file" accept="image/*" data-scan-gallery aria-label="Escolher foto para digitalizar" style="position:absolute;width:1px;height:1px;opacity:0;padding:0;pointer-events:none" tabindex="-1"><p data-attachment-status role="status" style="font-size:13px;overflow-wrap:anywhere">Nenhum novo documento selecionado.</p></div><label>Link público direto do documento, se houver<input type="url" name="_source_url" value="${esc(record?.source_url||'')}" placeholder="https://…"></label></div><dialog data-scan-area hidden aria-label="Editor de digitalização de documento" style="position:fixed;inset:0;width:100%;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;border-radius:0;box-sizing:border-box;background:#f5faf8;color:#17384f;flex-direction:column;overflow:hidden;display:none;"></dialog>${record?.file_url?`<div class="mpcms-current-file">Arquivo atual: <a href="${esc(U.safeUrl(record.file_url))}" target="_blank" rel="noopener">visualizar</a></div>`:''}</section><div class="mpcms-form-actions"><button class="mpcms-secondary" type="submit" data-save="draft">Salvar rascunho</button>${roleCanPublish()?'<button class="mpcms-primary" type="submit" data-save="published">Salvar e publicar</button>':'<button class="mpcms-primary" type="submit" data-save="draft">Enviar para revisão</button>'}${record&&roleCanPublish()?'<button class="mpcms-danger" type="button" data-archive-form>Arquivar</button>':''}</div><div class="mpcms-form-status"></div></form></div></div>`;
     view.querySelector('.mpcms-back').addEventListener('click',()=>openModule(schema.module));
-    const form=view.querySelector('#mpcmsForm');bindDocumentScanner(form);const toggle=form.querySelector('[name=_statement]');function statementMode(){const on=toggle?.checked;form.querySelector('[data-statement-fields]')?.toggleAttribute('hidden',!on);form.querySelectorAll('[data-module-fields] input,[data-module-fields] select,[data-module-fields] textarea').forEach(n=>n.disabled=!!on);}
+    const form=view.querySelector('#mpcmsForm');if(selectedSector==='licitacoes')procurementFormTabs(form,schema,record);bindDocumentScanner(form);const toggle=form.querySelector('[name=_statement]');function statementMode(){const on=toggle?.checked;form.querySelector('[data-statement-fields]')?.toggleAttribute('hidden',!on);form.querySelectorAll('[data-module-fields] input,[data-module-fields] select,[data-module-fields] textarea').forEach(n=>n.disabled=!!on);}
     if(toggle){toggle.onchange=statementMode;statementMode();}
     // Drafts can be incomplete; publication validation runs both here and in the database.
     form.noValidate=true;

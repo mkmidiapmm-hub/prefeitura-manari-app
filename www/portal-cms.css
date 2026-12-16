@@ -102,3 +102,59 @@
  .mpcms-procurement .mpcms-proc-recent-table td::before{content:none}
 }
 @media(max-width:520px){.mpcms-procurement .mpcms-proc-indicators,.mpcms-procurement .mpcms-workspace-grid{grid-template-columns:1fr}.mpcms-procurement .mpcms-proc-indicator{min-height:112px}}
+
+/* Nova apresentação exclusiva de Licitações e Contratos: pesquisa e cadastro. */
+.mpcms-procurement .mpcms-sector-tabs[hidden]{display:none!important}
+.mpcms-procurement .mpcms-proc-title{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin:0 0 18px;padding:14px 20px;background:#fff;border:1px solid #e1e7ee;box-shadow:var(--proc-shadow);border-radius:6px}
+.mpcms-procurement .mpcms-proc-title h2{margin:3px 0;font-size:20px;color:var(--proc-text)}
+.mpcms-procurement .mpcms-proc-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.mpcms-procurement .mpcms-proc-actions a{color:#11539b;font-weight:700;font-size:14px}
+.mpcms-procurement .mpcms-proc-filter-grid,.mpcms-procurement .mpcms-proc-filter-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.mpcms-procurement .mpcms-proc-filter-fields{display:contents}
+.mpcms-procurement .mpcms-proc-filter-grid{margin-top:18px}
+.mpcms-procurement .mpcms-proc-filter-grid label{display:grid;align-content:start;gap:6px;color:#1e293b;font-size:14px;font-weight:650}
+.mpcms-procurement .mpcms-proc-filter-grid :is(input,select){box-sizing:border-box;width:100%;min-width:0;min-height:44px;padding:9px 10px;border:1px solid #8793a3;border-radius:4px;color:#1e293b;background:white;font:inherit}
+.mpcms-procurement .mpcms-proc-card summary{cursor:pointer;color:#1e293b;font-weight:700;padding:4px 0}
+.mpcms-procurement .mpcms-proc-center{display:flex;justify-content:center;gap:10px;margin-top:20px}
+.mpcms-procurement .mpcms-primary,.mpcms-procurement .mpcms-secondary,.mpcms-procurement .mpcms-danger{border-radius:4px;min-height:42px}
+.mpcms-procurement .mpcms-secondary{background:#e5e9ef;color:#1e293b}
+.mpcms-procurement .mpcms-proc-pagination{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-top:16px;color:#52606f;font-size:13px}
+.mpcms-procurement button:disabled{opacity:.6;cursor:not-allowed}
+.mpcms-procurement .mpcms-proc-results{min-width:700px}
+.mpcms-procurement .mpcms-proc-results th{background:#eef2f7;color:#334155;text-transform:none;font-size:13px}
+.mpcms-procurement .mpcms-proc-results td{vertical-align:top;overflow-wrap:anywhere;max-width:350px}
+.mpcms-procurement .mpcms-proc-results tr:nth-child(even){background:#f8fafc}
+.mpcms-procurement .mpcms-proc-results td:last-child button{margin:2px 4px 2px 0;min-height:34px;padding:5px 9px;font-size:12px}
+.mpcms-procurement .mpcms-proc-record-link{border:0;background:transparent;text-align:left;padding:0;color:#11539b;text-decoration:underline;font:inherit;font-weight:700;cursor:pointer}
+.mpcms-procurement .mpcms-form-page{max-width:none}
+.mpcms-procurement .mpcms-form-card,.mpcms-procurement .mpcms-preview,.mpcms-procurement .mpcms-table-wrap{border-radius:6px;box-shadow:var(--proc-shadow)}
+.mpcms-procurement .mpcms-form-title h2{font-size:22px}
+.mpcms-procurement .mpcms-form-actions{justify-content:flex-end;margin:10px 0 18px}
+.mpcms-procurement .mpcms-proc-tabbar{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+.mpcms-procurement .mpcms-proc-tabs{display:flex;flex-wrap:wrap;gap:3px}
+.mpcms-procurement .mpcms-proc-tabs button{padding:10px 14px;border:1px solid #cbd5e1;background:#f1f3f6;color:#1e293b;border-radius:4px 4px 0 0;font:inherit;font-size:14px;cursor:pointer}
+.mpcms-procurement .mpcms-proc-tabs button[aria-selected=true]{background:#1769c2;color:white;border-color:#1769c2}
+.mpcms-procurement .mpcms-proc-form-state{font-size:13px;font-weight:650;color:#52606f}
+.mpcms-procurement .mpcms-form-card .mpcms-proc-tabpanel{border:1px solid #cbd5e1;padding:18px;margin:0;min-height:150px}
+.mpcms-procurement .mpcms-proc-tabpanel[hidden]{display:none!important}
+.mpcms-procurement .mpcms-proc-tabpanel .mpcms-grid2{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.mpcms-procurement .mpcms-proc-tabpanel label{color:#1e293b;font-size:14px}
+.mpcms-procurement .mpcms-proc-tabpanel :is(input,select,textarea){border:1px solid #8793a3;border-radius:4px;color:#1e293b}
+.mpcms-procurement .mpcms-proc-tabpanel :is(input,select,textarea):disabled{background:#edf0f4}
+.mpcms-procurement .mpcms-proc-required{color:#b91c1c}
+.mpcms-procurement .mpcms-proc-wide{grid-column:1/-1}
+@media(max-width:900px){
+ .mpcms-procurement .mpcms-proc-results{display:table;width:100%}
+ .mpcms-procurement .mpcms-proc-results thead{display:table-header-group}
+ .mpcms-procurement .mpcms-proc-results tbody{display:table-row-group}
+ .mpcms-procurement .mpcms-proc-results tr{display:table-row}
+ .mpcms-procurement .mpcms-proc-results :is(td,th){display:table-cell;width:auto;padding:10px;border-bottom:1px solid #cbd5e1}
+ .mpcms-procurement .mpcms-proc-results td::before{content:none}
+}
+@media(max-width:700px){
+ .mpcms-procurement .mpcms-proc-filter-grid,.mpcms-procurement .mpcms-proc-tabpanel .mpcms-grid2{grid-template-columns:1fr}
+ .mpcms-procurement .mpcms-proc-title{padding:12px}
+ .mpcms-procurement .mpcms-proc-tabbar{align-items:flex-start;flex-direction:column}
+ .mpcms-procurement .mpcms-proc-pagination{justify-content:center}
+ .mpcms-procurement .mpcms-proc-pagination span{order:-1;flex-basis:100%;text-align:center}
+}
