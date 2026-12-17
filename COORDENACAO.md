@@ -55,6 +55,8 @@ Fonte: plataforma da Rarotec, com o link em `source_url`.
 - **`lgpd`, `ouvidoria_atendimento`, `sic_atendimento`, `conselho_saude` e `concursos_selecoes`:** 1 registro em cada. `perguntas_frequentes`: 6.
 - **`rgf` (14) e `rreo` (29):** todos com arquivo no nosso armazenamento, em versão pública sem o bloco de assinaturas. Não trocar pelo arquivo original nem apontar de novo para a origem. Todo PDF do Siconfi precisa desse tratamento antes de publicar.
 - **`ldo` 2023:** arquivo próprio, em versão pública sem a assinatura digital. Não trocar pelo original.
+- **Contratações de 2025 e 2026, fonte PNCP (CNPJ 01626099000102):** 28 contratos, 6 licitações e 12 dispensas novas; 10 rascunhos de licitação publicados; valor estimado corrigido em 37 licitações. Aditivos e distratos ficam no campo `amendments` do contrato principal. Não cadastrar de novo.
+- **Seguram até o setor confirmar:** contrato 069/2026 (valor na fonte), Credenciamento 003/2026 (valor), Concorrências 3 e 8/2026, Chamamento 2/2026 e dispensas 22, 29, 30, 32, 33 e 40 a 43/2026 (sem vencedor informado no PNCP).
 - **`carta_servicos` (7):** Ouvidoria, SIC, nota fiscal, IPTU, certidão de débitos, contracheque e pré-matrícula. Faltam os serviços presenciais de cada secretaria.
 - **Declarações de não ocorrência (6):** `esic_sigilo`, `esic_desclassificadas`, `sancionados`, `creches`, `convenios` (só acordos sem repasse) e `estagiarios`.
 - **Declarações da fonte não usadas, até o setor confirmar:** atas de registro de preços, dívida ativa, renúncias fiscais, terceirizados, obras paralisadas e transferências realizadas.
