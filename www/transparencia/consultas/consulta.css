@@ -1,9 +1,95 @@
-.scroll {overflow-x:auto}
-table {border-collapse:collapse;width:100%}
-th,td {text-align:left;padding:.65rem;border-bottom:1px solid #999}
-label {display:grid;gap:.3rem}
-@media print {header,form,.actions,main>p:last-child {display:none} .scroll {overflow:visible} table {font-size:9pt} td {overflow-wrap:anywhere} @page {size:landscape}}
+/* Consultas públicas: identidade de Manari, superfícies claras e leitura sem rolagem lateral. */
+body.manari-emerald.consultation-page{background:#f7f5ed!important;color:#173d32}
+.consultation-page main.wrap{max-width:1440px;min-width:0;padding-top:30px}
+.consultation-page main h1{color:#103d32!important;font-size:clamp(1.65rem,3vw,2.3rem);line-height:1.23;margin:0 0 .4rem}
+.consultation-page main p{color:#3d5c50}
+.consultation-page.manari-emerald:not(.manari-emerald-portal) main a{color:#116046}
+.consultation-page .header-inner img{background:#faf5e2;border-radius:10px;padding:6px 10px;max-width:100%;height:auto}
+.consultation-page #updated{font-size:.88rem;margin:12px 0 18px;color:#486259}
+.consultation-page #module-description:empty,.consultation-page #updated:empty{display:none}
+.consultation-page form.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));align-items:end;gap:14px;padding:20px;background:#fffefa;border:1px solid #ded9c5;border-radius:14px;margin:18px 0}
+.consultation-page form.filters label{display:grid;gap:.4rem;align-content:start;font-size:.86rem;font-weight:650;min-width:0;color:#173d32}
+.consultation-page form.filters :is(input,select){width:100%;min-width:0;background:#fff;border:1px solid #b8c9be;color:#173d32;min-height:44px;border-radius:8px;font:inherit;padding:8px 10px}
+.consultation-page .consult-clear{min-height:44px;border:1px solid #b8c9be;background:#fff;color:#116046;font-weight:700;border-radius:8px;padding:8px 12px;cursor:pointer}
+.consultation-page .actions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 18px}
+.consultation-page .actions button{border:1px solid #116046;border-radius:8px;padding:9px 15px;min-height:40px;background:#116046;color:#fff;font-weight:700}
+.consultation-page .actions button:disabled{opacity:.5;cursor:not-allowed}
+.consultation-page #status{font-weight:650;margin:16px 0 8px}
+.consultation-page .scroll{width:100%;overflow:visible;border:1px solid #d6dfd5;border-radius:12px;background:#fff;box-shadow:0 4px 20px #082f2710}
+.consultation-page table{border-collapse:separate;border-spacing:0;table-layout:fixed;width:100%;color:#173d32;font-size:.89rem;line-height:1.5}
+.consultation-page th,.consultation-page td{overflow-wrap:anywhere;text-align:left;padding:13px 11px;vertical-align:top;border-bottom:1px solid #e2e7df}
+.consultation-page th{background:#e6eee7;color:#174334;font-size:.77rem;line-height:1.35;font-weight:750}
+.consultation-page th:first-child{border-top-left-radius:11px}
+.consultation-page th:last-child{border-top-right-radius:11px;width:14%}
+.consultation-page th:nth-child(2){width:25%}
+.consultation-page table[data-module="contratos"] th:nth-child(1){width:13%}
+.consultation-page table[data-module="contratos"] th:nth-child(2){width:16%}
+.consultation-page table[data-module="contratos"] th:nth-child(3){width:27%}
+.consultation-page table[data-module="contratos"] th:nth-child(4){width:12%}
+.consultation-page table[data-module="contratos"] th:nth-child(5){width:13%}
+.consultation-page table[data-module="contratos"] th:nth-child(6){width:6%}
+.consultation-page table[data-module="contratos"] th:nth-child(7){width:13%}
 
-.header-inner img{background:#faf5e2;border-radius:10px;padding:6px 10px}
-#module-list ul{columns:2 320px;column-gap:32px;padding-left:20px}#module-list li{break-inside:avoid;padding:6px 0}
-#module-source{background:#fffefa;color:#173d32;border-radius:10px;padding:14px 18px}#module-source a{color:#116046;font-weight:700}
+.consultation-page .consult-record:hover{background:#f9fbf7}
+.consultation-page .consult-record td{border-top:1px solid #edf0e9}
+.consultation-page .consult-value{display:grid;gap:3px}
+.consultation-page .consult-value+.consult-value{margin-top:9px}
+.consultation-page .consult-value small{font-size:.72rem;color:#577168;font-weight:600}
+.consultation-page .consult-object{white-space:pre-wrap;line-height:1.58}
+.consultation-page .consult-row-actions{font-size:.78rem}
+.consultation-page .consult-row-actions a{display:block;margin:7px 0}
+.consultation-page .consult-details-button{display:block;width:100%;color:#116046;background:#edf4ee;border:1px solid #a8c5b4;border-radius:7px;min-height:38px;padding:7px 8px;font:inherit;font-weight:750;cursor:pointer;white-space:normal}
+.consultation-page .consult-details-button:hover,.consultation-page .consult-clear:hover{background:#e1eee5}
+.consultation-page .consult-detail[hidden]{display:none!important}
+.consultation-page .consult-detail td{background:#f2f6ef;padding:18px}
+.consultation-page .consult-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:14px 20px;margin:0}
+.consultation-page .consult-field{min-width:0}
+.consultation-page .consult-field-wide{grid-column:1/-1}
+.consultation-page .consult-fields dt{font-weight:750;font-size:.8rem;color:#385b4e;margin-bottom:4px}
+.consultation-page .consult-fields dd{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.consultation-page .consult-status{display:inline-block;background:#e9eeea;color:#365147;border-radius:6px;padding:5px 8px;font-weight:700;font-size:.78rem}
+.consultation-page .consult-status.is-positive{background:#dcefe3;color:#145a33}
+.consultation-page .consult-status.is-pending{background:#faedcc;color:#744800}
+.consultation-page .consult-status.is-negative{background:#fbe4df;color:#8b211c}
+.consultation-page .consult-related{display:flex;flex-wrap:wrap;gap:7px;margin:18px 0}
+.consultation-page .consult-related a{font-size:.83rem;padding:7px 11px;border:1px solid #c2d1c6;background:#fff;border-radius:7px;text-decoration:none;font-weight:650}
+.consultation-page.manari-emerald:not(.manari-emerald-portal) .consult-related a[aria-current="page"]{background:#116046;color:#fff;border-color:#116046}
+.consultation-page #module-list ul{columns:2 320px;column-gap:32px;padding-left:20px}
+.consultation-page #module-list li{break-inside:avoid;padding:6px 0}
+.consultation-page #module-source{background:#fffefa;color:#173d32;border:1px solid #ded9c5;border-radius:10px;padding:14px 18px}
+.consultation-page #module-source a{color:#116046;font-weight:700}
+@media(max-width:850px){
+ .consultation-page main.wrap{padding:22px 16px}
+ .consultation-page .scroll{border:0;background:transparent;box-shadow:none}
+ .consultation-page table,.consultation-page tbody{display:block;width:100%}
+ .consultation-page thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .consultation-page .consult-record{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));background:#fff;border:1px solid #d6dfd5;border-radius:12px;margin:0 0 12px;padding:14px;gap:12px 14px;box-shadow:0 3px 12px #082f270c}
+ .consultation-page .consult-record td{display:block;border:0;padding:0;min-width:0}
+ .consultation-page .consult-record td::before{content:attr(data-label);display:block;white-space:normal;font-size:.75rem;font-weight:750;color:#486259;margin:0 0 5px}
+ .consultation-page .consult-record td:first-child,.consultation-page .consult-record .consult-object,.consultation-page .consult-record .consult-row-actions{grid-column:1/-1}
+ .consultation-page .consult-record td:first-child strong{font-size:1rem}
+ .consultation-page .consult-object{border-block:1px solid #e6ede5!important;padding:10px 0!important}
+ .consultation-page .consult-row-actions{display:flex!important;align-items:center;flex-wrap:wrap;gap:10px}
+ .consultation-page .consult-row-actions::before{flex-basis:100%}
+ .consultation-page .consult-details-button{width:auto}
+ .consultation-page .consult-detail{display:block;margin:-5px 0 15px;border:1px solid #c8d6c9;border-radius:10px}
+ .consultation-page .consult-detail td{display:block;border:0;border-radius:10px}
+}
+@media(max-width:420px){.consultation-page form.filters{grid-template-columns:1fr;padding:14px}.consultation-page .consult-record{gap:10px;padding:12px}}
+@media print{
+ body.manari-emerald.consultation-page{background:white!important;color:black!important}
+ .consultation-page :is(header,form,.actions,.consult-related,.consult-row-actions,.consult-details-button),.consultation-page main>p:last-child{display:none!important}
+ .consultation-page main.wrap{max-width:none;padding:0}
+ .consultation-page .scroll{overflow:visible;border:0;box-shadow:none}
+ .consultation-page table{display:table;font-size:9pt;table-layout:auto;width:100%}
+ .consultation-page thead{display:table-header-group;position:static;width:auto;height:auto;clip-path:none}
+ .consultation-page tbody{display:table-row-group}
+ .consultation-page .consult-record,.consultation-page .consult-detail,.consultation-page .consult-detail[hidden]{display:table-row!important;break-inside:avoid}
+ .consultation-page .consult-record td,.consultation-page .consult-detail td{display:table-cell!important;padding:8px;border:1px solid #ddd}
+ .consultation-page .consult-record td::before{display:none}
+ .consultation-page .consult-detail td{background:#fff}
+ .consultation-page .consult-field{break-inside:avoid}
+ .consultation-page .consult-fields{gap:8px}
+ @page{size:landscape;margin:12mm}
+}
+@media(forced-colors:active){body.manari-emerald.consultation-page,.consultation-page .consult-record,.consultation-page .consult-status{background:Canvas!important;color:CanvasText!important}}
