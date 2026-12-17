@@ -38,7 +38,7 @@
   const modules = () => table('portal_module_schemas', { select: 'module,title', active: 'eq.true', order: 'module' });
   const counts = () => table('portal_records', { select: 'module', status: 'eq.published', order: 'id' });
   // Leis já catalogadas no banco próprio antes do módulo de publicações.
-  const fromLaw = l => { const n = String(l.law_number || ''), number = n.includes('/') ? n : n + '/' + l.year; return { id: 'lei-' + l.id, module: 'leis', title: 'Lei Municipal nº ' + number, summary: null, data: { number, date: l.law_date || '', ementa: l.subject || '' }, department: 'juridico', file_url: l.document_url, source_url: null, published_at: l.created_at, updated_at: l.updated_at, catalog: true }; };
+  const fromLaw = l => { const n = String(l.law_number || ''), number = n.includes('/') ? n : n + '/' + l.year; return { id: 'lei-' + l.id, module: 'leis', title: 'Lei Municipal nº ' + number, summary: null, data: { number, date: l.law_date || '', ementa: l.subject || '' }, department: 'juridico', file_url: l.document_url, source_url: null, published_at: l.law_date || (l.year ? l.year + '-01-01' : ''), updated_at: l.updated_at, catalog: true }; };
   async function acts(limit) {
     const [records, laws] = await Promise.all([list(['leis', 'decretos', 'portarias'], limit ? { limit } : {}), table('app_laws', { select: 'id,year,law_number,law_date,subject,document_url,created_at,updated_at', active: 'eq.true', order: 'id' }).catch(() => [])]);
     const known = new Set(records.filter(r => r.module === 'leis').map(r => norm(r.data?.number)));

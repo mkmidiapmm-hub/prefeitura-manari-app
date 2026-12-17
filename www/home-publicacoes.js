@@ -15,7 +15,7 @@
     const t = TABS[current], items = P.newest((rows || []).filter(r => t.modules.includes(r.module))).slice(0, 5);
     const nodes = items.map(r => {
       const a = P.el('article'), href = t.href ? t.href(r) : P.safeUrl(r.file_url) || P.safeUrl(r.source_url) || t.all;
-      a.append(P.el('time', P.brDate(P.recordDate(r))), P.link(r.title, href)); const s = r.data?.status_detail; if (s) a.append(P.el('small', s)); return a;
+      a.append(P.el('time', r.catalog && !r.data?.date ? P.year(r) : P.brDate(P.recordDate(r))), P.link(r.title, href)); const s = r.data?.status_detail; if (s) a.append(P.el('small', s)); return a;
     });
     if (!items.length) nodes.push(P.el('p', failed ? 'Não foi possível carregar as publicações agora.' : rows ? 'Nenhuma publicação recente nesta área do portal.' : 'Carregando…'));
     nodes.push(P.link(t.allLabel + ' →', t.all, 'home-pub-all')); list.replaceChildren(...nodes);
