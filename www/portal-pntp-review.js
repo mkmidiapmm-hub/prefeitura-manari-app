@@ -2,14 +2,14 @@
  if(window.ManariPntpReview)return;const C=window.ManariTransparencyCatalog,U=window.ManariTransparencyUtils;const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const essentialLinks={
  '1.1':'/','1.2':'/transparencia/',
- '3.1':'https://w3d.app.br/manari/receita/','3.2':'https://w3d.app.br/manari/receita/',
- '4.1':'https://w3d.app.br/manari/despesas/despesas-gerais/','4.2':'https://w3d.app.br/manari/despesas/despesas-gerais/',
- '4.3':'https://w3d.app.br/manari/despesas/despesas-detalhadas/',
- '11.5':'https://w3d.app.br/manari/relatorios-fiscais/relatorio-de-gestao-fiscal-rgf/',
- '11.6':'https://w3d.app.br/manari/relatorios-fiscais/relatorio-resumido-da-execucao-orcamentaria-rreo/',
- '11.8':'https://w3d.app.br/manari/planejamento-orcamentario/plano-plurianual-ppa/',
- '11.9':'https://w3d.app.br/manari/planejamento-orcamentario/lei-de-diretrizes-orcamentarias-ldo/',
- '11.10':'https://w3d.app.br/manari/planejamento-orcamentario/lei-orcamentaria-anual-loa/'
+ '3.1':'https://www.municipioonline.com.br/pe/prefeitura/manari/cidadao/receita','3.2':'https://www.municipioonline.com.br/pe/prefeitura/manari/cidadao/receita',
+ '4.1':'https://www.municipioonline.com.br/pe/prefeitura/manari/cidadao/despesa#resumoOrc','4.2':'https://www.municipioonline.com.br/pe/prefeitura/manari/cidadao/despesa#resumoOrc',
+ '4.3':'https://www.municipioonline.com.br/pe/prefeitura/manari/cidadao/despesa',
+ '11.5':'/transparencia/publicacoes/?modulo=rgf',
+ '11.6':'/transparencia/publicacoes/?modulo=rreo',
+ '11.8':'/transparencia/publicacoes/?modulo=ppa',
+ '11.9':'/transparencia/publicacoes/?modulo=ldo',
+ '11.10':'/transparencia/publicacoes/?modulo=loa'
  };
  const consultation=c=>essentialLinks[c.id]||'/transparencia/mapa/#criterio-'+encodeURIComponent(c.id);
  const selectCriteria=(criteria,reviews,{q='',mode='',department='' }={})=>criteria.filter(c=>

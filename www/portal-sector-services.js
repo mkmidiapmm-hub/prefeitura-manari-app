@@ -39,11 +39,11 @@
       'Portal do Servidor':'https://www.municipioonline.com.br/pe/prefeitura/manari/servidor/login',
       'Meu Contracheque':'https://www.municipioonline.com.br/pe/prefeitura/manari/servidor/login',
       'Contracheque Online':'https://www.municipioonline.com.br/pe/prefeitura/manari/servidor/login',
-      'Licitações e Contratos':'https://w3d.app.br/manari/licitacoes/processos-licitatorios/',
-      'Prestação de Contas':'https://w3d.app.br/manari/prestacao-de-contas/prestacao-de-contas-anual/'
+      'Licitações e Contratos':'/transparencia/publicacoes/?modulo=licitacoes',
+      'Prestação de Contas':'/transparencia/publicacoes/?modulo=prestacao_contas'
     };
-    if(department==='saude' && title==='Medicamentos') return {url:'https://w3d.app.br/manari/saude/lista-de-medicamentos-e-como-ter-acesso/',action:'Consultar medicamentos',symbol:'health',external:true};
-    if(title==='LGPD') return {url:'https://w3d.app.br/manari/lgpd/lei-geral-de-protecao-de-dados-lgpd/',action:'Consultar informações',symbol:'document',external:true};
+    if(department==='saude' && title==='Medicamentos') return {url:'/transparencia/publicacoes/?modulo=saude_medicamentos',action:'Consultar medicamentos',symbol:'health',external:false};
+    if(title==='LGPD') return {url:'/transparencia/publicacoes/?modulo=lgpd',action:'Consultar informações',symbol:'document',external:false};
     if(Object.hasOwn(direct,title)) return {url:direct[title],action:'Acessar serviço',symbol:'document',external:true};
     if(title==='Portal da Transparência') return {url:new URL('./transparencia/',base).href,action:'Consultar informações',symbol:'document'};
     if(title==='E-SIC') return {url:new URL('./esic/',base).href,action:'Solicitar informação',symbol:'document'};

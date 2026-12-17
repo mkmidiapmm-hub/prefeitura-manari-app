@@ -31,15 +31,15 @@
 
   // === CONTEUDO OFICIAL MANARI V1.1 - INICIO ===
   const OFFICIAL_LINKS = {
-    'Carta de Serviços':'https://w3d.app.br/ouvidoria/manari/menu_lateral/',
+    'Carta de Serviços':'/carta-de-servicos/',
     'Nota Fiscal Eletrônica':'https://www.municipioonline.com.br/pe/prefeitura/manari/contribuinte/notafiscal',
     'Ouvidoria':'./ouvidoria/',
     'E-SIC':'./esic/',
     'Contracheque Online':'./servidor/',
     'Portal do Servidor':'./servidor/',
-    'Licitações e Contratos':'https://w3d.app.br/manari/licitacoes/processos-licitatorios/',
+    'Licitações e Contratos':'/transparencia/publicacoes/?modulo=licitacoes',
     'Portal da Transparência':'/transparencia/',
-    'Prestação de Contas':'https://w3d.app.br/manari/',
+    'Prestação de Contas':'/transparencia/publicacoes/?modulo=prestacao_contas',
     'IPTU':'https://www.municipioonline.com.br/pe/prefeitura/manari/contribuinte/imovel/iptu',
     'Tributos':'https://www.municipioonline.com.br/pe/prefeitura/manari/',
     'Emissão de Guias':'https://www.municipioonline.com.br/pe/prefeitura/manari/',

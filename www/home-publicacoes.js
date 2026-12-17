@@ -5,7 +5,7 @@
   const tabs = host.querySelector('.home-pub-tabs'), list = host.querySelector('.home-pub-list');
   const TABS = [
     { label: 'Atos normativos', modules: ['leis', 'decretos', 'portarias'], all: '/atos/', allLabel: 'Ver todos os atos', href: r => '/atos/?registro=' + encodeURIComponent(r.id) },
-    { label: 'Licitações', modules: ['licitacoes'], all: 'https://w3d.app.br/manari/licitacoes/processos-licitatorios/', allLabel: 'Consultar licitações (W3D)' },
+    { label: 'Licitações', modules: ['licitacoes'], all: '/transparencia/publicacoes/?modulo=licitacoes', allLabel: 'Ver licitações' },
     { label: 'Concursos e seleções', modules: ['concursos_selecoes'], all: '/transparencia/consultas/concursos/', allLabel: 'Ver concursos e seleções' }
   ];
   let rows = null, failed = false, current = 0;
@@ -21,5 +21,5 @@
     nodes.push(P.link(t.allLabel + ' →', t.all, 'home-pub-all')); list.replaceChildren(...nodes);
   }
   render();
-  Promise.all(TABS.map(t => P.list(t.modules, { limit: 50 }))).then(r => { rows = r.flat(); }).catch(() => { failed = true; }).then(render);
+  Promise.all(TABS.map((t, i) => i === 0 ? P.acts(50) : P.list(t.modules, { limit: 50 }))).then(r => { rows = r.flat(); }).catch(() => { failed = true; }).then(render);
 })();

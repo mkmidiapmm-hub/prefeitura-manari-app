@@ -24,7 +24,7 @@
       try { const r2 = await P.rpc('manari_autenticidade_emitir', { p_record: r.id }); const code = P.formatCode(r2.code); result.replaceChildren('Código: ', P.el('strong', code), ' · ', P.link('Conferir autenticidade', '/autenticidade/?codigo=' + encodeURIComponent(code))); }
       catch { result.textContent = 'Não foi possível gerar o código agora. Tente novamente.'; proof.disabled = false; }
     };
-    actions.append(proof); a.append(actions, result); return a;
+    if (!r.catalog) actions.append(proof); a.append(actions, result); return a;
   }
   function render() {
     mark();
@@ -39,7 +39,7 @@
     if (loading) return; loading = true; $('refresh').disabled = true; $('results').setAttribute('aria-busy', 'true');
     $('status').classList.remove('error'); $('status').textContent = 'Carregando atos…';
     try {
-      records = P.newest(await P.list(Object.keys(TYPES)));
+      records = P.newest(await P.acts());
       const keep = $('year').value;
       $('year').replaceChildren(new Option('Todos os anos', ''), ...[...new Set(records.map(P.year).filter(Boolean))].sort().reverse().map(y => new Option(y, y)));
       $('year').value = keep; if ($('year').selectedIndex < 0) $('year').value = '';

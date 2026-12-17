@@ -37,6 +37,13 @@
   }
   const modules = () => table('portal_module_schemas', { select: 'module,title', active: 'eq.true', order: 'module' });
   const counts = () => table('portal_records', { select: 'module', status: 'eq.published', order: 'id' });
+  // Leis já catalogadas no banco próprio antes do módulo de publicações.
+  const fromLaw = l => { const n = String(l.law_number || ''), number = n.includes('/') ? n : n + '/' + l.year; return { id: 'lei-' + l.id, module: 'leis', title: 'Lei Municipal nº ' + number, summary: null, data: { number, date: l.law_date || '', ementa: l.subject || '' }, department: 'juridico', file_url: l.document_url, source_url: null, published_at: l.created_at, updated_at: l.updated_at, catalog: true }; };
+  async function acts(limit) {
+    const [records, laws] = await Promise.all([list(['leis', 'decretos', 'portarias'], limit ? { limit } : {}), table('app_laws', { select: 'id,year,law_number,law_date,subject,document_url,created_at,updated_at', active: 'eq.true', order: 'id' }).catch(() => [])]);
+    const known = new Set(records.filter(r => r.module === 'leis').map(r => norm(r.data?.number)));
+    return [...records, ...laws.map(fromLaw).filter(l => !known.has(norm(l.data.number)))];
+  }
   async function rpc(name, params) {
     const response = await fetch(API + '/rest/v1/rpc/' + name, { method: 'POST', headers: { apikey: KEY, 'Content-Type': 'application/json' }, body: JSON.stringify(params), cache: 'no-store', signal: AbortSignal.timeout(20000) });
     if (!response.ok) throw Error('Serviço indisponível');
@@ -58,6 +65,6 @@
     const a = el('a'), url = URL.createObjectURL(new Blob([content], { type }));
     a.href = url; a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
-  const api = { norm, recordDate, year, brDate, newest, csvCell, toCsv, safeUrl, list, modules, counts, rpc, formatCode, el, link, download };
+  const api = { norm, recordDate, year, brDate, newest, csvCell, toCsv, safeUrl, list, fromLaw, acts, modules, counts, rpc, formatCode, el, link, download };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.ManariPublicacoes = api;
 })(typeof window !== 'undefined' ? window : globalThis);

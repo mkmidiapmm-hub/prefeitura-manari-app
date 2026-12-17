@@ -1,7 +1,7 @@
 // Biblioteca de Leis Municipais de Manari
 (() => {
   const CFG = window.MANARI_CONFIG || {};
-  const SOURCE = 'https://w3d.app.br/transparencia/manari/Consulta_Leis_GRID_EXTERNO/';
+  const SOURCE = '/transparencia/acervo/#institucional_atos_oficiais_leis';
   const norm = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
