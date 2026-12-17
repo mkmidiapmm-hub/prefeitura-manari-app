@@ -158,3 +158,11 @@
  .mpcms-procurement .mpcms-proc-pagination{justify-content:center}
  .mpcms-procurement .mpcms-proc-pagination span{order:-1;flex-basis:100%;text-align:center}
 }
+
+/* Botões da gestão: o estilo geral do portal não pode espremer nem deslocar os controles. */
+.mpcms-overlay :is(.mpcms-row-actions button,.mpcms-close,.mpcms-mobile-menu){padding:0;line-height:1;color:#163d59}
+.mpcms-overlay .mpcms-module-head .mpcms-row-actions{flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:10px}
+.mpcms-overlay .mpcms-module-head .mpcms-row-actions button{width:auto;height:auto;min-height:44px;padding:11px 18px;line-height:1.25;white-space:nowrap}
+.mpcms-overlay .mpcms-module-head .mpcms-row-actions .mpcms-primary{background:#0b7d46;border-color:#0b7d46;color:#fff}
+.mpcms-overlay .mpcms-module-head .mpcms-row-actions a{color:#0b5a3a!important}
+@media(max-width:700px){.mpcms-overlay .mpcms-module-head .mpcms-row-actions{width:100%;justify-content:stretch}.mpcms-overlay .mpcms-module-head .mpcms-row-actions :is(a,button){flex:1 1 100%;white-space:normal;text-align:center}}
