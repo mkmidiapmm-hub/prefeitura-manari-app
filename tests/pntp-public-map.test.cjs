@@ -24,3 +24,9 @@ test('guia do auditor abre primeiro a consulta que tem dados',()=>{
  assert.equal(links('14.1')[0],'/ouvidoria/');
  assert.doesNotMatch(html,/www\.municipioonline/);
 });
+test('consultas externas avisam que o mês atual pode estar vazio',()=>{
+ const aviso='escolha um mês anterior e clique em Pesquisar';
+ const html=fs.readFileSync('www/transparencia/mapa/index.html','utf8'),home=fs.readFileSync('www/transparencia/index.html','utf8');
+ for(const bloco of html.split('<article ').slice(1))if(bloco.includes('https://municipioonline.com.br/'))assert.ok(bloco.includes(aviso),bloco.slice(0,30));
+ assert.ok(home.slice(home.indexOf('id="mo-view"')).includes(aviso));
+});
