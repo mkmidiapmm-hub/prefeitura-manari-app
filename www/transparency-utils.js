@@ -43,5 +43,48 @@
   const rows=[];let row=[],cell='',quoted=false,delimiter=(text.split(/\r?\n/)[0].match(/;/g)||[]).length>=(text.split(/\r?\n/)[0].match(/,/g)||[]).length?';':',';
   text=String(text).replace(/^\ufeff/,'');for(let i=0;i<text.length;i++){const c=text[i];if(c==='"'){if(quoted&&text[i+1]==='"'){cell+='"';i++}else quoted=!quoted}else if(c===delimiter&&!quoted){row.push(cell);cell=''}else if((c==='\n'||c==='\r')&&!quoted){if(c==='\r'&&text[i+1]==='\n')i++;row.push(cell);if(row.some(v=>v.trim()))rows.push(row);row=[];cell=''}else cell+=c}if(quoted)throw Error('CSV com aspas não encerradas.');row.push(cell);if(row.some(v=>v.trim()))rows.push(row);return rows;
  }
- const api={norm,safeUrl,validDate,recordDate,recordYear,validate,filterRows,publicRecord,csv,parseCsv};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.ManariTransparencyUtils=api;
+ // Aceita os formatos usados nas planilhas brasileiras. Valor ambíguo é recusado, nunca adivinhado.
+ function parseNumber(value){
+  const s=String(value??'').replace(/[R$%\s\u00a0]/g,'');
+  if(/^\d+$/.test(s)||/^\d+\.(\d{1,2}|\d{4,})$/.test(s))return Number(s);
+  if(/^(\d+|\d{1,3}(\.\d{3})+),\d+$/.test(s))return Number(s.replaceAll('.','').replace(',','.'));
+  if(/^\d{1,3}(\.\d{3}){2,}$/.test(s))return Number(s.replaceAll('.',''));
+  if(/^\d{1,3}\.\d{3}$/.test(s))throw Error('“'+value+'” é ambíguo; escreva '+s.replace('.','')+' ou '+s+',00');
+  throw Error('número inválido (“'+value+'”)');
+ }
+ function parseField(field,value){
+  const v=String(value??'').trim();if(!v)return '';
+  if(['currency','number'].includes(field.type))return parseNumber(v);
+  if(field.type==='date'){const m=v.match(/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{4})$/),d=m?m[3]+'-'+m[2].padStart(2,'0')+'-'+m[1].padStart(2,'0'):v;if(!validDate(d))throw Error('data inválida (“'+v+'”); use dia/mês/ano');return d;}
+  if(field.type==='month'){const m=v.match(/^(\d{1,2})[\/.-](\d{4})$/),d=m?m[2]+'-'+m[1].padStart(2,'0'):v;if(!/^\d{4}-(0[1-9]|1[0-2])$/.test(d))throw Error('mês inválido (“'+v+'”); use mês/ano');return d;}
+  if(field.type==='select'&&field.options?.length){const found=field.options.find(o=>norm(o)===norm(v));if(!found)throw Error('opção inválida (“'+v+'”)');return found;}
+  return v;
+ }
+ const fingerprint=(title,data)=>norm(title)+'|'+JSON.stringify(Object.keys(data||{}).filter(k=>data[k]!==''&&data[k]!=null).sort().map(k=>[k,norm(data[k])]));
+ function prepareImport(schema,table,existing=[],limit=2000){
+  const fields=schema.fields||[],special={_title:['_title','titulo','titulo do registro'],_summary:['_summary','resumo','resumo curto'],_source_url:['_source_url','fonte','fonte oficial','link']};
+  const rows=[...table],head=(rows.shift()||[]).map(h=>{const n=norm(h);return fields.find(f=>norm(f.key)===n||norm(f.label)===n)?.key||Object.keys(special).find(k=>special[k].includes(n))||null;});
+  const unknown=(table[0]||[]).filter((h,i)=>!head[i]);
+  if(unknown.length)throw Error('Colunas não reconhecidas: '+unknown.map(h=>h||'(vazia)').join(', ')+'. Use o modelo deste módulo.');
+  if(new Set(head).size!==head.length)throw Error('Há colunas repetidas na planilha.');
+  if(!head.includes('_title'))throw Error('Falta a coluna “Título”.');
+  if(!rows.length)throw Error('A planilha não tem registros.');
+  if(rows.length>limit)throw Error('Importe até '+limit+' registros por arquivo.');
+  const items=[],errors=[],seen=new Set(existing.map(r=>fingerprint(r.title,r.data)));let duplicates=0,incomplete=0;
+  rows.forEach((row,i)=>{
+   const line='Linha '+(i+2)+': ';
+   if(row.length!==head.length){errors.push(line+'quantidade de colunas diferente do cabeçalho.');return;}
+   const values=Object.fromEntries(head.map((k,j)=>[k,String(row[j]??'').trim()])),data={},before=errors.length;
+   if(!values._title)errors.push(line+'informe o título.');
+   for(const f of fields){try{data[f.key]=parseField(f,values[f.key]);}catch(e){errors.push(line+f.label+': '+e.message+'.');}}
+   if(values._source_url&&!safeUrl(values._source_url))errors.push(line+'link da fonte inválido.');
+   if(errors.length>before)return;
+   const mark=fingerprint(values._title,data);if(seen.has(mark)){duplicates++;return;}seen.add(mark);
+   const item={title:values._title,summary:values._summary||null,data,source_url:values._source_url||null};
+   if(validate(schema,item).length)incomplete++;
+   items.push(item);
+  });
+  return {items,errors,duplicates,incomplete};
+ }
+ const api={parseNumber,parseField,prepareImport,norm,safeUrl,validDate,recordDate,recordYear,validate,filterRows,publicRecord,csv,parseCsv};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.ManariTransparencyUtils=api;
 })(typeof window!=='undefined'?window:globalThis);

@@ -7,19 +7,17 @@ const root = path.join(__dirname, '..');
 const read = name => fs.readFileSync(path.join(root, name), 'utf8');
 const blobHash = bytes => crypto.createHash('sha1').update(`blob ${bytes.length}\0`).update(bytes).digest('hex');
 
-// Rebuild the original JavaScript from the extracted images. Matching its Git
-// hash proves that this change preserved every function, text and image byte.
+// app.js evolved after the image extraction, so compare every extracted image
+// with its recorded hash and check that each reference in app.js still exists.
 const manifest = JSON.parse(read('www/assets/embedded/manifest.json'));
 const optimized = read('www/app.js');
-let original = optimized;
 for (const asset of manifest.assets) {
   const bytes = fs.readFileSync(path.join(root, asset.path));
   assert.equal(bytes.length, asset.bytes);
   assert.equal(blobHash(bytes), asset.sha);
-  original = original.replaceAll(asset.path.slice(4), `data:image/${asset.format};base64,${bytes.toString('base64')}`);
 }
-assert.equal(blobHash(Buffer.from(original)), manifest.original_app_git_sha);
-assert.equal(Buffer.byteLength(original), manifest.original_app_bytes);
+for (const [ref] of optimized.matchAll(/assets\/embedded\/[a-f0-9]{40}\.(?:png|webp|jpg)/g)) assert.ok(fs.existsSync(path.join(root, 'www', ref)), ref);
+assert.ok(!/data:image\/(?:png|webp|jpe?g);base64,/.test(optimized), 'Imagens não devem voltar a ser embutidas no app.js');
 assert.ok(Buffer.byteLength(optimized) < manifest.original_app_bytes * .03);
 
 // Keep layout requests unresolved: the feed and administrative controls must

@@ -346,7 +346,7 @@
       input.dataset.procFilter=f.key;l.append(input);grid.append(l);
     }
     const header=view.querySelector('thead tr');for(const label of ['Registro',...columns.map(f=>f.label||f.key),'Última alteração','Status da publicação','Ações']){const th=document.createElement('th');th.scope='col';th.textContent=label;header.append(th);}
-    view.querySelector('[data-import]').onclick=()=>renderImport(schema);
+    view.querySelector('[data-import]').onclick=()=>renderImport(schema);addBulkPublish(view,schema);
     view.querySelector('[data-new]').onclick=()=>renderForm(schema);
     const form=view.querySelector('[data-proc-search]');
     form.onsubmit=e=>{e.preventDefault();procurementPage=1;renderProcurementRows(schema);};
@@ -442,7 +442,7 @@
     const published=records.filter(r=>r.status==='published').length,draft=records.filter(r=>r.status==='draft').length,archived=records.filter(r=>r.status==='archived').length;
     const view=document.querySelector('.mpcms-view');
     view.innerHTML=`<section class="mpcms-module-head"><div><span class="mpcms-kicker">MÓDULO</span><h2>${esc(schema.title)}</h2><p>${esc(schema.description||'Gerencie as informações oficiais deste módulo.')}</p></div><div class="mpcms-row-actions"><a href="${esc(consultationUrl(schema.module))}" target="_blank" rel="noopener">Ver consulta pública</a><button class="mpcms-secondary" data-import>Importar CSV</button><button class="mpcms-primary" type="button" data-new>+ Adicionar novo</button></div></section><section class="mpcms-stats"><div><b>${records.length}</b><span>Total</span></div><div><b>${published}</b><span>Publicados</span></div><div><b>${draft}</b><span>Rascunhos</span></div><div><b>${archived}</b><span>Arquivados</span></div></section><section class="mpcms-toolbar"><input type="search" placeholder="Pesquisar registros deste módulo…" data-search><select data-status><option value="">Todos os status</option><option value="published">Publicado</option><option value="draft">Rascunho</option><option value="archived">Arquivado</option></select></section><div class="mpcms-table-wrap"><table class="mpcms-table"><thead><tr><th>Registro</th><th>Atualizado</th><th>Status</th><th>Ações</th></tr></thead><tbody></tbody></table></div><div class="mpcms-empty-table"></div>`;
-    view.querySelector('[data-import]').onclick=()=>renderImport(schema);
+    view.querySelector('[data-import]').onclick=()=>renderImport(schema);addBulkPublish(view,schema);
     view.querySelector('[data-new]').addEventListener('click',()=>renderForm(schema));
     view.querySelector('[data-search]').addEventListener('input',()=>renderRows(schema));
     view.querySelector('[data-status]').addEventListener('change',()=>renderRows(schema));
@@ -721,12 +721,44 @@
     view.querySelector('.mpcms-back').addEventListener('click',()=>openModule(schema.module));view.querySelector('[data-edit-now]')?.addEventListener('click',()=>renderForm(schema,record));
   }
 
+  // Planilhas salvas pelo Excel podem vir em Windows-1252.
+  async function readCsvFile(file){const bytes=await file.arrayBuffer();try{return new TextDecoder('utf-8',{fatal:true}).decode(bytes);}catch{return new TextDecoder('windows-1252').decode(bytes);}}
   function renderImport(schema){
-    const host=document.querySelector('.mpcms-view');host.innerHTML=`<div class="mpcms-form-card"><button data-back class="mpcms-secondary">← Voltar</button><h2>Importar ${esc(schema.title)}</h2><p>CSV com até 200 registros e 2 MB. Use ponto como separador decimal. A importação sempre cria rascunhos para revisão.</p><button data-template class="mpcms-secondary">Baixar modelo CSV</button><label>Arquivo CSV<input type="file" accept=".csv,text/csv" data-file></label><div data-preview></div><p data-message role="status"></p><button data-confirm class="mpcms-primary" disabled>Confirmar importação como rascunho</button></div>`;
-    const columns=['_title','_summary',...schema.fields.map(f=>f.key),'_source_url'];let payload=[];
-    host.querySelector('[data-back]').onclick=()=>renderModule(schema);host.querySelector('[data-template]').onclick=()=>{const url=URL.createObjectURL(new Blob(['\ufeff'+columns.join(';')+'\r\n'],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download=schema.module+'-modelo.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
-    host.querySelector('[data-file]').onchange=async e=>{payload=[];const button=host.querySelector('[data-confirm]'),message=host.querySelector('[data-message]');button.disabled=true;try{const f=e.target.files[0];if(!f)return;if(f.size>2*1024*1024)throw Error('O arquivo excede 2 MB.');const rows=U.parseCsv(await f.text()),head=rows.shift()||[];if(new Set(head).size!==head.length||!head.includes('_title')||head.some(k=>!columns.includes(k)))throw Error('Colunas inválidas. Use o modelo deste módulo.');if(rows.length>200||!rows.length)throw Error('Importe de 1 a 200 registros por arquivo.');for(let i=0;i<rows.length;i++){if(rows[i].length!==head.length)throw Error('Linha '+(i+2)+': quantidade de colunas inválida.');const values=Object.fromEntries(head.map((k,j)=>[k,rows[i][j]]));const data={};for(const f of schema.fields){let v=values[f.key]??'';if(['currency','number'].includes(f.type)&&v!==''){if(!/^\d+(\.\d+)?$/.test(v))throw Error('Linha '+(i+2)+': número inválido em '+f.label);v=Number(v)}data[f.key]=v;}if(!values._title.trim())throw Error('Linha '+(i+2)+': informe o título.');if(values._source_url&&!U.safeUrl(values._source_url))throw Error('Linha '+(i+2)+': fonte inválida.');payload.push({module:schema.module,department:staff.role==='admin'?schema.department_code:staff.department,title:values._title.trim(),summary:values._summary||null,status:'draft',data,source_url:values._source_url||null});}const preview=host.querySelector('[data-preview]');preview.replaceChildren();for(const r of payload.slice(0,10)){const p=document.createElement('p');p.textContent=r.title;preview.append(p)}message.textContent=payload.length+' rascunhos preparados. Confira os títulos antes de confirmar.';button.disabled=false;}catch(err){message.textContent=err.message;payload=[]}};
-    host.querySelector('[data-confirm]').onclick=async e=>{if(trainingProfile){host.querySelector('[data-message]').textContent=trainingMessage;return;}if(!payload.length)return;const b=e.currentTarget;b.disabled=true;try{const c=await getClient();const {error}=await c.from('portal_records').insert(payload);if(error)throw error;await openModule(schema.module)}catch(err){host.querySelector('[data-message]').textContent='Importação não concluída: '+err.message;b.disabled=false}};
+    const host=document.querySelector('.mpcms-view');host.innerHTML=`<div class="mpcms-form-card"><button data-back type="button" class="mpcms-secondary">← Voltar</button><h2>Importar ${esc(schema.title)}</h2><p>1. Baixe o modelo. 2. Preencha no Excel ou Google Planilhas. 3. Salve como CSV e selecione o arquivo. Até 2.000 registros e 5 MB.</p><p>Aceita valores como 1.234,56, datas como 16/12/2026 e meses como 12/2026. Tudo entra como rascunho e linhas repetidas são ignoradas.</p><button data-template type="button" class="mpcms-secondary">Baixar modelo CSV</button><label>Arquivo CSV<input type="file" accept=".csv,text/csv" data-file></label><p data-message role="status"></p><div data-preview></div><button data-confirm type="button" class="mpcms-primary" disabled>Importar como rascunho</button></div>`;
+    const headers=['Título','Resumo',...schema.fields.map(f=>f.label||f.key),'Fonte oficial'],quote=v=>'"'+String(v).replaceAll('"','""')+'"';let payload=[];
+    const keys=['_title','_summary',...schema.fields.map(f=>f.key),'_source_url'],unique=new Set(headers.map(norm)).size===headers.length;
+    const message=host.querySelector('[data-message]'),preview=host.querySelector('[data-preview]'),confirmButton=host.querySelector('[data-confirm]');
+    host.querySelector('[data-back]').onclick=()=>renderModule(schema);
+    host.querySelector('[data-template]').onclick=()=>{const url=URL.createObjectURL(new Blob(['\ufeff'+(unique?headers:keys).map(quote).join(';')+'\r\n'],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download=schema.module+'-modelo.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
+    function lines(items,heading){const h=document.createElement('h3'),ul=document.createElement('ul');h.textContent=heading;for(const text of items){const li=document.createElement('li');li.textContent=text;ul.append(li);}preview.append(h,ul);}
+    host.querySelector('[data-file]').onchange=async e=>{
+      payload=[];confirmButton.disabled=true;preview.replaceChildren();message.textContent='';
+      try{
+        const f=e.target.files[0];if(!f)return;if(/\.xlsx?$/i.test(f.name))throw Error('Salve a planilha como CSV antes de importar.');if(f.size>5*1024*1024)throw Error('O arquivo excede 5 MB.');
+        const result=U.prepareImport(schema,U.parseCsv(await readCsvFile(f)),records);
+        if(result.errors.length){message.textContent=result.errors.length+' problema(s) encontrado(s). Nada foi importado. Corrija e selecione o arquivo de novo.';lines(result.errors.slice(0,50),'O que corrigir');return;}
+        payload=result.items.map(item=>({module:schema.module,department:staff.role==='admin'?schema.department_code:staff.department,status:'draft',...item}));
+        message.textContent=payload.length+' registro(s) prontos para importar.'+(result.duplicates?' '+result.duplicates+' repetido(s) serão ignorados.':'')+(result.incomplete?' '+result.incomplete+' ainda precisam de campo obrigatório ou documento antes de publicar.':'');
+        if(payload.length)lines(payload.slice(0,10).map(r=>r.title),'Primeiros registros');confirmButton.disabled=!payload.length;
+      }catch(err){message.textContent=err.message;payload=[];}
+    };
+    confirmButton.onclick=async()=>{if(trainingProfile){message.textContent=trainingMessage;return;}if(!payload.length)return;confirmButton.disabled=true;message.textContent='Importando…';try{const c=await getClient();const {error}=await c.from('portal_records').insert(payload);if(error)throw error;payload=[];await openModule(schema.module)}catch(err){message.textContent='Importação não concluída: '+err.message;confirmButton.disabled=false}};
+  }
+  // Publica em lote apenas rascunhos completos; o banco repete a validação e as permissões.
+  function addBulkPublish(view,schema){
+    const drafts=records.filter(r=>r.status==='draft');if(!roleCanPublish()||!drafts.length)return;
+    const ready=drafts.filter(r=>!U.validate(schema,r).length),button=document.createElement('button');
+    button.type='button';button.className='mpcms-secondary';button.dataset.bulkPublish='';button.textContent='Publicar rascunhos completos ('+ready.length+' de '+drafts.length+')';button.disabled=!ready.length;
+    button.onclick=async()=>{
+      if(trainingProfile){alert(trainingMessage);return;}
+      if(!confirm('Publicar '+ready.length+' registro(s) de '+schema.title+' no portal? Eles ficarão visíveis para todos.'))return;
+      button.disabled=true;let done=0;
+      try{const c=await getClient();for(let i=0;i<ready.length;i+=50){button.textContent='Publicando '+done+' de '+ready.length+'…';const {data,error}=await c.from('portal_records').update({status:'published'}).in('id',ready.slice(i,i+50).map(r=>r.id)).eq('status','draft').select('id');if(error)throw error;done+=data?.length||0;}
+        if(done<ready.length)alert(done+' de '+ready.length+' publicados. Os demais foram alterados por outra pessoa ou exigem permissão.');
+      }catch(err){alert(done+' publicado(s) antes do erro: '+err.message);}
+      await openModule(schema.module);
+    };
+    view.querySelector('[data-import]')?.after(button);
   }
 
   window.ManariSectorCMS={open,close,sectorGroups};

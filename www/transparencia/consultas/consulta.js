@@ -20,20 +20,22 @@
  const chosen=routes[slug], scriptBase=new URL('../../',doc.currentScript.src);
  const head=doc.querySelector('thead tr'),body=doc.querySelector('tbody');
  const legacyColumns=[...head.querySelectorAll('th')].map(th=>({key:'legacy:'+th.textContent,label:th.textContent,link:th.textContent==='Documento'}));
- let columns=[],records=[],filtered=[],warnings=[];
+ let columns=[],records=[],filtered=[],warnings=[],extra=[];
  const statementFields=[['_statement','Declaração de não ocorrência'],['_period','Período da declaração'],['_justification','Justificativa oficial'],['_authority','Autoridade responsável'],['_reference_date','Data da declaração']];
  function dateKey(r){return String(r.data?._reference_date||r.data?.reference_date||r.data?.date||r.data?.data||r.data?.competence||r.data?.start_date||r.published_at||'').slice(0,10);}
  function yearKey(r){return String(r.data?.exercise||r.data?.year||dateKey(r).slice(0,4));}
  function safeLink(value){try{const u=new URL(value,location.href);return ['https:','http:'].includes(u.protocol)&&!u.username&&!u.password?u.href:'';}catch{return '';}}
  function render(){
   const query=norm(byId('query').value);
-  filtered=records.filter(r=>(!byId('year').value||r.year===byId('year').value)&&(!byId('month').value||r.date.slice(5,7)===byId('month').value)&&columns.some(c=>norm(r.cells[c.key]).includes(query)));
+  filtered=records.filter(r=>(!byId('year').value||r.year===byId('year').value)&&(!byId('month').value||r.date.slice(5,7)===byId('month').value)&&extra.every(x=>!x.select.value||norm(r.cells[x.key])===norm(x.select.value))&&columns.some(c=>norm(r.cells[c.key]).includes(query)));
   body.replaceChildren();
   for(const r of filtered){
    const tr=body.insertRow();
    for(const col of columns){
     const td=tr.insertCell(),v=r.cells[col.key]??'';
     if(col.link&&v){const href=safeLink(v);if(href){const a=doc.createElement('a');a.href=href;a.textContent='Abrir documento / fonte';a.rel='noopener';td.append(a);}else td.textContent='Link inválido';}
+    else if(col.type==='date'&&/^\d{4}-\d{2}-\d{2}$/.test(v))td.textContent=v.split('-').reverse().join('/');
+    else if(col.key==='data:progress'&&v!==''&&Number.isFinite(Number(v))){const bar=doc.createElement('progress');bar.max=100;bar.value=Number(v);bar.setAttribute('aria-label','Percentual executado');td.append(bar,' '+Number(v).toLocaleString('pt-BR')+'%');}
     else if(col.type==='currency'&&v!==''&&Number.isFinite(Number(v)))td.textContent=Number(v).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
     else td.textContent=String(v);
    }
@@ -89,6 +91,12 @@
   byId('updated').textContent='Última atualização dos registros desta consulta: '+(latest?latest.slice(0,10):'não confirmada');
   for(const y of [...new Set(records.map(r=>r.year).filter(y=>/^\d{4}$/.test(y)))].sort().reverse())byId('year').add(new Option(y,y));
   for(let m=1;m<=12;m++){const month=String(m).padStart(2,'0');byId('month').add(new Option(month,month));}
+  for(const [key,label] of [['data:status_detail','Situação'],['data:contractor','Empresa'],['data:supplier','Fornecedor'],['data:type','Tipo'],['data:unit','Unidade']]){
+   if(!columns.some(c=>c.key===key))continue;
+   const values=[...new Map(records.map(r=>String(r.cells[key]??'').trim()).filter(Boolean).map(v=>[norm(v),v])).values()].sort((a,b)=>a.localeCompare(b,'pt-BR',{numeric:true}));if(values.length<2)continue;
+   const wrap=doc.createElement('label'),select=doc.createElement('select');wrap.append(label+' ',select);select.add(new Option('Todos',''));for(const v of values)select.add(new Option(v,v));
+   doc.querySelector('form').append(wrap);extra.push({key,select});
+  }
   doc.querySelector('form').oninput=render;doc.querySelector('form').onsubmit=e=>{e.preventDefault();render();};render();
  }
  load().catch(()=>{byId('status').textContent='Falha ao carregar os dados. Atualize a página para tentar novamente.';});
