@@ -28,6 +28,7 @@ Leia este arquivo antes de começar e atualize o quadro ao começar e ao termina
 
 | Frente | Com quem | Situação |
 |---|---|---|
+| Menu público e página de consultas externas (iframe) | ChatGPT | Integração dos 12 links de Jefferson, sem alterar filtros próprios nem importar registros |
 | Layout das consultas públicas | livre | Publicado pelo ChatGPT às 11h26 (`63b182d`) |
 | Licitações | livre | 253 publicadas, 29 rascunhos (13 criados às 10h10: origem não confirmada, não publicar) |
 | Contratos | livre | 122 publicados, 15 rascunhos (14 criados às 10h10: origem não confirmada, não publicar) |
