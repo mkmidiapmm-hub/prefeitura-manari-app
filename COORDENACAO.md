@@ -33,7 +33,7 @@ Leia este arquivo antes de começar e atualize o quadro ao começar e ao termina
 | Layout das consultas públicas | livre | Publicado pelo ChatGPT às 11h26 (`63b182d`) |
 | Licitações | livre | 253 publicadas, 29 rascunhos (13 criados às 10h10: origem não confirmada, não publicar) |
 | Contratos | livre | 122 publicados, 15 rascunhos (14 criados às 10h10: origem não confirmada, não publicar) |
-| Dispensas e inexigibilidades | Claude | 198 completas pelo TCE-PE, aguardando autorização; 17 pendentes |
+| Dispensas e inexigibilidades | Claude | 185 publicadas em 17/12 com autorização do Jonathas. 30 rascunhos retidos por falta de dados, valor zero, possível CPF ou possível duplicidade: conferir um a um, não usar "Publicar rascunhos completos" |
 | PPA, LDO, LOA, RGF, RREO, prestações de contas, leis, portarias, planos da Saúde | livre | 182 publicados, com link para a origem; faltam os PDFs no nosso armazenamento |
 | Receitas e despesas com filtros | Claude | Próxima tarefa; dados de 2023 a agosto/2026 já copiados |
 | Documentos do Controle Interno (3 PDFs e 31 leis no Drive, e-mail de 17/12 às 11h48) | Claude | Em andamento. Módulo `leis`: 31 publicadas (14 novas) e 3 rascunhos que não devem ser publicados. Ver "Leis do Controle Interno" abaixo |
