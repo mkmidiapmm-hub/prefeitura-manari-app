@@ -12,7 +12,7 @@ do $$declare receipt jsonb;r jsonb;begin
  r:=public.manari_ouvidoria_track(receipt->>'protocol',receipt->>'key');
  if r->>'citizen_id' is not null or not (r->>'is_anonymous')::boolean then raise exception 'FAIL: anonymous account linked';end if;
  begin perform public.manari_ouvidoria_track(receipt->>'protocol',repeat('0',64));raise exception 'FAIL: incorrect key allowed';exception when insufficient_privilege then null;end;
- begin perform public.manari_ouvidoria_submit('elogio','TESTE INVALIDO','Relato fictício válido para teste.','educacao',null,true);raise exception 'FAIL: anonymous praise';exception when insufficient_privilege then null;end;
+ perform public.manari_ouvidoria_submit('elogio','TESTE SEM CONTA','Relato fictício válido para teste.','educacao',null,true);
  begin perform public.manari_ouvidoria_list();raise exception 'FAIL: anonymous listing';exception when insufficient_privilege then null;end;
  begin perform * from public.manari_ouvidoria_requests;raise exception 'FAIL: anonymous direct table access';exception when insufficient_privilege then null;end;
 end $$;

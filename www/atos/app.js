@@ -18,7 +18,13 @@
     if (file) actions.append(P.link('Abrir documento', file, 'document-link'));
     if (source && source !== file) actions.append(P.link('Fonte oficial', source));
     actions.append(P.link('Link deste ato', '?registro=' + encodeURIComponent(r.id) + '#' + a.id));
-    a.append(actions); return a;
+    const proof = P.el('button', 'Código de autenticidade', 'proof-button'), result = P.el('p', null, 'copy-note'); proof.type = 'button'; result.setAttribute('role', 'status');
+    proof.onclick = async () => {
+      proof.disabled = true; result.textContent = 'Gerando código…';
+      try { const r2 = await P.rpc('manari_autenticidade_emitir', { p_record: r.id }); const code = P.formatCode(r2.code); result.replaceChildren('Código: ', P.el('strong', code), ' · ', P.link('Conferir autenticidade', '/autenticidade/?codigo=' + encodeURIComponent(code))); }
+      catch { result.textContent = 'Não foi possível gerar o código agora. Tente novamente.'; proof.disabled = false; }
+    };
+    actions.append(proof); a.append(actions, result); return a;
   }
   function render() {
     mark();

@@ -26,6 +26,12 @@
       if (limit || batch.length < 1000) return rows;
     }
   }
+  async function rpc(name, params) {
+    const response = await fetch(API + '/rest/v1/rpc/' + name, { method: 'POST', headers: { apikey: KEY, 'Content-Type': 'application/json' }, body: JSON.stringify(params), cache: 'no-store', signal: AbortSignal.timeout(20000) });
+    if (!response.ok) throw Error('Serviço indisponível');
+    return response.json();
+  }
+  const formatCode = c => String(c || '').match(/.{1,4}/g)?.join('-') || '';
   function el(tag, text, className) {
     const node = root.document.createElement(tag);
     if (text != null) node.textContent = text;
@@ -41,6 +47,6 @@
     const a = el('a'), url = URL.createObjectURL(new Blob([content], { type }));
     a.href = url; a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
-  const api = { norm, recordDate, year, brDate, newest, csvCell, toCsv, safeUrl, list, el, link, download };
+  const api = { norm, recordDate, year, brDate, newest, csvCell, toCsv, safeUrl, list, rpc, formatCode, el, link, download };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.ManariPublicacoes = api;
 })(typeof window !== 'undefined' ? window : globalThis);

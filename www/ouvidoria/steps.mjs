@@ -20,7 +20,7 @@ export function mountSteps(document) {
   function advance() {
     const invalid = [...panels[step - 1].querySelectorAll('select,input,textarea')].find(c => !c.disabled && !c.checkValidity());
     if (invalid) { invalid.reportValidity(); return; }
-    if (step === 1 && !$('anonymous').checked && $('logout').hidden) { message('Para este tipo de manifestação, entre na sua conta em “Sua conta”, logo acima. Denúncias podem ser enviadas sem vincular a conta.'); return; }
+    if (step === 1 && !$('anonymous').checked && $('logout').hidden) { message('Marque “Enviar sem identificação” ou entre na sua conta em “Sua conta”, logo acima.'); return; }
     if (step === 2 && !$('service-location').disabled && !$('service-number').value.trim() && !$('service-reference').value.trim()) { message('Informe o número próximo ou um ponto de referência.'); return; }
     show(step + 1);
   }
