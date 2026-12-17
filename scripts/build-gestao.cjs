@@ -14,7 +14,7 @@ function patch(file,changes){
 // Os módulos continuam utilizando o mesmo Supabase, RLS, armazenamento e cadastros.
 // As consultas públicas e a gestão institucional anterior permanecem no portal.
 patch('portal-cms.js',[
- ["const consultationUrl=module=>Object.hasOwn(consultationSlugs,module)?'transparencia/consultas/'+consultationSlugs[module]+'/':'transparencia/?mod='+encodeURIComponent(module);","const consultationUrl=module=>new URL(Object.hasOwn(consultationSlugs,module)?'transparencia/consultas/'+consultationSlugs[module]+'/':'transparencia/?mod='+encodeURIComponent(module),'"+publicBase+"').href;"],
+ ["const consultationUrl=module=>Object.hasOwn(consultationSlugs,module)?'transparencia/consultas/'+consultationSlugs[module]+'/':(module==='decretos'?'decretos/':'transparencia/publicacoes/?modulo='+encodeURIComponent(module));","const consultationUrl=module=>new URL(Object.hasOwn(consultationSlugs,module)?'transparencia/consultas/'+consultationSlugs[module]+'/':(module==='decretos'?'decretos/':'transparencia/publicacoes/?modulo='+encodeURIComponent(module)),'"+publicBase+"').href;"],
  ["el.querySelector('.mpcms-close').addEventListener('click',close);","el.querySelector('.mpcms-close').addEventListener('click',()=>{close();window.ManariPortalAuth?.openCentral?.();});"],
  ["if(client)return client;\n    if(!CFG.supabaseUrl","if(window.ManariPortalAuth){client=await window.ManariPortalAuth.getClient();return client;}\n    if(client)return client;\n    if(!CFG.supabaseUrl"]
 ]);

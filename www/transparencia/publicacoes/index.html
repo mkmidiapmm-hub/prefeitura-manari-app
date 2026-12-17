@@ -1,0 +1,16 @@
+<!doctype html><html lang="pt-BR" data-consulta="modulo"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Publicações da Prefeitura | Prefeitura de Manari</title><link rel="stylesheet" href="../styles.css"><link rel="stylesheet" href="/portal-emerald.css"><link rel="stylesheet" href="../consultas/consulta.css"><script defer src="../consultas/consulta.js"></script></head><body class="manari-emerald"><header class="header"><div class="wrap header-inner"><a href="/"><img width="200" src="/assets/manari-logo-portal.png" alt="Prefeitura de Manari"></a><a href="../">Transparência</a></div></header><main class="wrap"><h1>Publicações da Prefeitura</h1><p id="module-description"></p><div id="module-list" hidden></div><div id="module-view"><p id="updated"></p><form class="filters"><label>Ano <select id="year"><option value="">Todos</option></select></label><label>Mês <select id="month"><option value="">Todos</option></select></label><label>Pesquisar por nome, credor, processo ou assunto <input id="query" type="search"></label></form><p id="status" role="status">Carregando publicações…</p><div class="actions"><button id="csv" disabled>Exportar CSV</button><button id="pdf" disabled>Imprimir ou salvar PDF</button></div><div class="scroll"><table><thead><tr><th scope="col">Data</th><th scope="col">Processo</th><th scope="col">Objeto</th><th scope="col">Situação</th><th scope="col">Início</th><th scope="col">Conclusão</th><th scope="col">Empresa</th><th scope="col">Percentual executado</th><th scope="col">Documento</th></tr></thead><tbody></tbody></table></div></div><p><a href="./">Ver todos os assuntos</a> · <a href="../">Voltar ao Portal da Transparência</a></p></main><script>
+(async()=>{
+  if(new URLSearchParams(location.search).get('modulo'))return;
+  const list=document.getElementById('module-list'),view=document.getElementById('module-view'),info=document.getElementById('module-description');
+  view.hidden=true;list.hidden=false;info.textContent='Carregando assuntos…';
+  try{
+    await new Promise((ok,no)=>{if(window.ManariPublicacoes)return ok();const s=document.createElement('script');s.src='/portal-publicacoes.js?v=3';s.onload=ok;s.onerror=no;document.head.append(s);});
+    const P=window.ManariPublicacoes,schemas=await P.modules(),records=await P.counts(),count={};
+    for(const r of records)count[r.module]=(count[r.module]||0)+1;
+    schemas.sort((a,b)=>a.title.localeCompare(b.title,'pt-BR'));
+    const ul=document.createElement('ul');
+    for(const m of schemas){const li=document.createElement('li'),n=count[m.module]||0;li.append(P.link(m.title,m.module==='decretos'?'/decretos/':'?modulo='+encodeURIComponent(m.module)),n?' — '+n+' publicação(ões)':' — aguardando publicação');ul.append(li);}
+    list.replaceChildren(ul);info.textContent='Documentos e dados publicados diretamente pelos setores da Prefeitura.';
+  }catch{info.textContent='Não foi possível carregar os assuntos. Atualize a página.';}
+})();
+</script></body></html>

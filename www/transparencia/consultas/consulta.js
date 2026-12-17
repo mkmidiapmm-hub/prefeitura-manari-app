@@ -17,7 +17,8 @@
  if(typeof module!=='undefined'&&module.exports){module.exports=api;return;}
  const doc=root.document,byId=id=>doc.getElementById(id);
  const slug=location.pathname.replace(/\/index\.html$/,'/').split('/').filter(Boolean).pop();
- const chosen=routes[slug], scriptBase=new URL('../../',doc.currentScript.src);
+ const generic=doc.documentElement.dataset.consulta==='modulo',asked=new URLSearchParams(location.search).get('modulo')||'';
+ const chosen=generic?(/^[a-z][a-z0-9_]{1,50}$/.test(asked)?asked:null):routes[slug], scriptBase=new URL('../../',doc.currentScript.src);
  const head=doc.querySelector('thead tr'),body=doc.querySelector('tbody');
  const legacyColumns=[...head.querySelectorAll('th')].map(th=>({key:'legacy:'+th.textContent,label:th.textContent,link:th.textContent==='Documento'}));
  let columns=[],records=[],filtered=[],warnings=[],extra=[];
@@ -47,7 +48,7 @@
  byId('csv').onclick=()=>{
   const rows=[columns.map(c=>c.label),...filtered.map(r=>columns.map(c=>r.cells[c.key]))];
   const url=URL.createObjectURL(new Blob(['\ufeff',rows.map(r=>r.map(csvCell).join(';')).join('\r\n')],{type:'text/csv;charset=utf-8'}));
-  const a=doc.createElement('a');a.href=url;a.download=slug+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+  const a=doc.createElement('a');a.href=url;a.download=(generic?chosen:slug)+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
  };
  byId('pdf').onclick=()=>root.print();
  function loadRuntime(){if(root.MANARI_PUBLIC_CONFIG)return Promise.resolve();return new Promise((resolve,reject)=>{const s=doc.createElement('script');s.src=new URL('portal-runtime.js',scriptBase).href;s.onload=resolve;s.onerror=reject;doc.head.append(s);});}
@@ -60,8 +61,9 @@
  async function loadPublished(){
   if(!chosen)throw Error('Consulta sem módulo vinculado');
   await loadRuntime();
-  const schemas=await getRows('portal_module_schemas',{select:'module,fields,allows_statement',module:'eq.'+chosen,active:'eq.true',limit:'1'});
+  const schemas=await getRows('portal_module_schemas',{select:'module,title,description,fields,allows_statement',module:'eq.'+chosen,active:'eq.true',limit:'1'});
   const schema=schemas[0];if(!schema||!Array.isArray(schema.fields))throw Error('Módulo indisponível');
+  if(generic){doc.querySelector('h1').textContent=schema.title;doc.title=schema.title+' | Portal da Transparência de Manari';byId('module-description').textContent=schema.description||'';}
   const list=[];
   for(let offset=0;;offset+=1000){
    const part=await getRows('portal_records',{select:'id,title,summary,data,file_url,source_url,published_at,updated_at',module:'eq.'+chosen,status:'eq.published',order:'published_at.desc,id.asc',limit:'1000',offset:String(offset)});
@@ -73,7 +75,7 @@
  }
  async function load(){
   const [legacy,live]=await Promise.allSettled([
-   fetch('./dados.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error();return r.json();}),
+   generic?Promise.resolve({registros:[]}):fetch('./dados.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error();return r.json();}),
    loadPublished()
   ]);
   if(live.status==='fulfilled'){columns=live.value.cols;records=live.value.rows;}else warnings.push('Falha ao consultar as publicações do banco; tente atualizar.');
@@ -99,5 +101,5 @@
   }
   doc.querySelector('form').oninput=render;doc.querySelector('form').onsubmit=e=>{e.preventDefault();render();};render();
  }
- load().catch(()=>{byId('status').textContent='Falha ao carregar os dados. Atualize a página para tentar novamente.';});
+ if(!generic||chosen)load().catch(()=>{byId('status').textContent='Falha ao carregar os dados. Atualize a página para tentar novamente.';});
 })(typeof window!=='undefined'?window:globalThis);

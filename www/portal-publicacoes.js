@@ -26,6 +26,17 @@
       if (limit || batch.length < 1000) return rows;
     }
   }
+  async function table(name, params) {
+    const rows = [];
+    for (let offset = 0; ; offset += 1000) {
+      const url = new URL(API + '/rest/v1/' + name); url.search = new URLSearchParams({ ...params, limit: '1000', offset: String(offset) });
+      const response = await fetch(url, { headers: { apikey: KEY }, cache: 'no-store', signal: AbortSignal.timeout(20000) });
+      if (!response.ok) throw Error('Consulta indisponível');
+      const batch = await response.json(); rows.push(...batch); if (batch.length < 1000) return rows;
+    }
+  }
+  const modules = () => table('portal_module_schemas', { select: 'module,title', active: 'eq.true', order: 'module' });
+  const counts = () => table('portal_records', { select: 'module', status: 'eq.published', order: 'id' });
   async function rpc(name, params) {
     const response = await fetch(API + '/rest/v1/rpc/' + name, { method: 'POST', headers: { apikey: KEY, 'Content-Type': 'application/json' }, body: JSON.stringify(params), cache: 'no-store', signal: AbortSignal.timeout(20000) });
     if (!response.ok) throw Error('Serviço indisponível');
@@ -47,6 +58,6 @@
     const a = el('a'), url = URL.createObjectURL(new Blob([content], { type }));
     a.href = url; a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
-  const api = { norm, recordDate, year, brDate, newest, csvCell, toCsv, safeUrl, list, rpc, formatCode, el, link, download };
+  const api = { norm, recordDate, year, brDate, newest, csvCell, toCsv, safeUrl, list, modules, counts, rpc, formatCode, el, link, download };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.ManariPublicacoes = api;
 })(typeof window !== 'undefined' ? window : globalThis);
