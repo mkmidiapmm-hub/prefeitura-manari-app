@@ -216,3 +216,6 @@ body.manari-emerald-portal{padding-left:0!important;--manari-sector-rail:0px!imp
  .manari-emerald-portal #manariSecretariasRail .secretaria-chip>.msr-logo+span{font-size:13px!important;line-height:1.25!important;min-height:2.5em}
  .manari-emerald-portal #manariSecretariasRail .msr-scroll{width:28px;min-width:28px;font-size:28px}
 }
+
+/* Nome da área no cabeçalho da Transparência. */
+.header-inner .portal-name{color:#f6f2de;font-size:clamp(17px,2vw,23px);line-height:1.2;font-weight:800;margin-right:auto;padding-left:18px}@media(max-width:700px){.header-inner{flex-wrap:wrap}.header-inner .portal-name{flex:1 0 100%;padding:6px 0;margin:0;text-align:center;order:1}.header-inner nav,.header-inner>a:last-child{order:2}}
