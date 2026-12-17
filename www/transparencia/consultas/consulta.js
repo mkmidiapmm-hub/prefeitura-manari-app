@@ -13,7 +13,39 @@
  const norm=v=>String(v??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
  const isPix=r=>[r.data?.transfer_type,r.data?.type].some(v=>/\b(?:pix|transferencia especial)\b/.test(norm(v)));
  const csvCell=v=>'"'+String(v??'').replace(/^[\s]*[=+@-]/,m=>"'"+m).replaceAll('"','""')+'"';
- const api={routes,isPix,csvCell};
+ // Agrupa campos sem alterar a fonte, a pesquisa ou a exportação integral.
+ const layouts={
+  licitacoes:[['Processo / modalidade','title','data:process_number','data:modality'],['Objeto','data:object'],['Data / exercício','data:opening_date','data:exercise'],['Valores','data:estimated_value','data:homologated_value'],['Situação','data:status_detail']],
+  contratos:[['Contrato','data:contract_number','title','data:process_number'],['Contratada','data:supplier','data:document'],['Objeto','data:object'],['Valor','data:amount'],['Vigência','data:start_date','data:end_date'],['Exercício','data:exercise']],
+  dispensas_inexigibilidades:[['Processo','title','data:process_number','data:type'],['Contratado','data:supplier'],['Objeto','data:object'],['Valor','data:amount'],['Exercício','data:exercise']],
+  atas_srp:[['Ata','data:number','title'],['Objeto','data:object'],['Fornecedor / órgão','data:supplier','data:agency'],['Valor','data:amount'],['Vigência','data:start_date','data:end_date']],
+  fiscais_contratos:[['Contrato','data:contract_number','title'],['Fiscal','data:name'],['Designação','data:appointment'],['Período','data:start_date','data:end_date']],
+  sancionados:[['Fornecedor','data:supplier','title','data:document'],['Sanção','data:penalty'],['Fundamento','data:legal_basis'],['Período','data:start_date','data:end_date']],
+  plano_contratacoes:[['Plano','title','data:exercise'],['Descrição','data:description'],['Aprovação','data:approval_date']],
+  ordem_pagamentos:[['Ordem','data:sequence','data:date','data:exercise'],['Favorecido','data:supplier'],['Contrato','data:contract_number'],['Valor','data:amount'],['Fonte','data:source']]
+ };
+ const hasValue=v=>v!==null&&v!==undefined&&String(v).trim()!=='';
+ function presentationGroups(module,cols){
+  const byKey=new Map(cols.map(c=>[c.key,c]));
+  const explicit=layouts[module];
+  if(explicit){
+   const groups=explicit.map(([label,...keys])=>({label,cols:keys.map(k=>byKey.get(k)).filter(Boolean)})).filter(g=>g.cols.length);
+   if(groups.length>1)return groups;
+  }
+  const important=cols.filter(c=>!c.link&&!['summary','published','updated','origin'].includes(c.key)&&!c.key.startsWith('data:_')&&!/documents|amendments/.test(c.key));
+  return (important.length?important:cols.filter(c=>!c.link)).slice(0,6).map(c=>({label:c.label,cols:[c]}));
+ }
+ function dateKey(r){return String(r.data?._reference_date||r.data?.reference_date||r.data?.opening_date||r.data?.date||r.data?.data||r.data?.competence||r.data?.start_date||r.published_at||'').slice(0,10);}
+ function yearKey(r){return String(r.data?.exercise||r.data?.year||dateKey(r).slice(0,4));}
+ function recordOrder(module,a,b){
+  const key=module==='contratos'?'data:contract_number':module==='licitacoes'?'title':null;
+  if(!key)return 0;
+  const number=r=>String(r.cells[key]||r.cells['data:process_number']||'').match(/(\d+)\s*\/\s*\d{4}/)?.[1];
+  const x=number(a),y=number(b);
+  return b.year.localeCompare(a.year,'pt-BR',{numeric:true})||(x&&y?Number(x)-Number(y):x?-1:y?1:0)||String(a.cells[key]||'').localeCompare(String(b.cells[key]||''),'pt-BR',{numeric:true});
+ }
+ const duplicateSummary=(cells,all)=>hasValue(cells.summary)&&all.some(c=>c.key.startsWith('data:')&&hasValue(cells[c.key])&&norm(cells[c.key])===norm(cells.summary));
+ const api={routes,isPix,csvCell,presentationGroups,dateKey,yearKey,recordOrder,duplicateSummary};
  if(typeof module!=='undefined'&&module.exports){module.exports=api;return;}
  const doc=root.document,byId=id=>doc.getElementById(id);
  const slug=location.pathname.replace(/\/index\.html$/,'/').split('/').filter(Boolean).pop();
@@ -21,26 +53,73 @@
  const chosen=generic?(/^[a-z][a-z0-9_]{1,50}$/.test(asked)?asked:null):routes[slug], scriptBase=new URL('../../',doc.currentScript.src);
  const head=doc.querySelector('thead tr'),body=doc.querySelector('tbody');
  const legacyColumns=[...head.querySelectorAll('th')].map(th=>({key:'legacy:'+th.textContent,label:th.textContent,link:th.textContent==='Documento'}));
- let columns=[],records=[],filtered=[],warnings=[],extra=[];
+ let columns=[],groups=[],records=[],filtered=[],warnings=[],extra=[];
  const statementFields=[['_statement','Declaração de não ocorrência'],['_period','Período da declaração'],['_justification','Justificativa oficial'],['_authority','Autoridade responsável'],['_reference_date','Data da declaração']];
- function dateKey(r){return String(r.data?._reference_date||r.data?.reference_date||r.data?.date||r.data?.data||r.data?.competence||r.data?.start_date||r.published_at||'').slice(0,10);}
- function yearKey(r){return String(r.data?.exercise||r.data?.year||dateKey(r).slice(0,4));}
  function safeLink(value){try{const u=new URL(value,location.href);return ['https:','http:'].includes(u.protocol)&&!u.username&&!u.password?u.href:'';}catch{return '';}}
+ function linkTo(href,label){
+  const a=doc.createElement('a');a.href=href;a.textContent=label;a.rel='noopener noreferrer';a.target='_blank';return a;
+ }
+ // URLs já publicadas nos campos de documentos/aditivos tornam-se clicáveis;
+ // todo texto original permanece visível, inclusive quando não há URL.
+ function appendDocumentText(node,value){
+  const text=String(value),pattern=/https?:\/\/[^\s<>"']+/gi;let offset=0;
+  for(const match of text.matchAll(pattern)){
+   node.append(text.slice(offset,match.index));
+   const url=match[0].replace(/[.,;:)\]]+$/,'');const href=safeLink(url);
+   node.append(href?linkTo(href,url):url,match[0].slice(url.length));offset=match.index+match[0].length;
+  }
+  node.append(text.slice(offset));
+ }
+ function putValue(node,col,value){
+  if(!hasValue(value)){node.textContent='—';return;}
+  const v=String(value);
+  if(col.link){const href=safeLink(v);if(href)node.append(linkTo(href,col.key==='source'?'Fonte oficial':'Abrir documento'));else node.textContent='Link inválido';}
+  else if(col.type==='date'&&/^\d{4}-\d{2}-\d{2}$/.test(v))node.textContent=v.split('-').reverse().join('/');
+  else if(col.key==='data:progress'&&Number.isFinite(Number(v))){const bar=doc.createElement('progress');bar.max=100;bar.value=Number(v);bar.setAttribute('aria-label','Percentual executado');node.append(bar,' '+Number(v).toLocaleString('pt-BR')+'%');}
+  else if(col.type==='currency'&&Number.isFinite(Number(v)))node.textContent=Number(v).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+  else if(/(?:documents|amendments)$/.test(col.key))appendDocumentText(node,v);
+  else if(col.key==='data:status_detail'){
+   const badge=doc.createElement('span'),status=norm(v);
+   badge.className='consult-status '+(/homologad|vigente|concluid|encerrad/.test(status)&&!/nao |revog|cancel/.test(status)?'is-positive':/suspens|andamento|abert|pendent/.test(status)?'is-pending':/revog|cancel|desert|fracass|rescind/.test(status)?'is-negative':'');
+   badge.textContent=v;node.append(badge);
+  }else node.textContent=v;
+ }
  function render(){
   const query=norm(byId('query').value);
-  filtered=records.filter(r=>(!byId('year').value||r.year===byId('year').value)&&(!byId('month').value||r.date.slice(5,7)===byId('month').value)&&extra.every(x=>!x.select.value||norm(r.cells[x.key])===norm(x.select.value))&&columns.some(c=>norm(r.cells[c.key]).includes(query)));
+  filtered=records.filter(r=>(!byId('year').value||r.year===byId('year').value)&&(!byId('month').value||r.date.slice(5,7)===byId('month').value)&&extra.every(x=>!x.select.value||norm(r.cells[x.key])===norm(x.select.value))&&columns.some(c=>norm(r.cells[c.key]).includes(query))).sort((a,b)=>recordOrder(chosen,a,b));
   body.replaceChildren();
-  for(const r of filtered){
-   const tr=body.insertRow();
-   for(const col of columns){
-    const td=tr.insertCell(),v=r.cells[col.key]??'';
-    if(col.link&&v){const href=safeLink(v);if(href){const a=doc.createElement('a');a.href=href;a.textContent='Abrir documento / fonte';a.rel='noopener';td.append(a);}else td.textContent='Link inválido';}
-    else if(col.type==='date'&&/^\d{4}-\d{2}-\d{2}$/.test(v))td.textContent=v.split('-').reverse().join('/');
-    else if(col.key==='data:progress'&&v!==''&&Number.isFinite(Number(v))){const bar=doc.createElement('progress');bar.max=100;bar.value=Number(v);bar.setAttribute('aria-label','Percentual executado');td.append(bar,' '+Number(v).toLocaleString('pt-BR')+'%');}
-    else if(col.type==='currency'&&v!==''&&Number.isFinite(Number(v)))td.textContent=Number(v).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
-    else td.textContent=String(v);
+  filtered.forEach((r,index)=>{
+   const tr=body.insertRow();tr.className='consult-record';
+   for(const group of groups){
+    const td=tr.insertCell();td.dataset.label=group.label;
+    if(group.cols.some(c=>c.key==='data:object'||c.key==='data:description'))td.classList.add('consult-object');
+    const values=group.cols.filter(c=>hasValue(r.cells[c.key]));
+    if(!values.length){td.textContent='—';continue;}
+    for(const col of values){
+     const item=doc.createElement('div');item.className='consult-value';
+     if(group.cols.length>1&&col.key!=='title'){
+      const label=doc.createElement('small');label.textContent=col.label;item.append(label);
+     }
+     const value=doc.createElement(col.key==='title'?'strong':'span');
+     putValue(value,col,r.cells[col.key]);item.append(value);td.append(item);
+    }
    }
-  }
+   const actions=tr.insertCell();actions.className='consult-row-actions';actions.dataset.label='Documentos e detalhes';
+   const detail=body.insertRow();detail.className='consult-detail';detail.id='consulta-detalhe-'+index;detail.hidden=true;
+   const cell=detail.insertCell();cell.colSpan=groups.length+1;
+   const fields=doc.createElement('dl');fields.className='consult-fields';
+   for(const col of columns){
+    if(!hasValue(r.cells[col.key])||(col.key==='summary'&&duplicateSummary(r.cells,columns)))continue;
+    const pair=doc.createElement('div');pair.className='consult-field';
+    if(col.type==='textarea'||col.key==='summary'||col.link)pair.classList.add('consult-field-wide');
+    const dt=doc.createElement('dt');dt.textContent=col.label;const dd=doc.createElement('dd');putValue(dd,col,r.cells[col.key]);pair.append(dt,dd);fields.append(pair);
+   }
+   cell.append(fields);
+   const button=doc.createElement('button');button.type='button';button.className='consult-details-button';button.textContent='Ver detalhes';button.setAttribute('aria-expanded','false');button.setAttribute('aria-controls',detail.id);
+   button.onclick=()=>{detail.hidden=!detail.hidden;button.setAttribute('aria-expanded',String(!detail.hidden));button.textContent=detail.hidden?'Ver detalhes':'Fechar detalhes';};
+   actions.append(button);
+   for(const col of columns.filter(c=>c.link&&hasValue(r.cells[c.key]))){const href=safeLink(r.cells[col.key]);if(href)actions.append(linkTo(href,col.key==='source'?'Fonte oficial':'Documento'));}
+  });
   const msg=records.length?filtered.length+' registro(s) encontrado(s).':warnings.length?'Não foi possível confirmar todos os dados da consulta.':'Aguardando publicação dos dados oficiais pelo setor responsável. A ausência de registros não comprova inexistência.';
   byId('status').textContent=msg+(warnings.length?' '+warnings.join(' '):'');
   byId('csv').disabled=byId('pdf').disabled=!filtered.length;
@@ -64,6 +143,12 @@
   const schemas=await getRows('portal_module_schemas',{select:'module,title,description,fields,allows_statement',module:'eq.'+chosen,active:'eq.true',limit:'1'});
   const schema=schemas[0];if(!schema||!Array.isArray(schema.fields))throw Error('Módulo indisponível');
   if(generic){doc.querySelector('h1').textContent=schema.title;doc.title=schema.title+' | Portal da Transparência de Manari';byId('module-description').textContent=schema.description||'';}
+  if(generic&&Object.hasOwn(layouts,chosen)){
+   const nav=doc.createElement('nav');nav.className='consult-related';nav.setAttribute('aria-label','Licitações e contratos');
+   const related=[['licitacoes','Licitações'],['contratos','Contratos'],['dispensas_inexigibilidades','Dispensas e inexigibilidades'],['atas_srp','Atas'],['plano_contratacoes','Plano anual'],['fiscais_contratos','Fiscais'],['sancionados','Sanções'],['ordem_pagamentos','Ordem de pagamentos']];
+   for(const [key,label] of related){const a=doc.createElement('a');a.href='/transparencia/publicacoes/?modulo='+key;a.textContent=label;if(key===chosen)a.setAttribute('aria-current','page');nav.append(a);}
+   byId('module-description').after(nav);
+  }
   const list=[];
   for(let offset=0;;offset+=1000){
    const part=await getRows('portal_records',{select:'id,title,summary,data,file_url,source_url,published_at,updated_at',module:'eq.'+chosen,status:'eq.published',order:'published_at.desc,id.asc',limit:'1000',offset:String(offset)});
@@ -88,17 +173,20 @@
    }
   }else warnings.push('Não foi possível verificar a base local histórica.');
   if(!columns.length)columns=legacyColumns;
-  head.replaceChildren(...columns.map(c=>{const th=doc.createElement('th');th.scope='col';th.textContent=c.label;return th;}));
+  groups=presentationGroups(chosen,columns);
+  head.replaceChildren(...[...groups.map(g=>g.label),'Documentos e detalhes'].map(label=>{const th=doc.createElement('th');th.scope='col';th.textContent=label;return th;}));
+  head.closest('table').setAttribute('aria-label','Resultados da consulta pública');
   const latest=records.reduce((d,r)=>r.updated>d?r.updated:d,'');
   byId('updated').textContent='Última atualização dos registros desta consulta: '+(latest?latest.slice(0,10):'não confirmada');
   for(const y of [...new Set(records.map(r=>r.year).filter(y=>/^\d{4}$/.test(y)))].sort().reverse())byId('year').add(new Option(y,y));
   for(let m=1;m<=12;m++){const month=String(m).padStart(2,'0');byId('month').add(new Option(month,month));}
-  for(const [key,label] of [['data:status_detail','Situação'],['data:contractor','Empresa'],['data:supplier','Fornecedor'],['data:type','Tipo'],['data:unit','Unidade']]){
+  for(const [key,label] of [['data:status_detail','Situação'],['data:modality','Modalidade'],['data:contractor','Empresa'],['data:supplier','Fornecedor'],['data:type','Tipo'],['data:unit','Unidade']]){
    if(!columns.some(c=>c.key===key))continue;
    const values=[...new Map(records.map(r=>String(r.cells[key]??'').trim()).filter(Boolean).map(v=>[norm(v),v])).values()].sort((a,b)=>a.localeCompare(b,'pt-BR',{numeric:true}));if(values.length<2)continue;
    const wrap=doc.createElement('label'),select=doc.createElement('select');wrap.append(label+' ',select);select.add(new Option('Todos',''));for(const v of values)select.add(new Option(v,v));
    doc.querySelector('form').append(wrap);extra.push({key,select});
   }
+  const clear=doc.createElement('button');clear.type='button';clear.className='consult-clear';clear.textContent='Limpar filtros';clear.onclick=()=>{doc.querySelector('form').reset();render();};doc.querySelector('form').append(clear);
   doc.querySelector('form').oninput=render;doc.querySelector('form').onsubmit=e=>{e.preventDefault();render();};render();
  }
  if(!generic||chosen)load().catch(()=>{byId('status').textContent='Falha ao carregar os dados. Atualize a página para tentar novamente.';});
