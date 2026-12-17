@@ -3,3 +3,7 @@ table {border-collapse:collapse;width:100%}
 th,td {text-align:left;padding:.65rem;border-bottom:1px solid #999}
 label {display:grid;gap:.3rem}
 @media print {header,form,.actions,main>p:last-child {display:none} .scroll {overflow:visible} table {font-size:9pt} td {overflow-wrap:anywhere} @page {size:landscape}}
+
+.header-inner img{background:#faf5e2;border-radius:10px;padding:6px 10px}
+#module-list ul{columns:2 320px;column-gap:32px;padding-left:20px}#module-list li{break-inside:avoid;padding:6px 0}
+#module-source{background:#fffefa;color:#173d32;border-radius:10px;padding:14px 18px}#module-source a{color:#116046;font-weight:700}
