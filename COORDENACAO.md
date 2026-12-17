@@ -63,8 +63,7 @@ Fonte: plataforma da Rarotec, com o link em `source_url`.
 As 31 leis do Drive já foram comparadas, por número e ano, com o módulo `leis` e com o catálogo `app_laws`. **Não cadastrar de novo.**
 
 - **Novas, publicadas com PDF (14):** 020/1998, 34/1999, 91-A/2006, 99/2007, 163/2013, 213/2017, 291/2024, 315/2026 e Complementares 10/2025, 14/2025, 20/2026, 22/2026, 24/2026 e 25/2026.
-- **PDF anexado a registro que já existia (3):** 119/2009, 159/2013 e 206/2017.
-- **PDF a anexar, com Claude (4):** 282/2023, 284/2023, 287/2024 e 290/2024.
+- **PDF anexado a registro que já existia (7):** 119/2009, 159/2013, 206/2017, 282/2023, 284/2023, 287/2024 e 290/2024.
 - **Já no catálogo `app_laws`, com documento (5):** 49/2001, 280/2023, 296/2025, 299/2025 e 300/2025.
 - **Arquivo danificado na origem (4):** Complementar 12/2025 (sem registro), 008/1997 (publicada, só com a fonte), 120/2009 e 289/2024 (rascunhos).
 - **Possível duplicidade:** 288/2024 (rascunho) parece ser o mesmo documento da 287/2024. Não publicar sem confirmação do Controle Interno.
