@@ -53,6 +53,7 @@ Fonte: plataforma da Rarotec, com o link em `source_url`.
 - **`estrutura` (11):** Prefeitura e 10 secretarias. Telefone geral da Prefeitura em todas. Endereço: Rua Nova, s/n, como em `localizacao.html`.
 - **`julgamento_contas` (16):** 11 pareceres prévios do TCE-PE (2014 a 2024) e 5 julgamentos da Câmara (2016, 2018, 2020, 2022 e 2023). Processo e resultado lidos em cada documento. O rascunho "Parecer Prévio de Governo 2025" não tem documento: não publicar.
 - **`lgpd`, `ouvidoria_atendimento`, `sic_atendimento`, `conselho_saude` e `concursos_selecoes`:** 1 registro em cada. `perguntas_frequentes`: 6.
+- **`rgf` (14) e `rreo` (29):** todos com arquivo no nosso armazenamento, em versão pública sem o bloco de assinaturas. Não trocar pelo arquivo original nem apontar de novo para a origem. Todo PDF do Siconfi precisa desse tratamento antes de publicar.
 - **`carta_servicos` (7):** Ouvidoria, SIC, nota fiscal, IPTU, certidão de débitos, contracheque e pré-matrícula. Faltam os serviços presenciais de cada secretaria.
 - **Declarações de não ocorrência (6):** `esic_sigilo`, `esic_desclassificadas`, `sancionados`, `creches`, `convenios` (só acordos sem repasse) e `estagiarios`.
 - **Declarações da fonte não usadas, até o setor confirmar:** atas de registro de preços, dívida ativa, renúncias fiscais, terceirizados, obras paralisadas e transferências realizadas.
