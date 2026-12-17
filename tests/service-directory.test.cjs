@@ -7,7 +7,39 @@ test('destinos próprios existem no portal',()=>{for(const u of Object.values(D.
 test('catálogo preserva origem, documentos e histórico e não publica raiz genérica nem localhost',()=>{assert(D.services.length>50);const urls=new Set;for(const s of D.services){const u=new URL(s.url);assert.equal(u.protocol,'https:');assert(['w3d.app.br','www.municipioonline.com.br'].includes(u.hostname));assert.notEqual(u.pathname,'/manari/');assert.equal(s.status,200);assert.match(s.origin,/W3D|Município Online/);assert(!urls.has(s.url));urls.add(s.url)}for(const id of Object.values(D.modules))assert(D.services.some(s=>s.id===id),id)});
 test('serviço sem configuração fica sem destino, sem busca ou redirecionamento para a Transparência',()=>{for(const label of ['frota','CRAS','CREAS','Atendimento à Família','Benefícios e Programas','CadÚnico','Atendimento Transportes','Serviço futuro']){const d=D.resolve(label,'https://portal.example/www/index.html');assert.equal(d.unmapped,true,label);assert.equal(d.url,null,label)}});
 test('roteamento público tem prioridade sobre os manipuladores antigos',()=>{let handler;const urls=[];const window={document:{},location:{href:'https://portal.example/www/index.html',assign:u=>urls.push(u)},addEventListener:(event,fn,capture)=>{assert.equal(event,'click');assert.equal(capture,true);handler=fn}};vm.runInNewContext(fs.readFileSync('www/portal-service-directory.js','utf8'),{window,URL});for(const label of ['Contracheque Online','Ouvidoria','e-SIC','Receitas']){let stopped=false;const target={getAttribute:k=>k==='data-service'?label:null,querySelector:()=>null,textContent:label};handler({target:{closest:()=>target},preventDefault(){},stopImmediatePropagation(){stopped=true}});assert(stopped)}assert.equal(urls[0],'https://www.municipioonline.com.br/pe/prefeitura/manari/servidor/login');assert.equal(urls[1],'https://portal.example/www/ouvidoria/');assert.equal(urls[2],'https://portal.example/www/esic/');assert.match(urls[3],/municipioonline.*receita$/)});
-test('central publica links utilizáveis sem executar consulta local vazia',()=>{const s=fs.readFileSync('www/transparencia/index.html','utf8');assert(!s.includes('src="./app.js'));assert(s.includes('directory.js'));assert(s.includes('Consulta externa'));for(const service of D.services)assert(s.includes('href="'+(D.destinations[service.id]||service.url)+'"'),service.id);assert(s.includes('href="/esic/"'));assert(s.includes('href="../ouvidoria/"'));assert(!s.includes('href="../servidor/"'))});
+test('central mantém os serviços municipais e abre consultas específicas do Município Online',()=>{
+  const s=fs.readFileSync('www/transparencia/index.html','utf8');
+  assert(!s.includes('src="./app.js'));
+  assert(s.includes('directory.js'));
+  assert(s.includes('Consulta externa'));
+  const base='https://municipioonline.com.br/pe/prefeitura/manari/cidadao/';
+  const consultas={
+    receita: 'receita?tiporeceita=arrecadada',
+    orc_receita: 'receita?tiporeceita=Receitas',
+    receitas_extra_orcamentarias: 'receita?operacao=ReceitasExtras',
+    transferencia_s_financeiras_transferencias_financeiras_recebidas: 'receita?operacao=repassesrecebidos',
+    orc_despesa: 'despesa?operacao=DespesaOrcamentaria',
+    despesas_despesas_gerais: 'despesa?operacao=ResumoOrc',
+    despesas_despesas_detalhadas: 'despesa?operacao=Empenhos',
+    despesas_despesas_liquidadas: 'despesa?operacao=Liquidacoes',
+    despesas_pagamentos: 'despesa?operacao=Pagamentos',
+    despesas_despesas_extra_orcamentarias: 'despesa?operacao=ExtraOrcamentario',
+    recursos_humanos_diarias: 'diarias',
+    folha_publica: 'servidor',
+  };
+  for(const [id,path] of Object.entries(consultas)) {
+    const optOut=id==='folha_publica'?' data-sector-request="folha-publica"':'';
+    assert(s.includes('id="'+id+'"'+optOut+' href="'+base+path+'" data-municipio='),id);
+  }
+  assert.equal(new Set([...s.matchAll(/href="([^"]+)" data-municipio=/g)].map(m=>m[1])).size,12);
+  for(const service of D.services) {
+    const url=consultas[service.id]?base+consultas[service.id]:D.destinations[service.id]||service.url;
+    assert(s.includes('href="'+url+'"'),service.id);
+  }
+  assert(s.includes('href="/esic/"'));
+  assert(s.includes('href="../ouvidoria/"'));
+  assert(!s.includes('href="../servidor/"'));
+});
 
 test('cliques legados sem serviço são interrompidos antes de qualquer navegação',()=>{
  let handler;const urls=[];const window={document:{},location:{href:'https://portal.example/',assign:u=>urls.push(u)},addEventListener:(_,fn)=>{handler=fn}};
