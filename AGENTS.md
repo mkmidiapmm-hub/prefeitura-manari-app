@@ -1,5 +1,7 @@
 # Prefeitura de Manari: regras do projeto
 
+Mais de um assistente trabalha aqui. Antes de alterar código ou dados, leia e atualize o [COORDENACAO.md](COORDENACAO.md).
+
 ## Nomes (valem para pedidos, textos, commits e código)
 
 - **Site** = site institucional. É a página inicial (`www/index.html`, com o Divino Natal), secretarias, notícias, galeria e serviços ao cidadão.
