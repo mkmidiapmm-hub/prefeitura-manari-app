@@ -12,3 +12,15 @@ test('mapa público inclui todos os 96 critérios, sem duplicações e com desti
  assert.match(fs.readFileSync('www/transparencia/index.html','utf8'),/href="\.\/mapa\//);
  assert.match(fs.readFileSync('www/sitemap.xml','utf8'),/transparencia\/mapa\//);
 });
+test('guia do auditor abre primeiro a consulta que tem dados',()=>{
+ const html=fs.readFileSync('www/transparencia/mapa/index.html','utf8'),home=fs.readFileSync('www/transparencia/index.html','utf8');
+ const links=id=>{const i=html.indexOf('id="criterio-'+id+'"');return [...html.slice(i,html.indexOf('</article>',i)).matchAll(/href="([^"]+)"/g)].map(m=>m[1]);};
+ for(const id of ['3.1','3.2','4.1','4.2','4.3','5.1','6.1','6.2','7.1']){
+  const external=links(id).filter(u=>u.startsWith('https://municipioonline.com.br/'));
+  assert.equal(links(id)[0],external[0],id);
+  for(const u of external)assert.ok(home.includes('href="'+u+'"'),id+' '+u);
+ }
+ for(const id of ['17.1','17.2','17.3'])assert.equal(links(id)[0],'/transparencia/emendas/',id);
+ assert.equal(links('14.1')[0],'/ouvidoria/');
+ assert.doesNotMatch(html,/www\.municipioonline/);
+});

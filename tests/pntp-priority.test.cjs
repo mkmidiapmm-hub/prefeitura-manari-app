@@ -16,5 +16,5 @@ test('PNTP prioriza essenciais pendentes e respeita setor e conferência',()=>{
 test('PNTP distingue site oficial e transparência e aponta consultas financeiras específicas',()=>{
  assert.equal(consultation(C.criteria.find(c=>c.id==='1.1')),'/');
  assert.equal(consultation(C.criteria.find(c=>c.id==='1.2')),'/transparencia/');
- for(const c of C.criteria.filter(c=>c.classification==='Essencial'&&c.department==='financas'))assert.match(consultation(c),/^(https:\/\/www\.municipioonline\.com\.br\/pe\/prefeitura\/manari\/cidadao\/|\/transparencia\/publicacoes\/\?modulo=)/);
+ for(const c of C.criteria.filter(c=>c.classification==='Essencial'&&c.department==='financas'))assert.match(consultation(c),/^(https:\/\/municipioonline\.com\.br\/pe\/prefeitura\/manari\/cidadao\/|\/transparencia\/publicacoes\/\?modulo=)/);
 });

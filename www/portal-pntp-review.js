@@ -2,9 +2,9 @@
  if(window.ManariPntpReview)return;const C=window.ManariTransparencyCatalog,U=window.ManariTransparencyUtils;const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const essentialLinks={
  '1.1':'/','1.2':'/transparencia/',
- '3.1':'https://www.municipioonline.com.br/pe/prefeitura/manari/cidadao/receita','3.2':'https://www.municipioonline.com.br/pe/prefeitura/manari/cidadao/receita',
- '4.1':'https://www.municipioonline.com.br/pe/prefeitura/manari/cidadao/despesa#resumoOrc','4.2':'https://www.municipioonline.com.br/pe/prefeitura/manari/cidadao/despesa#resumoOrc',
- '4.3':'https://www.municipioonline.com.br/pe/prefeitura/manari/cidadao/despesa',
+ '3.1':'https://municipioonline.com.br/pe/prefeitura/manari/cidadao/receita?tiporeceita=Receitas','3.2':'https://municipioonline.com.br/pe/prefeitura/manari/cidadao/receita?tiporeceita=Receitas',
+ '4.1':'https://municipioonline.com.br/pe/prefeitura/manari/cidadao/despesa?operacao=DespesaOrcamentaria','4.2':'https://municipioonline.com.br/pe/prefeitura/manari/cidadao/despesa?operacao=DespesaOrcamentaria',
+ '4.3':'https://municipioonline.com.br/pe/prefeitura/manari/cidadao/despesa?operacao=Empenhos',
  '11.5':'/transparencia/publicacoes/?modulo=rgf',
  '11.6':'/transparencia/publicacoes/?modulo=rreo',
  '11.8':'/transparencia/publicacoes/?modulo=ppa',
