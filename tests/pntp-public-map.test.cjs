@@ -22,6 +22,7 @@ test('guia do auditor abre primeiro a consulta que tem dados',()=>{
  }
  for(const id of ['17.1','17.2','17.3'])assert.equal(links(id)[0],'/transparencia/emendas/',id);
  assert.equal(links('14.1')[0],'/ouvidoria/');
+ assert.match(links('9.4')[0],/ordem-cronologica-dos-pagamentos$/);
  assert.doesNotMatch(html,/www\.municipioonline/);
 });
 test('consultas externas avisam que o mês atual pode estar vazio',()=>{

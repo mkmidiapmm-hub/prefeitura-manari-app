@@ -34,7 +34,7 @@ Leia este arquivo antes de começar e atualize o quadro ao começar e ao termina
 | Licitações | livre | 253 publicadas, 29 rascunhos (13 criados às 10h10: origem não confirmada, não publicar) |
 | Contratos | livre | 122 publicados, 15 rascunhos (14 criados às 10h10: origem não confirmada, não publicar) |
 | Dispensas e inexigibilidades | Claude | 185 publicadas em 17/12 com autorização do Jonathas. 30 rascunhos retidos por falta de dados, valor zero, possível CPF ou possível duplicidade: conferir um a um, não usar "Publicar rascunhos completos" |
-| Critérios essenciais do PNTP | Claude | Conferidos em 17/12. RGF completo de 2022 ao 2º quadrimestre de 2026. Falta o RREO do 5º bimestre de 2026, que também não está na fonte. As consultas de despesa abrem em dezembro sem lançamentos: aviso incluído no guia e na janela |
+| Critérios essenciais do PNTP | Claude | Conferidos em 17/12. RGF completo de 2022 ao 2º quadrimestre de 2026. RREO completo até o 5º bimestre de 2026 (obtido no Siconfi em 17/12, versão sem o bloco de assinaturas). As consultas de despesa abrem em dezembro sem lançamentos: aviso incluído no guia e na janela |
 | PPA, LDO, LOA, RGF, RREO, prestações de contas, leis, portarias, planos da Saúde | livre | 182 publicados, com link para a origem; faltam os PDFs no nosso armazenamento |
 | Receitas e despesas com filtros | Claude | Próxima tarefa; dados de 2023 a agosto/2026 já copiados |
 | Documentos do Controle Interno (3 PDFs e 31 leis no Drive, e-mail de 17/12 às 11h48) | Claude | Em andamento. Módulo `leis`: 31 publicadas (14 novas) e 3 rascunhos que não devem ser publicados. Ver "Leis do Controle Interno" abaixo |
@@ -53,6 +53,7 @@ Fonte: plataforma da Rarotec, com o link em `source_url`.
 - **`estrutura` (11):** Prefeitura e 10 secretarias. Telefone geral da Prefeitura em todas. Endereço: Rua Nova, s/n, como em `localizacao.html`.
 - **`julgamento_contas` (16):** 11 pareceres prévios do TCE-PE (2014 a 2024) e 5 julgamentos da Câmara (2016, 2018, 2020, 2022 e 2023). Processo e resultado lidos em cada documento. O rascunho "Parecer Prévio de Governo 2025" não tem documento: não publicar.
 - **`lgpd`, `ouvidoria_atendimento`, `sic_atendimento`, `conselho_saude` e `concursos_selecoes`:** 1 registro em cada. `perguntas_frequentes`: 6.
+- **`carta_servicos` (7):** Ouvidoria, SIC, nota fiscal, IPTU, certidão de débitos, contracheque e pré-matrícula. Faltam os serviços presenciais de cada secretaria.
 - **Declarações de não ocorrência (6):** `esic_sigilo`, `esic_desclassificadas`, `sancionados`, `creches`, `convenios` (só acordos sem repasse) e `estagiarios`.
 - **Declarações da fonte não usadas, até o setor confirmar:** atas de registro de preços, dívida ativa, renúncias fiscais, terceirizados, obras paralisadas e transferências realizadas.
 - **Conselho de Assistência Social e do Fundeb:** continuam em rascunho. A fonte não traz os conselheiros, e o texto do Fundeb descreve o Conselho de Educação.
