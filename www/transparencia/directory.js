@@ -1,1 +1,47 @@
-(()=>{const $=id=>document.getElementById(id),q=$('directory-query'),cards=[...document.querySelectorAll('.directory-card')],groups=[...document.querySelectorAll('.directory-group')];const norm=window.ManariServiceDirectory.norm;let rh=new URLSearchParams(location.search).get('setor')==='rh';const title=$('directory-title');if(rh)title.textContent='Recursos Humanos — RH';function filter(){const text=norm(q.value);let count=0;for(const card of cards){card.hidden=(rh&&!card.closest('.directory-group').querySelector('h3').textContent.includes('Recursos Humanos'))||(!!text&&!norm(card.textContent).includes(text));if(!card.hidden)count++}for(const group of groups)group.hidden=![...group.querySelectorAll('.directory-card')].some(c=>!c.hidden);$('directory-status').textContent=count+' serviços disponíveis para consulta';$('directory-empty').hidden=count>0}const params=new URLSearchParams(location.search);const mod=params.get('mod');if(mod){const d=window.ManariServiceDirectory.resolve(mod,new URL('../index.html',location.href));if(mod==='esic'){location.replace(d.url);return}if(d.id){const c=cards.find(c=>c.id===d.id);if(c){c.classList.add('directory-selected');q.value=c.querySelector('h4').textContent}}else if(mod==='esic'||mod==='ouvidoria'){location.replace(d.url);return}else q.value=params.get('q')||''}else q.value=params.get('q')||'';$('directory-search').onsubmit=e=>{e.preventDefault();filter()};q.addEventListener('input',filter);$('directory-clear').onclick=()=>{q.value='';rh=false;title.textContent='O que você deseja consultar?';filter()};filter()})();
+(() => {
+  const $ = id => document.getElementById(id), q = $('directory-query'), cards = [...document.querySelectorAll('.directory-card')], groups = [...document.querySelectorAll('.directory-group')];
+  const norm = window.ManariServiceDirectory.norm, params = new URLSearchParams(location.search), mod = params.get('mod');
+  const title = $('directory-title'), subtitle = title.nextElementSibling, home = [title.textContent, subtitle.textContent];
+  let selected = null, rh = params.get('setor') === 'rh';
+  // Três estados: assuntos (início), um assunto aberto (#assunto-…) ou resultado de busca.
+  function current() { const id = location.hash.slice(1); return groups.find(g => g.id === id) || null; }
+  function render(animate) {
+    const text = norm(q.value), open = text ? null : current(), list = !text && !open && !rh;
+    let count = 0;
+    for (const card of cards) {
+      const group = card.closest('.directory-group');
+      card.hidden = text ? !norm(card.textContent + ' ' + group.querySelector('h3').textContent).includes(text) && card !== selected : open ? group !== open : rh ? !/^assunto-(rh|diarias)$/.test(group.id) : false;
+      if (!card.hidden) count++;
+    }
+    for (const group of groups) { group.hidden = list || !group.querySelector('.directory-card:not([hidden])'); group.classList.toggle('single', group === open); }
+    $('subjects').hidden = !list; $('tp-more').hidden = !list; $('directory-groups').hidden = list; $('directory-back').hidden = list; $('subjects-more').hidden = !list;
+    title.textContent = text ? 'Resultado da busca' : open ? open.querySelector('h3').textContent : rh ? 'Recursos Humanos — RH' : home[0];
+    subtitle.textContent = open ? open.dataset.descricao : list ? home[1] : '';
+    $('breadcrumb-current').textContent = open ? 'Portal da Transparência / ' + title.textContent : 'Portal da Transparência';
+    window.ManariOpcoes?.badge(document.querySelector('#consultar .block-badge'), open?.dataset.icone || (text ? 'lupa' : rh ? 'pessoas' : 'estrela'));
+    $('directory-status').textContent = count + (count === 1 ? ' serviço disponível para consulta' : ' serviços disponíveis para consulta');
+    $('directory-empty').hidden = count > 0;
+    if (animate && !matchMedia('(prefers-reduced-motion:reduce)').matches) (list ? $('subjects') : $('directory-groups')).animate?.([{ opacity: 0, transform: list ? 'translateX(-26px)' : 'translateX(26px)' }, { opacity: 1, transform: 'none' }], { duration: 300, easing: 'cubic-bezier(.2,.7,.3,1)' });
+  }
+  function reset() { q.value = ''; selected = null; rh = false; }
+  if (mod) {
+    const d = window.ManariServiceDirectory.resolve(mod, new URL('../index.html', location.href));
+    if (mod === 'esic' || (mod === 'ouvidoria' && !d.id)) { location.replace(d.url); return; }
+    const c = d.id && cards.find(x => x.id === d.id);
+    if (c) { selected = c; c.classList.add('directory-selected'); q.value = c.querySelector('h4').textContent; } else if (!d.id) q.value = params.get('q') || '';
+  } else q.value = params.get('q') || '';
+  $('directory-search').onsubmit = e => { e.preventDefault(); render(true); };
+  q.addEventListener('input', () => { selected = null; render(); });
+  const leave = () => { reset(); if (location.hash.startsWith('#assunto-')) history.pushState(null, '', location.pathname); render(true); };
+  $('directory-clear').onclick = leave;
+  $('directory-back').onclick = () => { leave(); title.tabIndex = -1; title.focus({ preventScroll: true }); $('consultar').scrollIntoView(); };
+  addEventListener('popstate', () => render(true));
+  addEventListener('hashchange', () => { if (current()) { reset(); title.tabIndex = -1; title.focus({ preventScroll: true }); } render(true); if (current()) $('consultar').scrollIntoView(); });
+  const menu = $('tp-menu'), links = $('tp-menu-links');
+  document.querySelectorAll('.header nav a,.subject-card').forEach(a => { const l = document.createElement('a'); l.href = a.getAttribute('href'); l.textContent = a.querySelector('h3')?.textContent || a.textContent; if (a.target) { l.target = a.target; l.rel = a.rel; } links.append(l); });
+  links.addEventListener('click', () => menu.close());
+  $('tp-menu-open').onclick = () => menu.showModal(); $('tp-menu-close').onclick = () => menu.close();
+  menu.addEventListener('click', e => { if (e.target === menu) menu.close(); });
+  $('tp-search').onclick = () => { $('directory-search').scrollIntoView({ block: 'center' }); q.focus({ preventScroll: true }); };
+  render(); if ($('subjects').hidden) requestAnimationFrame(() => $('consultar').scrollIntoView());
+})();

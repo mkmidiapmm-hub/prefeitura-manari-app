@@ -1,0 +1,39 @@
+/* Painel do Portal da Transparência: capa, assuntos em cartões e barra inferior. Cores da Prefeitura de Manari. */
+body.manari-emerald{padding-bottom:96px}
+.tp-hero{position:relative;display:grid;place-items:center;min-height:min(62vh,540px);overflow:hidden;text-align:center;color:#fff;background:#103d32}
+.tp-hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:tp-zoom 14s ease-out both}
+.tp-hero:after{content:"";position:absolute;inset:0;background:linear-gradient(#06251ca8,#06251c8c 45%,#06251ce0)}
+.tp-hero-text{position:relative;z-index:1;padding:40px 20px 96px}.tp-hero .eyebrow{color:#f3d683}
+.manari-emerald .tp-hero h1{margin:12px 0;color:#fff;font:700 clamp(2.4rem,7vw,5.4rem)/1.04 Montserrat,sans-serif;letter-spacing:-.035em;text-shadow:0 3px 22px #0008}
+.tp-hero h1 span{display:block}.tp-hero p{margin:0 auto;max-width:560px;font-size:1.08rem;color:#fff}
+.tp-down{position:absolute;z-index:1;bottom:26px;display:grid;place-items:center;width:48px;height:48px;border:2px solid #fff;border-radius:50%;color:#fff!important;text-decoration:none;font-size:1.6rem;line-height:1}.tp-down span{margin-top:-10px;animation:tp-float 1.8s ease-in-out infinite}
+@keyframes tp-zoom{from{transform:scale(1.07)}}@keyframes tp-float{50%{transform:translateY(5px)}}
+.tp .wrap{max-width:1180px}.tp #consultar{scroll-margin-top:10px}
+.block-head{display:flex;align-items:center;gap:16px;margin:34px 0 22px}.block-head>div{flex:1;min-width:0}
+.manari-emerald .block-head h2{margin:0;font-size:1.45rem;color:var(--emerald-ink,#fff)}.block-head h2:focus{outline:0}.manari-emerald .block-head p{margin:2px 0 0;color:var(--emerald-muted,#d3e2da)}
+.block-badge{display:grid;place-items:center;flex:none;width:52px;height:52px;border-radius:15px;background:#dcae30;color:#0b3d2c}.block-badge svg{width:27px;height:27px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.manari-emerald a.block-more,#directory-back{display:inline-flex;align-items:center;background:#0b6b33;border:2px solid #dcae30;color:#fff;border-radius:50px;padding:11px 22px;font-weight:700;text-decoration:none}
+.subject-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:22px 0 40px}
+.manari-emerald .subject-card,.manari-emerald .tp .directory-card{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;overflow:hidden;padding:26px 20px 24px;background:#fffefa;color:#173d32;border:1px solid #d9e4da;border-radius:20px;text-decoration:none;transition:transform .2s,border-color .2s,box-shadow .2s}
+.subject-card:after,.tp .directory-card:after{content:"";position:absolute;left:0;bottom:0;width:100%;height:4px;background:var(--tom,#dcae30);transform:scaleX(0);transform-origin:left;transition:transform .35s}
+.subject-card:is(:hover,:focus-visible),.tp .directory-card:is(:hover,:focus-visible){transform:translateY(-4px);border-color:var(--tom,#dcae30)!important;box-shadow:0 14px 30px #0005;text-decoration:none}
+.subject-card:is(:hover,:focus-visible):after,.tp .directory-card:is(:hover,:focus-visible):after{transform:scaleX(1)}
+.subject-card h3{margin:16px 0 6px;font:700 1.08rem/1.3 Montserrat,sans-serif;color:#173d32}.subject-card p{margin:0 0 16px;font-size:.9rem;line-height:1.5;color:#48615a}
+.subject-card .op-icon{width:70px;height:70px;border-radius:18px;background:var(--fundo);color:var(--tom)}.subject-card .op-icon svg{width:38px;height:38px;stroke-width:1.6}
+.subject-card:is(:hover,:focus-visible)>.op-icon{background:var(--tom);color:#fff}
+.subject-arrow{display:grid;place-items:center;width:34px;height:34px;margin-top:auto;border-radius:50%;background:var(--fundo);color:var(--tom);font-weight:700;transition:background-color .2s,color .2s,transform .2s}.subject-card:is(:hover,:focus-visible) .subject-arrow{background:var(--tom);color:#fff;transform:translateX(3px)}
+.tom-verde{--tom:#0b6b33;--fundo:#e2f1e6}.tom-ouro{--tom:#8a6100;--fundo:#fbf0cf}.tom-azul{--tom:#06417f;--fundo:#e2ecf7}
+.tp .directory-group.single>h3{display:none}.tp .directory-group{margin-top:10px}.tp .directory-card strong{margin-top:auto}.tp .directory-card .op-icon{width:60px;height:60px}.tp .directory-card .op-icon svg{width:32px;height:32px}
+.archive-note{color:var(--emerald-muted,#d3e2da)}
+.tp-bar{position:fixed;z-index:60;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(3,1fr);max-width:1180px;margin:auto;background:#0b6b33;border-radius:24px 24px 0 0;border-top:3px solid #dcae30;padding:8px 10px calc(8px + env(safe-area-inset-bottom));box-shadow:0 -8px 26px #0006}
+.manari-emerald .tp-bar :is(a,button){display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px;border:0;border-radius:14px;background:none;color:#fff;font-family:inherit;font-size:.88rem;font-weight:700;line-height:1.2;text-decoration:none;cursor:pointer}.tp-bar :is(a,button):hover{background:#ffffff22!important}
+.tp-bar svg{width:27px;height:27px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#tp-menu{width:min(440px,94vw);max-height:84vh;margin:auto auto 0;border:0;border-radius:24px 24px 0 0;padding:20px 22px 28px;background:#fffefa;color:#173d32;overflow:auto}#tp-menu[open]{animation:tp-up .26s ease-out}#tp-menu::backdrop{background:#03150fb3}
+@keyframes tp-up{from{transform:translateY(60px);opacity:0}}
+.tp-menu-head{display:flex;justify-content:space-between;align-items:center}.manari-emerald .tp-menu-head h2{margin:0;color:#173d32}.tp-menu-head button{width:44px;height:44px;padding:0;font-size:1.5rem}
+.manari-emerald #tp-menu-links a{display:block;padding:12px 4px;border-bottom:1px solid #dfe7de;color:#0b5a3a;font-weight:700;text-decoration:none}#tp-menu-links a:hover{text-decoration:underline}
+.manari-a11y-toggle,.manari-accessibility-toggle,#manari-accessibility-toggle{bottom:100px!important}
+@media(max-width:900px){.subject-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){html{scroll-padding-top:0}.header{position:static}.tp-hero{min-height:400px}.subject-grid{gap:12px}.manari-emerald .subject-card{padding:18px 10px 16px}.subject-card h3{font-size:.95rem;margin-top:12px}.subject-card p{font-size:.82rem;margin-bottom:12px}.subject-card .op-icon{width:58px;height:58px}.subject-card .op-icon svg{width:32px;height:32px}.block-head{flex-wrap:wrap}.manari-emerald :is(.block-more,#directory-back){width:100%;justify-content:center}}
+@media(prefers-reduced-motion:reduce){.tp-hero>img,.tp-down span,#tp-menu[open]{animation:none}.subject-card,.subject-card:after,.subject-arrow,.tp .directory-card,.tp .directory-card:after{transition:none!important}}
+@media print{.tp-bar,.tp-down{display:none}}

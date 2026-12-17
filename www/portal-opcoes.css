@@ -1,0 +1,22 @@
+/* Ícones das opções, resposta ao toque e transição entre páginas. */
+.op-icon{display:grid;place-items:center;width:48px;height:48px;flex:none;border-radius:14px;background:#e4f1e9;color:#0b5a3a;transition:transform .22s cubic-bezier(.3,1.4,.6,1),background-color .18s,color .18s}
+.op-icon svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.op-small{width:34px;height:34px;border-radius:10px}.op-small svg{width:19px;height:19px}
+:is(a,button,article):is(:hover,:focus-visible)>.op-icon,li:hover>.op-icon{background:#0b5a3a;color:#f6e7b8;transform:scale(1.08) rotate(-4deg)}
+.directory-shortcuts a{gap:12px}.essential-card>.op-icon{margin-bottom:12px}
+#module-list li:has(>.op-icon),.map-grid li:has(>.op-icon){display:grid;grid-template-columns:34px minmax(0,1fr);align-items:center;column-gap:12px}:is(#module-list,.map-grid) li>.op-icon~*{grid-column:2}
+#module-list li:has(>.op-icon){list-style:none}#module-list ul:has(.op-icon){padding-left:0}
+.op-ripple{position:fixed;z-index:2147480000;overflow:hidden;pointer-events:none}
+.op-ripple i{position:absolute;border-radius:50%;background:#dcae30;opacity:.38;transform:translate(-50%,-50%) scale(0);animation:op-ripple .5s ease-out forwards}
+@keyframes op-ripple{to{transform:translate(-50%,-50%) scale(1);opacity:0}}
+.op-press{animation:op-press .26s ease-out}
+@keyframes op-press{40%{scale:.965}}
+@keyframes op-in{from{opacity:0;transform:translateX(26px)}}
+@keyframes op-out{to{opacity:0;transform:translateX(-18px)}}
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:op-out .15s ease-in both}
+::view-transition-new(root){animation:op-in .28s cubic-bezier(.2,.7,.3,1) both}
+@supports not (view-transition-name:none){main{animation:op-in .28s cubic-bezier(.2,.7,.3,1)}}
+.manari-high-contrast .op-icon{background:#000;color:#ff0}
+@media(prefers-reduced-motion:reduce){@view-transition{navigation:none}.op-icon{transition:none}:is(a,button,article):is(:hover,:focus-visible)>.op-icon,li:hover>.op-icon{transform:none}.op-press,main{animation:none!important}.op-ripple{display:none}}
+@media print{.op-icon,.op-ripple{display:none!important}}
