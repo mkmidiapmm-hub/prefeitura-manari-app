@@ -24,7 +24,7 @@ Leia este arquivo antes de começar e atualize o quadro ao começar e ao termina
 7. Não apagar registros nem documentos. Não expor CPF, dado de paciente, senha ou chave.
 8. Depois de publicar, abrir a página como visitante e confirmar.
 
-## Quadro atual (17/12/2026, 12h15)
+## Quadro atual (17/12/2026, 14h05)
 
 | Frente | Com quem | Situação |
 |---|---|---|
@@ -35,11 +35,24 @@ Leia este arquivo antes de começar e atualize o quadro ao começar e ao termina
 | Dispensas e inexigibilidades | Claude | 198 completas pelo TCE-PE, aguardando autorização; 17 pendentes |
 | PPA, LDO, LOA, RGF, RREO, prestações de contas, leis, portarias, planos da Saúde | livre | 182 publicados, com link para a origem; faltam os PDFs no nosso armazenamento |
 | Receitas e despesas com filtros | Claude | Próxima tarefa; dados de 2023 a agosto/2026 já copiados |
-| Documentos do Controle Interno (3 PDFs e 31 leis no Drive, e-mail de 17/12 às 11h48) | Claude | Lista lida; publicação autorizada pelo Jonathas; nada cadastrado ainda |
-| Emendas parlamentares | Claude | Nada publicado. Relatório da emenda 400132025 a localizar no e-mail de 16/12. O chassi da emenda 737/2024 não pode aparecer |
+| Documentos do Controle Interno (3 PDFs e 31 leis no Drive, e-mail de 17/12 às 11h48) | Claude | Em andamento. Módulo `leis`: 31 publicadas (14 novas) e 3 rascunhos que não devem ser publicados. Ver "Leis do Controle Interno" abaixo |
+| Emendas parlamentares | Claude | Nada publicado. Relatório localizado: o número correto é 40013/2025 (estadual). Aguarda o valor recebido, correção de valores divergentes e versão sem dados pessoais. O chassi da emenda 737/2024 não pode aparecer |
 
 ### Cuidado para não duplicar
 
 PPA, LDO e LOA de 2026 **já existem e estão publicados**. Os PDFs recebidos por e-mail (Leis 306, 305 e 307/2025) devem ser anexados a esses registros.
-As 31 leis do Drive devem ser comparadas, por número e ano, com as 17 do módulo `leis` e as 10 do catálogo `app_laws`.
-Conferir antes: o PPA está cadastrado com período "2026", e o documento cobre 2026 a 2029.
+PPA (2026 a 2029), LDO e LOA já estão com o documento anexado. Não anexar de novo.
+
+### Leis do Controle Interno (situação em 17/12/2026, 14h05)
+
+As 31 leis do Drive já foram comparadas, por número e ano, com o módulo `leis` e com o catálogo `app_laws`. **Não cadastrar de novo.**
+
+- **Novas, publicadas com PDF (14):** 020/1998, 34/1999, 91-A/2006, 99/2007, 163/2013, 213/2017, 291/2024, 315/2026 e Complementares 10/2025, 14/2025, 20/2026, 22/2026, 24/2026 e 25/2026.
+- **PDF anexado a registro que já existia (3):** 119/2009, 159/2013 e 206/2017.
+- **PDF a anexar, com Claude (4):** 282/2023, 284/2023, 287/2024 e 290/2024.
+- **Já no catálogo `app_laws`, com documento (5):** 49/2001, 280/2023, 296/2025, 299/2025 e 300/2025.
+- **Arquivo danificado na origem (4):** Complementar 12/2025 (sem registro), 008/1997 (publicada, só com a fonte), 120/2009 e 289/2024 (rascunhos).
+- **Possível duplicidade:** 288/2024 (rascunho) parece ser o mesmo documento da 287/2024. Não publicar sem confirmação do Controle Interno.
+- **A confirmar:** Complementares 10/2025 e 14/2025 têm o mesmo texto e datas divergentes; estão publicadas sem data.
+
+Não usar "Publicar rascunhos completos" no módulo `leis`. Assinaturas digitais podem mostrar CPF: conferir todo PDF antes de publicar e usar cópia com o número coberto.
