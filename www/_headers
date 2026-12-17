@@ -31,3 +31,10 @@
 /galeria
   Link: <https://www.manari.pe.gov.br/galeria>; rel="canonical"
   Cache-Control: no-cache
+
+# Entrada das equipes: sem busca, sem cache e sem moldura externa.
+/transparencia/gestao/*
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: no-store
+  X-Frame-Options: DENY
+  Referrer-Policy: same-origin

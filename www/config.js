@@ -176,7 +176,7 @@ window.MANARI_CONFIG = {
       const { data: sessionData } = await client.auth.getSession();
       state.session = sessionData?.session || null;
       const user = state.session?.user;
-      state.admin = !!user && (
+      state.admin = new URLSearchParams(location.search).get('editar') === 'acessos' && !!user && (
         user.email === 'discipulojonathas@gmail.com' ||
         user.app_metadata?.manari_admin === true ||
         user.user_metadata?.manari_admin === true
@@ -257,7 +257,7 @@ window.MANARI_CONFIG = {
     return `<div id="manariPortalEditor" style="${css.editor}">
       <div style="${css.top}">
         <div>
-          <strong>Gerenciar Portal Oficial</strong>
+          <strong>Gerenciar serviços e acessos</strong>
           <div style="${css.subtitle}">As alterações são salvas no Supabase e aparecem no aplicativo.</div>
         </div>
         <button type="button" style="${css.btnSecondary}" data-admin-close>Fechar</button>
@@ -267,7 +267,7 @@ window.MANARI_CONFIG = {
         <button type="button" style="${css.btnSecondary}" data-add-service>+ Novo serviço</button>
         <button type="button" style="${css.btnSecondary}" data-edit-content>Editar informações</button>
       </div>
-      <h3 style="${css.sectionTitle}">Acessos do portal</h3>
+      <h3 style="${css.sectionTitle}">Outros acessos</h3>
       <div>${state.links.map(item => `<div style="${css.adminRow}">
         <div><strong style="font-size:12px">${esc(item.title)}</strong><div style="${css.subtitle}">${esc(item.category)}${item.active === false ? ' · INATIVO' : ''}</div></div>
         <div style="display:flex;gap:5px"><button style="${css.mini}" data-edit-link="${esc(item.id)}">Editar</button><button style="${css.danger}" data-delete-link="${esc(item.id)}">Excluir</button></div>
@@ -400,7 +400,7 @@ window.MANARI_CONFIG = {
   }
 
   async function removeEntity(table, id) {
-    if (!confirm('Excluir este item do Portal Oficial?')) return;
+    if (!confirm('Excluir este item?')) return;
     try {
       const client = await getClient();
       const { error } = await client.from(table).delete().eq('id', id);
@@ -420,7 +420,7 @@ window.MANARI_CONFIG = {
     panel.innerHTML = `
       <div style="${css.header}">
         <div style="${css.top}">
-          <div><h2 style="${css.title}">Serviços e Portal Oficial</h2><p style="${css.subtitle}">Prefeitura Municipal de Manari · informações e serviços públicos</p></div>
+          <div><h2 style="${css.title}">Serviços da Prefeitura</h2><p style="${css.subtitle}">Prefeitura Municipal de Manari · informações e serviços públicos</p></div>
           <button type="button" aria-label="Fechar" style="${css.close}" data-portal-close>×</button>
         </div>
         <input id="manariPortalSearch" type="search" placeholder="Buscar serviço, transparência, secretaria..." value="${esc(state.query)}" style="${css.search}">
@@ -464,8 +464,8 @@ window.MANARI_CONFIG = {
     const overlay = document.createElement('div');
     overlay.id = 'manariPortalOverlay';
     overlay.setAttribute('style', css.overlay);
-    overlay.innerHTML = `<div data-portal-panel role="dialog" aria-modal="true" aria-label="Serviços e Portal Oficial" style="${css.panel}">
-      <div style="${css.header}"><div style="${css.top}"><h2 style="${css.title}">Serviços e Portal Oficial</h2><button type="button" style="${css.close}" data-portal-close>×</button></div></div>
+    overlay.innerHTML = `<div data-portal-panel role="dialog" aria-modal="true" aria-label="Serviços da Prefeitura" style="${css.panel}">
+      <div style="${css.header}"><div style="${css.top}"><h2 style="${css.title}">Serviços da Prefeitura</h2><button type="button" style="${css.close}" data-portal-close>×</button></div></div>
       <div style="${css.body}"><div style="${css.info}"><p style="${css.infoText}">Carregando informações oficiais...</p></div></div>
     </div>`;
     document.body.appendChild(overlay);
@@ -478,7 +478,7 @@ window.MANARI_CONFIG = {
     } catch (error) {
       console.error('[Portal Oficial] Falha ao carregar', error);
       const panel = overlay.querySelector('[data-portal-panel]');
-      panel.innerHTML = `<div style="${css.header}"><div style="${css.top}"><h2 style="${css.title}">Serviços e Portal Oficial</h2><button type="button" style="${css.close}" data-portal-close>×</button></div></div><div style="${css.body}"><div style="${css.info}"><p style="${css.infoText}">Não foi possível carregar agora. Verifique sua conexão e tente novamente.</p></div></div>`;
+      panel.innerHTML = `<div style="${css.header}"><div style="${css.top}"><h2 style="${css.title}">Serviços da Prefeitura</h2><button type="button" style="${css.close}" data-portal-close>×</button></div></div><div style="${css.body}"><div style="${css.info}"><p style="${css.infoText}">Não foi possível carregar agora. Verifique sua conexão e tente novamente.</p></div></div>`;
       panel.querySelector('[data-portal-close]')?.addEventListener('click', closePortal);
     }
   }

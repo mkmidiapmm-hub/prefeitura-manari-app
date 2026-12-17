@@ -50,6 +50,8 @@
   el('rhAdmin').addEventListener('click',e=>{if(e.target===el('rhAdmin'))close()});
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!el('rhAdmin').hidden)close()});
   el('rhAdminOpen').onclick=async()=>{el('rhAdmin').hidden=false;document.body.style.overflow='hidden';await adminOpen()};
+  // A entrada da gestão do RH fica na área administrativa do Portal da Transparência.
+  if(new URLSearchParams(location.search).get('gestao')==='1'){el('rhAdminOpen').hidden=false;el('rhAdminOpen').click();}
   async function adminOpen(){
     const root=el('rhAdminContent');root.textContent='Verificando seu acesso…';
     try{

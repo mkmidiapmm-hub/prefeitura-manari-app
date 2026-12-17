@@ -148,7 +148,7 @@
     intro:'O Recursos Humanos atende os servidores municipais, oferece orientações funcionais, publica comunicados e disponibiliza documentos públicos de interesse dos trabalhadores da Prefeitura.',
     badge:'Valorização do servidor',
     values:[['♧','Atendimento ao servidor'],['▣','Informações oficiais'],['✓','Valorização profissional'],['●','Compromisso com as pessoas']],
-    services:[['Meu Contracheque','Acesse o Município Online para consultar seu demonstrativo de pagamento.'],['Notícias e Comunicados','Acompanhe as informações publicadas pelo Recursos Humanos.'],['Documentos do RH','Consulte orientações, formulários e documentos públicos do setor.'],['Atendimento ao Servidor','Informações e serviços de atendimento do RH.'],['Gestão do RH','Área administrativa para o responsável atualizar imagens, notícias e documentos.']],
+    services:[['Meu Contracheque','Acesse o Município Online para consultar seu demonstrativo de pagamento.'],['Notícias e Comunicados','Acompanhe as informações publicadas pelo Recursos Humanos.'],['Documentos do RH','Consulte orientações, formulários e documentos públicos do setor.'],['Atendimento ao Servidor','Informações e serviços de atendimento do RH.']],
     stats:[['Atendimento','Servidores municipais'],['Documentos','Informações públicas'],['Comunicação','Notícias do RH']],
     programs:['Atendimento ao Servidor','Notícias e Comunicados','Documentos Públicos','Valorização Profissional']
   });
@@ -445,7 +445,7 @@
   document.getElementById('newsBtn').onclick=()=>openSimple('Notícias oficiais',officialNewsHtml());
   document.getElementById('galleryBtn').onclick=()=>openSimple('Galeria oficial',officialGalleryHtml());
   document.getElementById('mobileMenu').onclick=()=>openSimple('Mais opções',`<p><strong>Prefeitura Municipal de Manari</strong><br>Rua Nova, s/n, Centro, CEP 56.565-000<br>0800-666-9090<br>prefeitura@manari.pe.gov.br</p><p><strong>Transportes</strong><br>Secretário: Márcio Pereira da Silva • (81) 98291-2473</p><p><strong>Controle Interno</strong><br>Responsável: Magda Fernanda Vieira • controleinterno@manari.pe.gov.br</p><p><a href="/transparencia/">Portal da Transparência →</a></p>`);
-  document.getElementById('mediaManagerBtn').onclick=openAdmin;
+  window.ManariImageManager={open:openAdmin};
   document.getElementById('closeAdmin').onclick=()=>adminModal.classList.add('hidden');
   document.getElementById('closeSimpleModal').onclick=()=>simpleModal.classList.add('hidden');
   document.getElementById('installBtn').onclick=installApp;document.getElementById('installFooterBtn').onclick=installApp;

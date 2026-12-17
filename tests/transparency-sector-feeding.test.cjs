@@ -17,10 +17,10 @@ test('emendas Pix não incluem repasses comuns e o CSV protege contra fórmulas'
 });
 test('entrada da gestão setorial usa cadastro existente e não concede acesso pelo link',()=>{
  const page=fs.readFileSync('www/transparencia/responsaveis/index.html','utf8');
- assert.match(page,/index\.html\?gestao=1/);assert.match(page,/cadastro\.html\?setor=educacao/);
+ assert.match(page,/href=\"\.\.\/gestao\/\"/);assert.match(page,/cadastro\.html\?setor=educacao/);
  assert.match(page,/não concede permissões automaticamente/);
  assert.match(fs.readFileSync('www/transparencia/index.html','utf8'),/href="\.\/responsaveis\/"/);
- assert.match(fs.readFileSync('www/sidebar-menu.js','utf8'),/params\.get\('gestao'\)==='1'&&!params\.has\('portal_invite'\)/);
+ assert.match(fs.readFileSync('www/index.html','utf8'),/q\.get\('gestao'\)==='1'\|\|q\.has\('portal_invite'\)/);
  const cms=fs.readFileSync('www/portal-cms.js','utf8');
  for(const mod of new Set(Object.values(routes)))assert.ok(cms.includes('"'+mod+'"'));
 });

@@ -28,7 +28,7 @@
       const {data,error}=await query.range(offset,offset+pageSize);if(error)throw error;
       const rows=(data||[]).slice(0,pageSize);for(const row of rows)list.append(publication(row));offset+=rows.length;more.hidden=(data||[]).length<=pageSize;
       status.textContent=offset?offset+' publicações exibidas.':'Ainda não há publicações para exibir neste setor.';
-    }catch{more.hidden=true;status.textContent='Não foi possível carregar as notícias agora. Use Atualizar para tentar novamente ou abra o feed completo do portal.'}
+    }catch{more.hidden=true;status.textContent='Não foi possível carregar as notícias agora. Use Atualizar para tentar novamente ou abra o feed completo do site.'}
     finally{busy=false;more.disabled=refresh.disabled=sector.disabled=false}
   }
   more.addEventListener('click',()=>load());refresh.addEventListener('click',()=>load(true));sector.addEventListener('change',()=>load(true));void load(true);
