@@ -1,0 +1,5 @@
+.home-pub{margin:24px auto;padding:22px;width:calc(100% - 32px);max-width:1200px;border:1px solid #cfe2d5;border-radius:16px;background:#f1f8f3;color:#143b25}
+.home-pub-head{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}.home-pub h2{margin:0 0 6px;font-size:22px}.home-pub p{margin:0}
+.home-pub-head a{text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+.home-pub-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 10px}.home-pub-tabs button{border:1px solid #a9c5b4;background:#fff;color:#075733;border-radius:30px;padding:8px 16px;min-height:44px;font:inherit;font-weight:700;cursor:pointer}.home-pub-tabs button[aria-pressed=true]{background:#0b5a3a;border-color:#0b5a3a;color:#fff}
+.home-pub-list article{display:flex;gap:6px 16px;flex-wrap:wrap;align-items:baseline;padding:12px 0;border-bottom:1px solid #d5e5da}.home-pub-list time,.home-pub-list small{font-size:13px;color:#4c6355}.home-pub-list article a{flex:1 1 240px;color:#0a5938;font-weight:700}.home-pub-list>p{padding:14px 0}.home-pub-all{display:inline-flex;align-items:center;min-height:44px;color:#0a5938;font-weight:700}

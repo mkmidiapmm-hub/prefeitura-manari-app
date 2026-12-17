@@ -22,12 +22,11 @@
   <link rel="stylesheet" href="enrollment-popup.css?v=6.36">
   <link rel="stylesheet" href="education-enrollment-banner.css?v=6.39">
   <link rel="stylesheet" href="security-portal.css?v=6.30">
+  <link rel="stylesheet" href="home-publicacoes.css?v=1">
   <style>
     .citizen-shortcuts{flex:1 1 220px;min-width:0}
     .citizen-shortcuts a{color:inherit;text-decoration:underline;text-underline-offset:3px;line-height:1.6}
     .citizen-shortcuts a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
-    .decrees-entry{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;margin:24px auto;padding:22px;width:calc(100% - 32px);max-width:1200px;border:1px solid #cfe2d5;border-radius:16px;background:#f1f8f3;color:#143b25}
-    .decrees-entry h2{margin:0 0 6px;font-size:22px}.decrees-entry p{margin:0}.decrees-entry a{text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
   </style>
 <link rel="stylesheet" href="/visit-counter.css?v=6.49"><script defer src="/visit-counter.js?v=6.49"></script><link rel="stylesheet" href="visual-layout.css?v=6.52"><link rel="stylesheet" href="/portal-emerald.css?v=6.58"><link rel="stylesheet" href="gallery-manager.css?v=6.61"></head>
 <body class="manari-emerald manari-emerald-portal">
@@ -42,7 +41,7 @@
         <button id="scrollServicos" class="menu-link">Serviços</button>
         <button id="newsBtn" class="menu-link">Notícias</button>
         <button id="galleryBtn" class="menu-link">Galeria</button>
-        <a href="/decretos/" class="menu-link" style="text-decoration:none">Decretos</a>
+        <a href="/atos/" class="menu-link" style="text-decoration:none">Atos oficiais</a>
         <a href="/transparencia/" class="menu-link" style="text-decoration:none">Transparência</a>
       </nav>
       <div class="top-actions">
@@ -53,7 +52,11 @@
 
     <main id="mainView" class="main-view" aria-live="polite"></main>
 
-    <section class="decrees-entry" aria-labelledby="decrees-entry-title"><div><h2 id="decrees-entry-title">Decretos municipais</h2><p>Consulte os atos publicados pela Prefeitura de Manari.</p></div><a class="primary-btn" href="/decretos/">Consultar decretos →</a></section>
+    <section id="homePublicacoes" class="home-pub" aria-labelledby="home-pub-title">
+      <div class="home-pub-head"><div><h2 id="home-pub-title">Publicações oficiais</h2><p>Atos normativos, licitações, concursos e seleções da Prefeitura de Manari.</p></div><a class="primary-btn" href="/atos/">Todos os atos →</a></div>
+      <div class="home-pub-tabs" role="group" aria-label="Tipo de publicação"></div>
+      <div class="home-pub-list" aria-live="polite"><a href="/atos/">Consultar atos normativos</a></div>
+    </section>
 
     <footer class="footer">
       <div class="footer-col">
@@ -71,7 +74,9 @@
         <a href="/noticias">Notícias</a>
         <a href="/galeria.html">Galeria oficial</a>
         <a href="/transparencia/">Portal da Transparência</a>
-        <a href="/decretos/">Decretos municipais</a>
+        <a href="/atos/">Atos normativos</a>
+        <a href="/carta-de-servicos/">Carta de Serviços</a>
+        <a href="/mapa-do-site/">Mapa do site</a>
       </nav>
       <div class="footer-col footer-actions">
         <button id="mediaManagerBtn" class="footer-btn" data-nosnippet>⚙ Acesso administrativo</button>
@@ -137,5 +142,6 @@
   <script src="app.js?v=6.71"></script>
 <script src="sidebar-menu.js?v=6.73"></script><script src="enrollment-popup.js?v=6.36"></script><script src="education-enrollment-banner.js?v=6.39"></script><script src="climate-notice.js?v=6.42"></script><script src="weather-now.js?v=6.50"></script><script src="secretariat-logos.js?v=6.48"></script><script defer src="visual-layout-model.js?v=6.64"></script><script defer src="visual-layout-runtime.js?v=6.64"></script><script defer src="visual-layout-editor.js?v=6.65"></script>
 
+<script defer src="portal-publicacoes.js?v=1"></script><script defer src="home-publicacoes.js?v=1"></script>
 <script defer src="gallery-model.js?v=6.61"></script><script defer src="gallery-store.js?v=6.61"></script><script defer src="gallery-manager.js?v=6.61"></script></body>
 </html>

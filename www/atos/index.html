@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#073a22">
+  <title>Atos normativos | Prefeitura de Manari</title>
+  <meta name="description" content="Consulte leis, decretos e portarias de Manari por tipo, número, ano ou assunto.">
+  <link rel="canonical" href="https://www.manari.pe.gov.br/atos/">
+  <link rel="icon" href="/app-icon-192.png">
+  <link rel="stylesheet" href="/decretos/styles.css?v=1">
+  <link rel="stylesheet" href="/portal-modulos.css?v=1">
+  <link rel="stylesheet" href="/portal-accessibility.css">
+  <script defer src="/portal-accessibility.js"></script>
+  <script defer src="/portal-publicacoes.js?v=1"></script>
+  <script defer src="/atos/app.js?v=1"></script>
+</head>
+<body>
+  <header class="topbar"><a href="/" class="brand"><img src="/assets/prefeitura-manari-branca.png" alt="Prefeitura Municipal de Manari"></a><a href="/">Voltar ao portal</a></header>
+  <main class="wrap">
+    <nav class="breadcrumb" aria-label="Você está em"><a href="/">Início</a><span aria-hidden="true">›</span><span aria-current="page">Atos normativos</span></nav>
+    <section class="intro"><span class="eyebrow">ATOS OFICIAIS</span><h1>Atos normativos</h1><p>Consulte leis, decretos e portarias de Manari por tipo, número, ano ou assunto.</p></section>
+    <div id="types" class="tabs" role="group" aria-label="Tipo de ato"></div>
+    <form id="filters" class="filters" role="search"><label>Buscar por número ou assunto<input id="search" type="search" autocomplete="off"></label><label>Ano<select id="year"><option value="">Todos os anos</option></select></label><button type="submit">Pesquisar</button><button type="button" class="secondary" id="refresh">Atualizar</button></form>
+    <div class="tools"><p id="status" role="status" aria-live="polite">Carregando…</p><div><button type="button" id="csv" disabled>Exportar CSV</button><button type="button" id="json" disabled>Exportar JSON</button></div></div>
+    <section id="results" aria-label="Resultados" aria-busy="true"></section>
+    <noscript><p>Ative o JavaScript para consultar as publicações.</p></noscript>
+    <section class="history"><h2>Atos anteriores</h2><p>Parte do acervo permanece na plataforma W3D:</p><ul><li><a href="https://w3d.app.br/manari/institucional/atos-oficiais/leis/" target="_blank" rel="noopener noreferrer">Leis</a></li><li><a href="https://w3d.app.br/manari/institucional/atos-oficiais/decretos/" target="_blank" rel="noopener noreferrer">Decretos</a></li><li><a href="https://w3d.app.br/manari/institucional/atos-oficiais/portarias/" target="_blank" rel="noopener noreferrer">Portarias</a></li></ul></section>
+  </main>
+  <footer class="wrap"><strong>Prefeitura Municipal de Manari</strong><p><a href="/mapa-do-site/">Mapa do site</a> · <a href="/transparencia/">Portal da Transparência</a> · <a href="/ouvidoria/">Ouvidoria</a> · <a href="/">Voltar ao portal</a></p></footer>
+</body>
+</html>

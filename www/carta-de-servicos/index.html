@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#073a22">
+  <title>Carta de Serviços | Prefeitura de Manari</title>
+  <meta name="description" content="Encontre os serviços da Prefeitura, os requisitos, os prazos e como solicitar.">
+  <link rel="canonical" href="https://www.manari.pe.gov.br/carta-de-servicos/">
+  <link rel="icon" href="/app-icon-192.png">
+  <link rel="stylesheet" href="/decretos/styles.css?v=1">
+  <link rel="stylesheet" href="/portal-modulos.css?v=1">
+  <link rel="stylesheet" href="/portal-accessibility.css">
+  <script defer src="/portal-accessibility.js"></script>
+  <script defer src="/portal-publicacoes.js?v=1"></script>
+  <script defer src="/carta-de-servicos/app.js?v=1"></script>
+</head>
+<body>
+  <header class="topbar"><a href="/" class="brand"><img src="/assets/prefeitura-manari-branca.png" alt="Prefeitura Municipal de Manari"></a><a href="/">Voltar ao portal</a></header>
+  <main class="wrap">
+    <nav class="breadcrumb" aria-label="Você está em"><a href="/">Início</a><span aria-hidden="true">›</span><span aria-current="page">Carta de Serviços</span></nav>
+    <section class="intro"><span class="eyebrow">ATENDIMENTO AO CIDADÃO</span><h1>Carta de Serviços</h1><p>Encontre os serviços da Prefeitura, os requisitos, os prazos e como solicitar.</p></section>
+    <form id="filters" class="filters" role="search"><label>Buscar serviço<input id="search" type="search" autocomplete="off"></label><label>Área<select id="area"><option value="">Todas as áreas</option></select></label><button type="submit">Pesquisar</button><button type="button" class="secondary" id="refresh">Atualizar</button></form>
+    <div class="tools"><p id="status" role="status" aria-live="polite">Carregando…</p><div><button type="button" id="csv" disabled>Exportar CSV</button><button type="button" id="json" disabled>Exportar JSON</button></div></div>
+    <section id="results" aria-label="Resultados" aria-busy="true"></section>
+    <noscript><p>Ative o JavaScript para consultar as publicações.</p></noscript>
+    <section class="history"><h2>Não encontrou o serviço?</h2><p><a href="/ouvidoria/">Fale com a Ouvidoria</a> ou ligue para 0800-666-9090.</p></section>
+  </main>
+  <footer class="wrap"><strong>Prefeitura Municipal de Manari</strong><p><a href="/mapa-do-site/">Mapa do site</a> · <a href="/transparencia/">Portal da Transparência</a> · <a href="/ouvidoria/">Ouvidoria</a> · <a href="/">Voltar ao portal</a></p></footer>
+</body>
+</html>

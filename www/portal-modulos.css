@@ -1,0 +1,10 @@
+/* Complemento das páginas de consulta; as cores vêm de decretos/styles.css. */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}
+.tabs button{border:1px solid #acbeb1;background:#fff;color:#075733;border-radius:30px;padding:9px 18px;min-height:44px;font-weight:700;cursor:pointer}
+.tabs button[aria-pressed=true]{background:#087747;border-color:#087747;color:#fff}
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.tools div{display:flex;gap:8px}.tools button{border:1px solid #acbeb1;background:#fff;color:#075733;border-radius:8px;padding:8px 14px;min-height:44px;font-weight:700;cursor:pointer}.tools button:disabled{opacity:.5;cursor:default}
+.history{background:#fff;border:1px solid #d9e5dd;border-radius:14px;padding:22px;margin:24px 0}.history h2{margin:0 0 8px;font-size:20px}.history ul{margin:10px 0 0;padding-left:20px}
+.decree dt{font-weight:700;margin-top:12px}.decree dd{margin:2px 0 0;white-space:pre-line}
+.map-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}.map-grid section{background:#fff;border:1px solid #d9e5dd;border-radius:14px;padding:22px}.map-grid h2{font-size:19px;margin:0 0 10px}.map-grid ul{list-style:none;margin:0;padding:0}.map-grid li a{display:block;padding:8px 0}
+.topbar .brand img{height:64px;object-fit:cover}
