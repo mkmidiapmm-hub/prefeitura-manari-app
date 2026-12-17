@@ -24,7 +24,7 @@ Leia este arquivo antes de começar e atualize o quadro ao começar e ao termina
 7. Não apagar registros nem documentos. Não expor CPF, dado de paciente, senha ou chave.
 8. Depois de publicar, abrir a página como visitante e confirmar.
 
-## Quadro atual (17/12/2026, 14h05)
+## Quadro atual (17/12/2026, 15h10)
 
 | Frente | Com quem | Situação |
 |---|---|---|
@@ -38,12 +38,25 @@ Leia este arquivo antes de começar e atualize o quadro ao começar e ao termina
 | PPA, LDO, LOA, RGF, RREO, prestações de contas, leis, portarias, planos da Saúde | livre | 182 publicados, com link para a origem; faltam os PDFs no nosso armazenamento |
 | Receitas e despesas com filtros | Claude | Próxima tarefa; dados de 2023 a agosto/2026 já copiados |
 | Documentos do Controle Interno (3 PDFs e 31 leis no Drive, e-mail de 17/12 às 11h48) | Claude | Em andamento. Módulo `leis`: 31 publicadas (14 novas) e 3 rascunhos que não devem ser publicados. Ver "Leis do Controle Interno" abaixo |
+| Estrutura, contas, SIC, Ouvidoria, LGPD e declarações | Claude | Publicado em 17/12 com autorização do Jonathas. Ver "Módulos preenchidos" abaixo. Não cadastrar de novo |
 | Emendas parlamentares | Claude | Nada publicado. Relatório localizado: o número correto é 40013/2025 (estadual). Aguarda o valor recebido, correção de valores divergentes e versão sem dados pessoais. O chassi da emenda 737/2024 não pode aparecer |
 
 ### Cuidado para não duplicar
 
 PPA, LDO e LOA de 2026 **já existem e estão publicados**. Os PDFs recebidos por e-mail (Leis 306, 305 e 307/2025) devem ser anexados a esses registros.
 PPA (2026 a 2029), LDO e LOA já estão com o documento anexado. Não anexar de novo.
+
+### Módulos preenchidos (17/12/2026, tarde)
+
+Fonte: plataforma da Rarotec, com o link em `source_url`.
+
+- **`estrutura` (11):** Prefeitura e 10 secretarias. Telefone geral da Prefeitura em todas. Endereço: Rua Nova, s/n, como em `localizacao.html`.
+- **`julgamento_contas` (16):** 11 pareceres prévios do TCE-PE (2014 a 2024) e 5 julgamentos da Câmara (2016, 2018, 2020, 2022 e 2023). Processo e resultado lidos em cada documento. O rascunho "Parecer Prévio de Governo 2025" não tem documento: não publicar.
+- **`lgpd`, `ouvidoria_atendimento`, `sic_atendimento`, `conselho_saude` e `concursos_selecoes`:** 1 registro em cada. `perguntas_frequentes`: 6.
+- **Declarações de não ocorrência (6):** `esic_sigilo`, `esic_desclassificadas`, `sancionados`, `creches`, `convenios` (só acordos sem repasse) e `estagiarios`.
+- **Declarações da fonte não usadas, até o setor confirmar:** atas de registro de preços, dívida ativa, renúncias fiscais, terceirizados, obras paralisadas e transferências realizadas.
+- **Conselho de Assistência Social e do Fundeb:** continuam em rascunho. A fonte não traz os conselheiros, e o texto do Fundeb descreve o Conselho de Educação.
+- **Concurso 01/2022:** manter o link para a página oficial, sem link direto para o PDF do resultado.
 
 ### Leis do Controle Interno (situação em 17/12/2026, 14h05)
 
