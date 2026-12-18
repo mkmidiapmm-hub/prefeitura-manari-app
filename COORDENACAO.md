@@ -41,6 +41,11 @@ Leia este arquivo antes de começar e atualize o quadro ao começar e ao termina
 | Estrutura, contas, SIC, Ouvidoria, LGPD e declarações | Claude | Publicado em 17/12 com autorização do Jonathas. Ver "Módulos preenchidos" abaixo. Não cadastrar de novo |
 | Emendas parlamentares | Claude | Nada publicado. Relatório localizado: o número correto é 40013/2025 (estadual). Aguarda o valor recebido, correção de valores divergentes e versão sem dados pessoais. O chassi da emenda 737/2024 não pode aparecer |
 
+### Contas de setor (18/12/2026)
+
+- **Licitações:** convite criado pelo Claude, com a sessão de administrador do Jonathas, para Everson Henrique Vieira Lacerda (operador indicado pelo Jonathas). Perfil gestor do setor, com os módulos do setor `licitacoes` (fornecedores, dispensas, licitações, contratos, atas, fiscais, sancionados e plano de contratações). Vence em 25/12/2026. **Não criar outro convite para o mesmo e-mail:** isso invalida o anterior. O link fica com o Jonathas.
+- Convites ainda não aceitos (vencem em 22/12): Júnior Anthony (Convênios), Luis França (Finanças) e Wilza (Ouvidoria). Os de Vania (Assistência e Saúde) venceram em outubro.
+
 ### Cuidado para não duplicar
 
 PPA, LDO e LOA de 2026 **já existem e estão publicados**. Os PDFs recebidos por e-mail (Leis 306, 305 e 307/2025) devem ser anexados a esses registros.
