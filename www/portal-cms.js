@@ -678,12 +678,44 @@
     form.querySelector('[data-remove-attachment]').onclick=()=>{fileInput.value='';scannedAttachments.delete(form);reset();say('Nenhum novo documento selecionado.');};
   }
 
+  function hasAccountsAttachments(schema){return schema.module==='prestacao_contas'&&(schema.fields||[]).some(f=>f.key==='documents');}
+  function checkAccountsAttachments(files,confirmed,status,canPublish){
+    if(!files.length)return;
+    if(status!=='published'||!canPublish)throw Error('Anexe os documentos complementares somente ao publicar.');
+    if(!confirmed)throw Error('Confirme a revisão dos documentos e a proteção de dados pessoais.');
+    if(files.length>20)throw Error('Selecione até 20 anexos por vez.');
+    const seen=new Set();
+    for(const file of files){
+      const ext=file.name.split('.').pop().toLowerCase();
+      if(!['pdf','csv','xlsx'].includes(ext)||!file.size||file.size>20*1024*1024)throw Error('Use PDF, CSV ou XLSX de até 20 MB por anexo.');
+      const key=file.name.toLowerCase();
+      if(seen.has(key))throw Error('Há arquivos com nomes repetidos na seleção.');
+      seen.add(key);
+    }
+  }
+  function appendAccountsAttachment(previous,name,url){
+    const href=U.safeUrl(url);
+    if(!href)throw Error('Não foi possível obter o endereço do anexo.');
+    const text=String(previous||'').trim();
+    const label=name.replace(/\.[^.]+$/,'').replace(/[_-]+/g,' ').replace(/[\r\n]+/g,' ').trim();
+    return [text,label+' — '+href].filter(Boolean).join('\n');
+  }
   function renderForm(schema,record){
     const view=document.querySelector('.mpcms-view'),data=record?.data||{};
     view.innerHTML=`<div class="mpcms-form-page"><button class="mpcms-back" type="button">← Voltar para ${esc(schema.title)}</button><div class="mpcms-form-card"><div class="mpcms-form-title"><div><span class="mpcms-kicker">${record?'EDITAR REGISTRO':'NOVO REGISTRO'}</span><h2>${record?'Editar':'Cadastrar'} ${esc(schema.title)}</h2><p>Preencha os campos oficiais abaixo. Você pode salvar como rascunho antes de publicar.</p></div></div><form id="mpcmsForm"><section><h3>Identificação</h3><div class="mpcms-grid2"><label>Título do registro<input name="_title" value="${esc(record?.title||'')}" required></label><label>Resumo curto<input name="_summary" value="${esc(record?.summary||'')}"></label></div></section><section><h3>Informações do módulo</h3>${schema.allows_statement?`<label class="mpcms-statement-toggle"><input type="checkbox" name="_statement" ${data._statement===true?'checked':''}> Publicar declaração oficial de não ocorrência</label><div data-statement-fields><label>Período<input name="_period" value="${esc(data._period||'')}"></label><label>Justificativa oficial<textarea name="_justification">${esc(data._justification||'')}</textarea></label><label>Autoridade responsável<input name="_authority" value="${esc(data._authority||'')}"></label><label>Data da declaração<input type="date" name="_reference_date" value="${esc(data._reference_date||'')}"></label></div>`:''}<div class="mpcms-grid2" data-module-fields>${(schema.fields||[]).map(f=>inputFor(f,data[f.key])).join('')}</div></section><section><h3>Documento / comprovante</h3><div class="mpcms-grid2"><div><label>Arquivo oficial<input type="file" name="_file" accept="application/pdf,image/jpeg,image/png,image/webp,text/csv,application/json,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"></label><div style="display:flex;flex-wrap:wrap;gap:8px;margin:8px 0"><button type="button" class="mpcms-primary" data-start-scan>Escanear documento</button><button type="button" class="mpcms-secondary" data-scan-from-gallery>Digitalizar foto da galeria</button><button type="button" class="mpcms-secondary" data-remove-attachment>Remover seleção</button></div><input type="file" accept="image/*" capture="environment" data-scan-camera aria-label="Capturar documento com a câmera" style="position:absolute;width:1px;height:1px;opacity:0;padding:0;pointer-events:none" tabindex="-1"><input type="file" accept="image/*" data-scan-gallery aria-label="Escolher foto para digitalizar" style="position:absolute;width:1px;height:1px;opacity:0;padding:0;pointer-events:none" tabindex="-1"><p data-attachment-status role="status" style="font-size:13px;overflow-wrap:anywhere">Nenhum novo documento selecionado.</p></div><label>Link público direto do documento, se houver<input type="url" name="_source_url" value="${esc(record?.source_url||'')}" placeholder="https://…"></label></div><dialog data-scan-area hidden aria-label="Editor de digitalização de documento" style="position:fixed;inset:0;width:100%;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;border-radius:0;box-sizing:border-box;background:#f5faf8;color:#17384f;flex-direction:column;overflow:hidden;display:none;"></dialog>${record?.file_url?`<div class="mpcms-current-file">Arquivo atual: <a href="${esc(U.safeUrl(record.file_url))}" target="_blank" rel="noopener">visualizar</a></div>`:''}</section><div class="mpcms-form-actions"><button class="mpcms-secondary" type="submit" data-save="draft">Salvar rascunho</button>${roleCanPublish()?'<button class="mpcms-primary" type="submit" data-save="published">Salvar e publicar</button>':'<button class="mpcms-primary" type="submit" data-save="draft">Enviar para revisão</button>'}${record&&roleCanPublish()?'<button class="mpcms-danger" type="button" data-archive-form>Arquivar</button>':''}</div><div class="mpcms-form-status"></div></form></div></div>`;
     view.querySelector('.mpcms-back').addEventListener('click',()=>openModule(schema.module));
     const form=view.querySelector('#mpcmsForm');if(selectedSector==='licitacoes')procurementFormTabs(form,schema,record);bindDocumentScanner(form);const toggle=form.querySelector('[name=_statement]');function statementMode(){const on=toggle?.checked;form.querySelector('[data-statement-fields]')?.toggleAttribute('hidden',!on);form.querySelectorAll('[data-module-fields] input,[data-module-fields] select,[data-module-fields] textarea').forEach(n=>n.disabled=!!on);}
     if(toggle){toggle.onchange=statementMode;statementMode();}
+    if(hasAccountsAttachments(schema)&&roleCanPublish()&&!trainingProfile){
+      const field=form.querySelector('[name="documents"]');
+      if(field){
+        const section=document.createElement('div');section.className='mpcms-current-file';
+        section.innerHTML='<label>Adicionar anexos complementares (PDF, CSV ou XLSX; até 20 arquivos de 20 MB)<input type="file" name="_accounts_attachments" multiple accept=".pdf,.csv,.xlsx,application/pdf,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"></label><p data-accounts-files role="status">Nenhum arquivo adicional selecionado.</p><label class="mpcms-statement-toggle"><input type="checkbox" name="_accounts_reviewed"> Confirmo que os anexos foram conferidos e estão próprios para publicação, sem dados pessoais protegidos.</label><p>Os novos links serão acrescentados à lista de anexos complementares. O arquivo principal e os links anteriores serão mantidos.</p>';
+        field.closest('label').after(section);
+        const input=section.querySelector('[name="_accounts_attachments"]'),info=section.querySelector('[data-accounts-files]');
+        input.addEventListener('change',()=>{info.textContent=input.files.length?Array.from(input.files).map(f=>f.name).join(' • '):'Nenhum arquivo adicional selecionado.';section.querySelector('[name="_accounts_reviewed"]').checked=false;});
+      }
+    }
     // Drafts can be incomplete; publication validation runs both here and in the database.
     form.noValidate=true;
     let desiredStatus='draft';
@@ -707,6 +739,25 @@
       const file=scannedAttachments.get(form)||fd.get('_file');
       if(status==='published'){const errors=U.validate(schema,{title:String(fd.get('_title')||''),data:payloadData,file_url:file?.size?'https://documento.local/selecionado':record?.file_url,source_url:String(fd.get('_source_url')||'')});if(errors.length)throw Error(errors.join(' '));}
       if(file?.size&&status!=='published')throw Error('Salve o rascunho sem o arquivo. Anexe o documento público ao publicar.');
+      const additional=hasAccountsAttachments(schema)?Array.from(form.querySelector('[name="_accounts_attachments"]')?.files||[]):[];
+      checkAccountsAttachments(additional,fd.get('_accounts_reviewed')==='on',status,roleCanPublish());
+      if(additional.length&&file?.size)throw Error('Para preservar o arquivo principal, salve os anexos complementares separadamente.');
+      if(additional.length){
+        const list=form.querySelector('[name="documents"]'),input=form.querySelector('[name="_accounts_attachments"]');
+        let completed=0;
+        try{
+          for(const item of additional){
+            st.textContent='Anexando documento '+(completed+1)+' de '+additional.length+'…';
+            const url=await uploadFile(item,schema.module);
+            payloadData.documents=appendAccountsAttachment(payloadData.documents,item.name,url);
+            list.value=payloadData.documents;completed++;
+          }
+        }catch(error){
+          if(completed>0){input.value='';form.querySelector('[data-accounts-files]').textContent=completed+' anexos enviados; links preservados acima. Selecione somente os arquivos restantes.';}
+          throw error;
+        }
+        input.value='';form.querySelector('[data-accounts-files]').textContent=completed+' anexos enviados; links acrescentados à lista.';
+      }
       const uploaded=await uploadFile(file,schema.module);
       const payload={module:schema.module,department:record?.department||(staff.role==='admin'?schema.department_code:staff.department)||null,title:String(fd.get('_title')||'').trim(),summary:String(fd.get('_summary')||'').trim()||null,status:roleCanPublish()?status:'draft',data:payloadData,source_url:String(fd.get('_source_url')||'').trim()||null};
       if(uploaded)payload.file_url=uploaded; else if(record?.file_url)payload.file_url=record.file_url;
