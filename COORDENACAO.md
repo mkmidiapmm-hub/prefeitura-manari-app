@@ -61,7 +61,7 @@ Fonte: plataforma da Rarotec, com o link em `source_url`.
 - **`carta_servicos` (7):** Ouvidoria, SIC, nota fiscal, IPTU, certidão de débitos, contracheque e pré-matrícula. Faltam os serviços presenciais de cada secretaria.
 - **Declarações de não ocorrência (6):** `esic_sigilo`, `esic_desclassificadas`, `sancionados`, `creches`, `convenios` (só acordos sem repasse) e `estagiarios`.
 - **Declarações da fonte não usadas, até o setor confirmar:** atas de registro de preços, dívida ativa, renúncias fiscais, terceirizados, obras paralisadas e transferências realizadas.
-- **Conselho de Assistência Social e do Fundeb:** continuam em rascunho. A fonte não traz os conselheiros, e o texto do Fundeb descreve o Conselho de Educação.
+- **Conselho de Assistência Social:** continua em rascunho. A fonte não traz os conselheiros.
 - **Concurso 01/2022:** manter o link para a página oficial, sem link direto para o PDF do resultado.
 
 ### Módulos preenchidos (17/12/2026, noite) — fontes federais oficiais
@@ -72,6 +72,7 @@ Fonte: plataforma da Rarotec, com o link em `source_url`.
 - **`convenios` (14):** todos os instrumentos com vigência desde 2007 no Portal da Transparência do Governo Federal (Funasa, FNDE, Ministério das Cidades e Sudene), com valor celebrado, contrapartida e valor liberado. Os anteriores a 2007, excluídos ou anulados, não entraram.
 - **`saude_servicos` (20):** unidades públicas ativas no CNES, com endereço, horário, profissionais por cargo (sem nomes), serviços e telefone. Fora: centro da Covid e SAMU, desativados no CNES. Não publicar os e-mails pessoais que constam no CNES.
 - **`tabela_remuneratoria` (10):** subsídios (Lei 291/2024), cargos comissionados e funções gratificadas (LC 10/2025) e piso do magistério 2026 (LC 20/2026), lidos nos PDFs. A LC 14/2025 tem texto idêntico ao da LC 10/2025, inclusive a data: confirmar com o Controle Interno antes de usar.
+- **`conselho_fundeb`:** rascunho completado e publicado com a composição do SisCACS/FNDE (mandato 2023–2026, termina em 31/12/2026). No FNDE constam e-mails @manari.pe.gov.br (conselhofundeb@, vicepresidenciacacs@) que não existem no Zoho: não publicar. Faltam conselheiros de estudantes, sociedade civil, Conselho Tutelar e escolas do campo.
 - **`plano_contratacoes`:** o PNCP informa que não há PCA cadastrado para 2025 nem 2026. Depende do setor de Licitações.
 
 ### Leis do Controle Interno (situação em 17/12/2026, 14h05)
