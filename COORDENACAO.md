@@ -87,4 +87,4 @@ Não usar "Publicar rascunhos completos" no módulo `leis`. Assinaturas digitais
 
 ### Responsável pelo e-SIC e pela Ouvidoria (17/12/2026, 22h30)
 
-Maria Gesikelle de Souza não responde mais. Nos registros `sic_atendimento` e `ouvidoria_atendimento`, o campo Responsável está como "Em designação pela Prefeitura". **Não colocar nenhum nome** até Jonathas mandar o nome completo da nova responsável. O site institucional (`www/app.js`) ainda mostra o nome antigo: não mexer sem a ordem dele.
+Maria Gesikelle de Souza não responde mais. Nos registros `sic_atendimento` e `ouvidoria_atendimento`, o campo Responsável está como "Em designação pela Prefeitura". **Não colocar nenhum nome** até Jonathas mandar o nome completo da nova responsável. Nome retirado também do site (`www/app.js`), por ordem dele.

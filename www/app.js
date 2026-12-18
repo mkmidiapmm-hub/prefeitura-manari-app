@@ -66,7 +66,7 @@
       services:[['Controle Interno','Acompanhamento e orientação dos procedimentos de controle da gestão.'],['Portal da Transparência','Acesso às informações públicas da gestão municipal.'],['E-SIC','Canal para pedidos de acesso à informação.'],['LGPD','Informações sobre proteção de dados pessoais no âmbito municipal.']]
     },
     ouvidoria:{
-      intro:'Canal oficial para manifestações, solicitações, elogios, reclamações e pedidos de informação. Responsável informada no Portal da Transparência: Maria Gesikelle de Souza. Telefone: 0800-666-9090. Atendimento: 8h às 13h.',
+      intro:'Canal oficial para manifestações, solicitações, elogios, reclamações e pedidos de informação. Telefone: 0800-666-9090. Atendimento: 8h às 13h.',
       services:[['Ouvidoria','Registre uma manifestação junto à Prefeitura.'],['E-SIC','Faça um pedido de acesso à informação.'],['Atendimento ao Cidadão','Telefone 0800-666-9090.'],['Portal da Transparência','Consulte informações públicas da gestão municipal.']]
     }
   };
