@@ -36,3 +36,8 @@ test('o administrador recebe aviso de pedidos pendentes',()=>{
  assert.match(req,/Ver e autorizar/);
  assert.match(auth,/pendingRequests=count\|\|0/);
 });
+test('o aviso de pedidos some ou diminui depois de aprovar ou recusar',()=>{
+ const req=read('www/portal-access-requests.js');
+ assert.match(req,/await list\(\);await refreshNotice\(\)/);
+ assert.match(req,/if\(!n\)\{note\?\.remove\(\);badge\?\.remove\(\)/);
+});
