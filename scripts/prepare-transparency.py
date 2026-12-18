@@ -21,6 +21,7 @@ def E(key,spec):
  for f in fields(spec):old[f['key']]=f
  modules[key]['fields']=list(old.values())
 # Preserve existing keys and add the missing disclosure dimensions.
+E('prestacao_contas','documents:Anexos complementares:textarea')
 E('receitas','exercise:Exercício*:number|forecast:Previsão atualizada*:currency|amount:Valor arrecadado*:currency|category:Categoria econômica*|origin:Origem*|species:Espécie*|breakdown:Desdobramento*|reference_date:Data de referência*:date')
 E('despesas','exercise:Exercício*:number|reference_date:Data de referência*:date|stage:Fase (empenhada / liquidada / paga)*|unit:Unidade orçamentária*|function:Função*|subfunction:Subfunção*|program:Programa / ação*|economic_category:Categoria econômica*|funding_source:Fonte de recursos*|amount:Valor*:currency')
 E('empenhos','exercise:Exercício*:number|supplier:Credor / beneficiário*|document:Identificação pública do credor|object:Bem ou serviço*:textarea|process_number:Processo licitatório ou fundamento da contratação*|amount:Valor*:currency')
