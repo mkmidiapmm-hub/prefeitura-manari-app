@@ -30,7 +30,7 @@ test('ordem numérica dos contratos e licitações mantém os identificadores or
 test('todas as consultas usam a mesma versão do layout e CSV continua usando todos os campos',()=>{
  const paths=fs.readdirSync('www/transparencia/consultas',{withFileTypes:true}).filter(f=>f.isDirectory()).map(f=>'www/transparencia/consultas/'+f.name+'/index.html');
  paths.push('www/transparencia/publicacoes/index.html');
- for(const path of paths){const page=fs.readFileSync(path,'utf8');assert.match(page,/consulta\.css\?v=4/);assert.match(page,/consulta\.js\?v=4/);assert.match(page,/consultation-page/);}
+ for(const path of paths){const page=fs.readFileSync(path,'utf8');assert.match(page,/consulta\.css\?v=5/);assert.match(page,/consulta\.js\?v=5/);assert.match(page,/consultation-page/);}
  assert.match(fs.readFileSync('www/transparencia/consultas/consulta.js','utf8'),/filtered\.map\(r=>columns\.map\(c=>r\.cells\[c\.key\]\)\)/);
 });
 const {filtersFor,totals}=require('../www/transparencia/consultas/consulta.js');
@@ -53,4 +53,37 @@ test('totais somam só registros comparáveis e não misturam exercícios',()=>{
  assert.deepEqual(totals('despesas',[d('Empenhada',10),d('Liquidada',7),d('Paga',5),d('Paga',1.25)]).items,[['Empenhada',10],['Liquidada',7],['Paga',6.25]]);
  assert.equal(totals('licitacoes',[d('Paga',1)]),null);
  assert.equal(totals('receitas',[]),null);
+});
+const {showValue}=require('../www/transparencia/consultas/consulta.js');
+const rreo=require('../database/imports/2026-12-18-siconfi-rreo/despesas-por-funcao-2023-2026.json');
+const asRow=r=>({year:yearKey({data:r}),date:dateKey({data:r}),cells:Object.fromEntries(Object.entries(r).map(([k,v])=>['data:'+k,v??'']))});
+test('despesas por função usam exercício e data de referência do demonstrativo, não a publicação',()=>{
+ const r={data:{exercicio:2025,data_referencia:'2025-12-31'},published_at:'2026-12-18T00:00:00Z'};
+ assert.equal(yearKey(r),'2025');assert.equal(dateKey(r),'2025-12-31');
+ const keys=presentationGroups('despesas_por_funcao',cols('despesas_por_funcao')).flatMap(g=>g.cols.map(c=>c.key));
+ for(const f of ['data:funcao','data:subfuncao','data:exercicio','data:bimestre','data:esfera','data:dotacao_atualizada','data:valor_empenhado','data:valor_liquidado','data:valor_pago'])assert.ok(keys.includes(f),f);
+ for(const k of ['data:bimestre','data:esfera','data:nivel_agregacao','data:funcao','data:subfuncao'])assert.ok(filtersFor('despesas_por_funcao').some(f=>f[0]===k),k);
+ assert.equal(showValue('data:nivel_agregacao','subfuncao'),'Subfunção');assert.equal(showValue('data:funcao','Saúde'),'Saúde');
+});
+test('totais de despesas por função não somam níveis diferentes nem linhas de total',()=>{
+ const rows=rreo.filter(r=>r.exercicio===2026).map(asRow);
+ const exceto=rows.filter(r=>r.cells['data:esfera']==='Exceto intraorçamentárias');
+ const t=totals('despesas_por_funcao',exceto);
+ assert.equal(t.basis,'soma das funções');
+ assert.deepEqual(t.items,[['Dotação atualizada',138668300],['Empenhado',131316105.43],['Liquidado',114978864.09]]);
+ const ambas=totals('despesas_por_funcao',rows);
+ assert.deepEqual(ambas.items.map(i=>i[1]),[145728300,138147896.54,120322817.62]);
+ const saude=exceto.filter(r=>r.cells['data:funcao']==='Saúde');
+ assert.equal(totals('despesas_por_funcao',saude).items[1][1],33967518.49);
+ const subs=exceto.filter(r=>r.cells['data:nivel_agregacao']==='subfuncao');
+ assert.equal(totals('despesas_por_funcao',subs).basis,'soma das subfunções');
+ assert.equal(totals('despesas_por_funcao',subs).items[1][1],131316105.43);
+ assert.match(totals('despesas_por_funcao',exceto.filter(r=>r.cells['data:nivel_agregacao']==='total')).note,/total/);
+ assert.match(totals('despesas_por_funcao',rreo.map(asRow)).note,/ano/);
+ assert.ok(!totals('despesas_por_funcao',exceto).items.some(i=>i[0]==='Pago'));
+});
+test('ordem segue o demonstrativo dentro de cada exercício e esfera',()=>{
+ const rows=rreo.filter(r=>r.exercicio>=2025).map(asRow).sort(()=>0.5-Math.random()).sort((a,b)=>recordOrder('despesas_por_funcao',a,b));
+ assert.equal(rows[0].cells['data:linha_total'],'DESPESAS (EXCETO INTRA-ORÇAMENTÁRIAS) (I)');assert.equal(rows[0].year,'2026');
+ assert.equal(rows[1].cells['data:funcao'],'Legislativa');
 });

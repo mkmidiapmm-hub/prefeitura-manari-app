@@ -74,13 +74,19 @@ M('educacao_planos','Plano e resultados da Educação','educacao','period:Perío
 M('creches','Vagas e espera em creches','educacao','anonymous_code:Código público não identificável*|unit:Creche*|position:Posição*:number|criteria:Critérios de prioridade*:textarea|reference_date:Atualização*:date','Educação')
 M('conselho_fundeb','Conselho do Fundeb','educacao','composition:Composição*:textarea|operation:Funcionamento*:textarea|contact:Contato*|legal_basis:Norma*|reference_date:Atualização*:date','Educação')
 M('conselho_assistencia','Conselho de Assistência Social','assistencia','composition:Composição*:textarea|operation:Funcionamento*:textarea|contact:Contato*|legal_basis:Norma*|reference_date:Atualização*:date','Assistência')
+# Definição aplicada pelo ChatGPT no banco em 18/12/2026 (migração 20261218123141_portal_despesas_por_funcao), copiada de portal_module_schemas.
+M('despesas_por_funcao','Despesas por função e subfunção','financas','exercicio:Exercício*:number|bimestre:Bimestre*:number|data_referencia:Data de referência*:date|esfera:Esfera orçamentária*:select|nivel_agregacao:Nível de agregação*:select|ordem_no_demonstrativo:Ordem no demonstrativo*:number|codigo_funcao:Código da função|funcao:Função|codigo_subfuncao:Código da subfunção|subfuncao:Subfunção|linha_total:Rótulo do total|dotacao_inicial:Dotação inicial:currency|dotacao_atualizada:Dotação atualizada:currency|valor_empenhado:Valor empenhado:currency|valor_liquidado:Valor liquidado:currency|inscritas_rp_nao_processados:Inscritas em restos a pagar não processados (R$)|valor_pago:Valor pago (quando informado):currency|fonte_documental:Fonte documental*:textarea|anexo_rreo:Anexo RREO*','Finanças')
+for _f in modules['despesas_por_funcao']['fields']:
+ if _f['key']=='esfera':_f['options']=['Exceto intraorçamentárias','Intraorçamentárias']
+ if _f['key']=='nivel_agregacao':_f['options']=['total','funcao','subfuncao']
+modules['despesas_por_funcao'].update(description='Demonstrativo consolidado da execução orçamentária por função e subfunção, RREO Anexo 2, valores acumulados até o bimestre. Não substitui despesas individualizadas.',sort_order=25)
 # Fix historical department aliases, without changing existing record ownership.
 aliases={'patrimonio_frota':'patrimonio','convenios_emendas':'convenios','ouvidoria_lai':'ouvidoria'}
 groups={'financas':'Finanças','rh':'Pessoal','licitacoes':'Compras','obras':'Obras','controle_interno':'Controle e contas','juridico':'Atos e legislação','administracao':'Institucional','ouvidoria':'Cidadão','saude':'Saúde','educacao':'Educação','assistencia':'Assistência'}
 for m in modules.values():
  m['department_code']=aliases.get(m['department_code'],m['department_code']);m.setdefault('group',groups.get(m['department_code'],'Outros setores'))
  m['allows_statement']=m['module'] in ['divida_ativa','estagiarios','terceirizados','diarias','transferencias','convenios','sancionados','obras_paralisadas','esic_sigilo','esic_desclassificadas','renuncias_receitas','projetos_incentivados','creches','saude_filas']
- m['requires_file']=m['module'] in ['ppa','ldo','loa','rreo','rgf','prestacao_contas','licitacoes','contratos','dispensas_inexigibilidades','atas_srp','plano_contratacoes','relatorio_gestao','julgamento_contas','lai_normas','governo_digital','saude_planos','educacao_planos','planejamento_estrategico']
+ m['requires_file']=m['module'] in ['despesas_por_funcao','ppa','ldo','loa','rreo','rgf','prestacao_contas','licitacoes','contratos','dispensas_inexigibilidades','atas_srp','plano_contratacoes','relatorio_gestao','julgamento_contas','lai_normas','governo_digital','saude_planos','educacao_planos','planejamento_estrategico']
 # All public disclosures support explicit, dated non-occurrence statements; none is inserted automatically.
 source_rows=json.loads((base/'scripts/pntp-2026-executivo.json').read_text())
 criteria=[]

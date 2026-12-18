@@ -24,20 +24,27 @@
   plano_contratacoes:[['Plano','title','data:exercise'],['Descrição','data:description'],['Aprovação','data:approval_date']],
   ordem_pagamentos:[['Ordem','data:sequence','data:date','data:exercise'],['Favorecido','data:supplier'],['Contrato','data:contract_number'],['Valor','data:amount'],['Fonte','data:source']],
   receitas:[['Receita','title','data:category','data:origin','data:species'],['Período','data:exercise','data:month','data:reference_date'],['Previsão atualizada','data:forecast'],['Arrecadado','data:amount']],
+  despesas_por_funcao:[['Classificação','data:funcao','data:subfuncao','data:linha_total','data:nivel_agregacao'],['Período','data:exercicio','data:bimestre','data:data_referencia'],['Esfera','data:esfera'],['Dotação','data:dotacao_inicial','data:dotacao_atualizada'],['Execução','data:valor_empenhado','data:valor_liquidado','data:valor_pago']],
   despesas:[['Despesa','title','data:function','data:subfunction','data:program'],['Unidade','data:unit'],['Favorecido','data:supplier','data:document'],['Fase e valor','data:stage','data:amount'],['Classificação','data:economic_category','data:funding_source'],['Período','data:exercise','data:reference_date']]
  }
  // Filtros próprios de cada módulo, além dos gerais (ano, mês e pesquisa).
  const moduleFilters={
   receitas:[['data:category','Categoria econômica'],['data:origin','Origem'],['data:species','Espécie']],
+  despesas_por_funcao:[['data:bimestre','Bimestre'],['data:esfera','Esfera orçamentária'],['data:nivel_agregacao','Nível de agregação'],['data:funcao','Função'],['data:subfuncao','Subfunção']],
   despesas:[['data:stage','Fase'],['data:function','Função'],['data:subfunction','Subfunção'],['data:economic_category','Categoria econômica'],['data:funding_source','Fonte de recursos']]
  };
+ // Valores guardados como código e mostrados por extenso.
+ const valueLabels={'data:nivel_agregacao':{total:'Total',funcao:'Função',subfuncao:'Subfunção'}};
+ const showValue=(key,v)=>valueLabels[key]?.[v]??v;
+ // Campos de texto que guardam valores em reais (podem ser negativos).
+ const moneyText=new Set(['data:inscritas_rp_nao_processados']);
  const commonFilters=[['data:status_detail','Situação'],['data:modality','Modalidade'],['data:contractor','Empresa'],['data:supplier','Fornecedor'],['data:type','Tipo'],['data:unit','Unidade']];
  function filtersFor(module){const seen=new Set();return [...(moduleFilters[module]||[]),...commonFilters].filter(([key])=>!seen.has(key)&&seen.add(key));}
  const procurement=['licitacoes','contratos','dispensas_inexigibilidades','atas_srp','plano_contratacoes','fiscais_contratos','sancionados','ordem_pagamentos'];
  const money=v=>Number(v).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
  // Soma só registros comparáveis: um único exercício e, nas receitas (valores acumulados), uma única data de referência.
  function totals(module,rows){
-  if(!['receitas','despesas'].includes(module)||!rows.length)return null;
+  if(!['receitas','despesas','despesas_por_funcao'].includes(module)||!rows.length)return null;
   if(new Set(rows.map(r=>r.year)).size>1)return {note:'Selecione um ano para ver os totais.'};
   const num=(r,k)=>{const v=Number(r.cells['data:'+k]);return Number.isFinite(v)?v:0;};
   const sum=(list,k)=>Math.round(list.reduce((t,r)=>t+num(r,k),0)*100)/100;
@@ -45,6 +52,15 @@
    if(new Set(rows.map(r=>String(r.cells['data:reference_date']||''))).size>1)return {note:'Os valores são acumulados: selecione um mês para ver os totais.'};
    const forecast=sum(rows,'forecast'),amount=sum(rows,'amount');
    return {items:[['Previsão atualizada',forecast],['Arrecadado',amount]],percent:forecast?Math.round(amount/forecast*1000)/10:null};
+  }
+  if(module==='despesas_por_funcao'){
+   // Soma um só nível: as funções (que já somam suas subfunções) ou, sem elas, as subfunções. Linhas de total nunca entram na soma.
+   const level=['funcao','subfuncao'].find(l=>rows.some(r=>r.cells['data:nivel_agregacao']===l));
+   if(!level)return {note:'As linhas de total já trazem os valores consolidados.'};
+   const base=rows.filter(r=>r.cells['data:nivel_agregacao']===level);
+   const items=[['Dotação atualizada','dotacao_atualizada'],['Empenhado','valor_empenhado'],['Liquidado','valor_liquidado']].map(([l,k])=>[l,sum(base,k)]);
+   if(base.some(r=>hasValue(r.cells['data:valor_pago'])))items.push(['Pago',sum(base,'valor_pago')]);
+   return {items,basis:level==='funcao'?'soma das funções':'soma das subfunções'};
   }
   const stages=[['Empenhada',/empenh/],['Liquidada',/liquid/],['Paga',/pag/]];
   return {items:stages.map(([label,re])=>[label,sum(rows.filter(r=>re.test(norm(r.cells['data:stage']))),'amount')]).filter(([,v])=>v)};
@@ -60,9 +76,10 @@
   const important=cols.filter(c=>!c.link&&!['summary','published','updated','origin'].includes(c.key)&&!c.key.startsWith('data:_')&&!/documents|amendments/.test(c.key));
   return (important.length?important:cols.filter(c=>!c.link)).slice(0,6).map(c=>({label:c.label,cols:[c]}));
  }
- function dateKey(r){return String(r.data?._reference_date||r.data?.reference_date||r.data?.opening_date||r.data?.date||r.data?.data||r.data?.competence||r.data?.start_date||r.published_at||'').slice(0,10);}
- function yearKey(r){return String(r.data?.exercise||r.data?.year||dateKey(r).slice(0,4));}
+ function dateKey(r){return String(r.data?._reference_date||r.data?.reference_date||r.data?.data_referencia||r.data?.opening_date||r.data?.date||r.data?.data||r.data?.competence||r.data?.start_date||r.published_at||'').slice(0,10);}
+ function yearKey(r){return String(r.data?.exercise||r.data?.exercicio||r.data?.year||dateKey(r).slice(0,4));}
  function recordOrder(module,a,b){
+  if(module==='despesas_por_funcao')return b.year.localeCompare(a.year)||String(a.cells['data:esfera']||'').localeCompare(String(b.cells['data:esfera']||''),'pt-BR')||Number(a.cells['data:ordem_no_demonstrativo']||0)-Number(b.cells['data:ordem_no_demonstrativo']||0);
   const key=module==='contratos'?'data:contract_number':module==='licitacoes'?'title':null;
   if(!key)return 0;
   const number=r=>String(r.cells[key]||r.cells['data:process_number']||'').match(/(\d+)\s*\/\s*\d{4}/)?.[1];
@@ -70,7 +87,7 @@
   return b.year.localeCompare(a.year,'pt-BR',{numeric:true})||(x&&y?Number(x)-Number(y):x?-1:y?1:0)||String(a.cells[key]||'').localeCompare(String(b.cells[key]||''),'pt-BR',{numeric:true});
  }
  const duplicateSummary=(cells,all)=>hasValue(cells.summary)&&all.some(c=>c.key.startsWith('data:')&&hasValue(cells[c.key])&&norm(cells[c.key])===norm(cells.summary));
- const api={routes,isPix,csvCell,presentationGroups,dateKey,yearKey,recordOrder,duplicateSummary,filtersFor,totals};
+ const api={routes,isPix,csvCell,presentationGroups,dateKey,yearKey,recordOrder,duplicateSummary,filtersFor,totals,showValue};
  if(typeof module!=='undefined'&&module.exports){module.exports=api;return;}
  const doc=root.document,byId=id=>doc.getElementById(id);
  const slug=location.pathname.replace(/\/index\.html$/,'/').split('/').filter(Boolean).pop();
@@ -101,13 +118,13 @@
   if(col.link){const href=safeLink(v);if(href)node.append(linkTo(href,col.key==='source'?'Fonte oficial':'Abrir documento'));else node.textContent='Link inválido';}
   else if(col.type==='date'&&/^\d{4}-\d{2}-\d{2}$/.test(v))node.textContent=v.split('-').reverse().join('/');
   else if(col.key==='data:progress'&&Number.isFinite(Number(v))){const bar=doc.createElement('progress');bar.max=100;bar.value=Number(v);bar.setAttribute('aria-label','Percentual executado');node.append(bar,' '+Number(v).toLocaleString('pt-BR')+'%');}
-  else if(col.type==='currency'&&Number.isFinite(Number(v)))node.textContent=Number(v).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+  else if((col.type==='currency'||moneyText.has(col.key))&&v.trim()!==''&&Number.isFinite(Number(v)))node.textContent=Number(v).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
   else if(/(?:documents|amendments)$/.test(col.key))appendDocumentText(node,v);
   else if(col.key==='data:status_detail'){
    const badge=doc.createElement('span'),status=norm(v);
    badge.className='consult-status '+(/homologad|vigente|concluid|encerrad/.test(status)&&!/nao |revog|cancel/.test(status)?'is-positive':/suspens|andamento|abert|pendent/.test(status)?'is-pending':/revog|cancel|desert|fracass|rescind/.test(status)?'is-negative':'');
    badge.textContent=v;node.append(badge);
-  }else node.textContent=v;
+  }else node.textContent=showValue(col.key,v);
  }
  function render(){
   const query=norm(byId('query').value);
@@ -162,7 +179,7 @@
   if(!box){box=doc.createElement('p');box.id='consult-totals';box.className='consult-totals';box.setAttribute('aria-live','polite');byId('status').after(box);}
   box.hidden=false;
   if(t.note){box.textContent=t.note;return;}
-  box.textContent='Totais dos registros filtrados: '+(t.items.length?t.items.map(([l,v])=>l+' '+money(v)).join(' · '):'sem valores informados')+(t.percent!=null?' ('+t.percent.toLocaleString('pt-BR')+'% da previsão)':'')+'.';
+  box.textContent='Totais dos registros filtrados'+(t.basis?' ('+t.basis+')':'')+': '+(t.items.length?t.items.map(([l,v])=>l+' '+money(v)).join(' · '):'sem valores informados')+(t.percent!=null?' ('+t.percent.toLocaleString('pt-BR')+'% da previsão)':'')+'.';
  }
  function loadRuntime(){if(root.MANARI_PUBLIC_CONFIG)return Promise.resolve();return new Promise((resolve,reject)=>{const s=doc.createElement('script');s.src=new URL('portal-runtime.js',scriptBase).href;s.onload=resolve;s.onerror=reject;doc.head.append(s);});}
  async function getRows(table,params){
@@ -218,7 +235,7 @@
   for(const [key,label] of filtersFor(chosen)){
    if(!columns.some(c=>c.key===key))continue;
    const values=[...new Map(records.map(r=>String(r.cells[key]??'').trim()).filter(Boolean).map(v=>[norm(v),v])).values()].sort((a,b)=>a.localeCompare(b,'pt-BR',{numeric:true}));if(values.length<2)continue;
-   const wrap=doc.createElement('label'),select=doc.createElement('select');wrap.append(label+' ',select);select.add(new Option('Todos',''));for(const v of values)select.add(new Option(v,v));
+   const wrap=doc.createElement('label'),select=doc.createElement('select');wrap.append(label+' ',select);select.add(new Option('Todos',''));for(const v of values)select.add(new Option(showValue(key,v),v));
    doc.querySelector('form').append(wrap);extra.push({key,select});
   }
   const clear=doc.createElement('button');clear.type='button';clear.className='consult-clear';clear.textContent='Limpar filtros';clear.onclick=()=>{doc.querySelector('form').reset();render();};doc.querySelector('form').append(clear);
