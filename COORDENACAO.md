@@ -64,6 +64,14 @@ Fonte: plataforma da Rarotec, com o link em `source_url`.
 - **Conselho de Assistência Social e do Fundeb:** continuam em rascunho. A fonte não traz os conselheiros, e o texto do Fundeb descreve o Conselho de Educação.
 - **Concurso 01/2022:** manter o link para a página oficial, sem link direto para o PDF do resultado.
 
+### Módulos preenchidos (17/12/2026, noite) — fontes federais oficiais
+
+- **`atas_srp` (5):** atas 001, 002 e 003/2025 (Pregão 7/2025, Saúde) e 006 e 007/2026 (Pregão 9/2026, Educação). Fornecedor lido em cada ata. Valor total não informado. Link só para a página do PNCP: os PDFs trazem CPF, não hospedar.
+- **`emendas` (3):** transferências especiais da União (Transferegov) de 2022 e 2023: 202212180001 e 202312180001 (Gonzaga Patriota) e 202342130003 (Milton Coelho). Valores e datas das ordens bancárias.
+- **`transferencias` (4):** repasses do Fundo Nacional da Cultura (Aldir Blanc 2020, Paulo Gustavo, PNAB 2023 e PNAB 2025). No PNAB 2025 o valor realizado é a parcela de 24/02/2026.
+- **`convenios` (14):** todos os instrumentos com vigência desde 2007 no Portal da Transparência do Governo Federal (Funasa, FNDE, Ministério das Cidades e Sudene), com valor celebrado, contrapartida e valor liberado. Os anteriores a 2007, excluídos ou anulados, não entraram.
+- **`plano_contratacoes`:** o PNCP informa que não há PCA cadastrado para 2025 nem 2026. Depende do setor de Licitações.
+
 ### Leis do Controle Interno (situação em 17/12/2026, 14h05)
 
 As 31 leis do Drive já foram comparadas, por número e ano, com o módulo `leis` e com o catálogo `app_laws`. **Não cadastrar de novo.**
