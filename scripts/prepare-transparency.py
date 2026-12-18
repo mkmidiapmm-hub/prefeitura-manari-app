@@ -80,6 +80,12 @@ for _f in modules['despesas_por_funcao']['fields']:
  if _f['key']=='esfera':_f['options']=['Exceto intraorçamentárias','Intraorçamentárias']
  if _f['key']=='nivel_agregacao':_f['options']=['total','funcao','subfuncao']
 modules['despesas_por_funcao'].update(description='Demonstrativo consolidado da execução orçamentária por função e subfunção, RREO Anexo 2, valores acumulados até o bimestre. Não substitui despesas individualizadas.',sort_order=25)
+# Despesas individualizadas por empenho (fonte: TCE-PE, Dados Abertos, DespesasMunicipais). Campos acrescentados em 18/12/2026; aplicar no banco pela migração proposta em database/portal-despesas-empenhos.sql.
+E('despesas','unidade_gestora:Unidade gestora|tipo_credor:Tipo de credor:select|tipo_empenho:Tipo de empenho:select|natureza_despesa:Natureza da despesa|modalidade_aplicacao:Modalidade de aplicação|elemento_despesa:Elemento de despesa|historico:Histórico do empenho:textarea|valor_empenhado:Valor empenhado:currency|valor_liquidado:Valor liquidado:currency|valor_pago:Valor pago:currency|codigo_tce:Identificador do empenho no TCE-PE|fonte_documental:Fonte documental:textarea')
+for _f in modules['despesas']['fields']:
+ if _f['key']=='tipo_credor':_f['options']=['Pessoa jurídica','Pessoa física']
+ if _f['key']=='tipo_empenho':_f['options']=['Ordinário','Estimativo','Global']
+modules['despesas'].update(description='Despesas individualizadas por empenho, com os valores empenhado, liquidado e pago, conforme a prestação de contas enviada ao TCE-PE (Sagres). O CPF de pessoas físicas não é publicado.')
 # Fix historical department aliases, without changing existing record ownership.
 aliases={'patrimonio_frota':'patrimonio','convenios_emendas':'convenios','ouvidoria_lai':'ouvidoria'}
 groups={'financas':'Finanças','rh':'Pessoal','licitacoes':'Compras','obras':'Obras','controle_interno':'Controle e contas','juridico':'Atos e legislação','administracao':'Institucional','ouvidoria':'Cidadão','saude':'Saúde','educacao':'Educação','assistencia':'Assistência'}

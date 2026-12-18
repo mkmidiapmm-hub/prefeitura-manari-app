@@ -25,13 +25,13 @@
   ordem_pagamentos:[['Ordem','data:sequence','data:date','data:exercise'],['Favorecido','data:supplier'],['Contrato','data:contract_number'],['Valor','data:amount'],['Fonte','data:source']],
   receitas:[['Receita','title','data:category','data:origin','data:species'],['Período','data:exercise','data:month','data:reference_date'],['Previsão atualizada','data:forecast'],['Arrecadado','data:amount']],
   despesas_por_funcao:[['Classificação','data:funcao','data:subfuncao','data:linha_total','data:nivel_agregacao'],['Período','data:exercicio','data:bimestre','data:data_referencia'],['Esfera','data:esfera'],['Dotação','data:dotacao_inicial','data:dotacao_atualizada'],['Execução','data:valor_empenhado','data:valor_liquidado','data:valor_pago']],
-  despesas:[['Despesa','title','data:function','data:subfunction','data:program'],['Unidade','data:unit'],['Favorecido','data:supplier','data:document'],['Fase e valor','data:stage','data:amount'],['Classificação','data:economic_category','data:funding_source'],['Período','data:exercise','data:reference_date']]
+  despesas:[['Despesa','title','data:historico','data:function','data:subfunction','data:program'],['Unidade','data:unit','data:unidade_gestora'],['Favorecido','data:supplier','data:document','data:tipo_credor'],['Execução','data:stage','data:amount','data:valor_empenhado','data:valor_liquidado','data:valor_pago'],['Classificação','data:economic_category','data:elemento_despesa','data:funding_source'],['Período','data:exercise','data:reference_date']]
  }
  // Filtros próprios de cada módulo, além dos gerais (ano, mês e pesquisa).
  const moduleFilters={
   receitas:[['data:category','Categoria econômica'],['data:origin','Origem'],['data:species','Espécie']],
   despesas_por_funcao:[['data:bimestre','Bimestre'],['data:esfera','Esfera orçamentária'],['data:nivel_agregacao','Nível de agregação'],['data:funcao','Função'],['data:subfuncao','Subfunção']],
-  despesas:[['data:stage','Fase'],['data:function','Função'],['data:subfunction','Subfunção'],['data:economic_category','Categoria econômica'],['data:funding_source','Fonte de recursos']]
+  despesas:[['data:stage','Fase'],['data:unidade_gestora','Unidade gestora'],['data:function','Função'],['data:subfunction','Subfunção'],['data:tipo_credor','Tipo de credor'],['data:elemento_despesa','Elemento de despesa'],['data:economic_category','Categoria econômica'],['data:funding_source','Fonte de recursos']]
  };
  // Valores guardados como código e mostrados por extenso.
  const valueLabels={'data:nivel_agregacao':{total:'Total',funcao:'Função',subfuncao:'Subfunção'}};
@@ -62,6 +62,8 @@
    if(base.some(r=>hasValue(r.cells['data:valor_pago'])))items.push(['Pago',sum(base,'valor_pago')]);
    return {items,basis:level==='funcao'?'soma das funções':'soma das subfunções'};
   }
+  // Despesas por empenho: cada registro traz os três valores; soma cada coluna.
+  if(rows.some(r=>hasValue(r.cells['data:valor_empenhado'])))return {items:[['Empenhado','valor_empenhado'],['Liquidado','valor_liquidado'],['Pago','valor_pago']].map(([l,k])=>[l,sum(rows,k)])};
   const stages=[['Empenhada',/empenh/],['Liquidada',/liquid/],['Paga',/pag/]];
   return {items:stages.map(([label,re])=>[label,sum(rows.filter(r=>re.test(norm(r.cells['data:stage']))),'amount')]).filter(([,v])=>v)};
  };
@@ -135,7 +137,7 @@
    for(const group of groups){
     const td=tr.insertCell();td.dataset.label=group.label;
     if(group.cols.some(c=>c.key==='data:object'||c.key==='data:description'))td.classList.add('consult-object');
-    const values=group.cols.filter(c=>hasValue(r.cells[c.key])&&!(chosen==='contratos'&&c.key==='title'&&hasValue(r.cells['data:contract_number'])));
+    const values=group.cols.filter(c=>hasValue(r.cells[c.key])&&!(chosen==='contratos'&&c.key==='title'&&hasValue(r.cells['data:contract_number']))&&!(c.key==='data:amount'&&hasValue(r.cells['data:valor_empenhado'])));
     if(!values.length){td.textContent='—';continue;}
     for(const col of values){
      const item=doc.createElement('div');item.className='consult-value';
