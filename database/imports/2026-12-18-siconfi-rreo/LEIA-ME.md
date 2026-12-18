@@ -10,6 +10,7 @@ Fonte: API do Tesouro Nacional (Siconfi), Manari (IBGE 2609154), RREO do 6º bim
 |---|---|
 | `receitas-2023-2025-importacao.csv` | 65 receitas por espécie, no modelo do módulo `receitas`. Importar pela gestão (Receitas › Importar planilha): entra como rascunho. Validado com `prepareImport`: 0 erros, 0 duplicados |
 | `despesas-por-funcao-2023-2026.csv` e `.json` | 298 linhas do Anexo 2 (totais, funções e subfunções). Aguarda o módulo `despesas_por_funcao`, a cargo do ChatGPT. **Não importar no módulo `despesas`** |
+| `despesas-por-funcao-2023-2026-gestao.csv` | As mesmas 298 linhas no modelo do importador da gestão (Despesas por função e subfunção › Importar planilha): título por linha e link do Tesouro em "Fonte oficial". Validado com `prepareImport`: 0 erros, 0 duplicados |
 | `controle.json` | Totais de controle por exercício e lista de problemas (vazia) |
 | `rreo-anexo1-receitas.txt`, `rreo-anexo2-despesas.txt` | Dados brutos copiados da API, conferidos por soma de controle |
 | `build.py` | Gera os arquivos acima: `python3 build.py <pasta>` |
