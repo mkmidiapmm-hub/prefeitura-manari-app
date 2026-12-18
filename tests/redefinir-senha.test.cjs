@@ -1,7 +1,7 @@
 const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
 const source=fs.readFileSync('www/portal-auth.js','utf8');
 test('login e convite oferecem "Esqueci minha senha" sem enviar o formulário',()=>{
- const buttons=source.match(/<button class="mpa-btn secondary" type="button" data-forgot>Esqueci minha senha<\/button>/g)||[];
+ const buttons=source.match(/type="button" data-forgot>Esqueci minha senha<\/button>/g)||[];
  assert.equal(buttons.length,2);
  assert.match(source,/resetPasswordForEmail\(email,\{redirectTo:getRecoveryRedirectUrl\(\)\}\)/);
  assert.match(source,/auth\.updateUser\(\{password\}\)/);

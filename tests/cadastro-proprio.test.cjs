@@ -17,5 +17,22 @@ test('o administrador só aprova: o acesso é liberado sem link de convite',()=>
  assert.doesNotMatch(sql.slice(sql.indexOf('review_access_request')),/admin_create_portal_invite/);
  assert.match(req,/Aprovar e liberar acesso/);
  assert.match(auth,/rpc\('admin_grant_portal_access'/);
- assert.match(auth,/href="\/cadastro\.html">Criar minha conta</);
+ assert.match(auth,/data-tab="signup"/);
+});
+
+test('tela de entrada: criar conta envia o pedido e mostra a espera pela autorização',()=>{
+ const auth=read('www/portal-auth.js');
+ const form=auth.slice(auth.indexOf('async function signupForm('),auth.indexOf('function renderCitizen('));
+ assert.ok(form.indexOf('auth.signUp(')>0&&form.indexOf('auth.signUp(')<form.indexOf("from('portal_access_requests').insert(payload)"));
+ const payload=form.slice(form.indexOf('const payload='),form.indexOf('};',form.indexOf('const payload=')));
+ assert.doesNotMatch(payload,/password/);
+ assert.match(form,/name="consent" required/);
+ assert.match(auth,/Aguardando autorização/);
+ assert.match(auth,/data-recheck/);
+});
+test('o administrador recebe aviso de pedidos pendentes',()=>{
+ const req=read('www/portal-access-requests.js'),auth=read('www/portal-auth.js');
+ assert.match(req,/count:'exact',head:true\}\)\.eq\('status','pending'\)/);
+ assert.match(req,/Ver e autorizar/);
+ assert.match(auth,/pendingRequests=count\|\|0/);
 });

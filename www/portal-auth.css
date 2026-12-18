@@ -4,3 +4,37 @@
 @media(max-width:680px){.mpa-head{padding:14px 12px}.mpa-body{padding:12px}.mpa-card{padding:15px}.mpa-grid2,.mpa-health-grid{grid-template-columns:1fr}.mpa-kpis{grid-template-columns:repeat(2,1fr);gap:8px}.mpa-kpis>div{padding:13px;min-height:76px}.mpa-kpis b{font-size:28px}.mpa-admin-title,.mpa-section-head{align-items:flex-start;flex-direction:column}.mpa-admin-title h2{font-size:26px}.mpa-form input,.mpa-form select{font-size:17px;min-height:52px}.mpa-btn{font-size:16px;min-height:48px}.mpa-row{flex-direction:column}.mpa-muted,.mpa-status{font-size:15px}.mpa-health strong{font-size:20px}}
 
 .mpa-overlay .mpa-close{padding:0;line-height:1}
+/* Entrada e cadastro da área de trabalho (18/12/2026) */
+.mpa-auth{display:grid;grid-template-columns:minmax(260px,.9fr) minmax(320px,1.1fr);gap:22px;max-width:1080px;margin:clamp(8px,3vw,32px) auto;align-items:start}
+.mpa-auth-single{grid-template-columns:minmax(0,560px);justify-content:center}
+.mpa-auth-brand{position:sticky;top:96px;padding:30px;border-radius:22px;color:#fff;background:linear-gradient(155deg,#0b5c39 0%,#0b8748 62%,#13a35c 100%);box-shadow:0 14px 34px rgba(11,92,57,.22)}
+.mpa-auth-brand img{display:block;max-width:190px;height:auto;margin-bottom:18px;padding:10px 12px;border-radius:14px;background:#fff}
+.mpa-auth-brand h2{margin:0 0 8px;font-size:clamp(22px,2.4vw,28px);line-height:1.2;color:#fff}
+.mpa-auth-brand p{margin:0 0 18px;color:#e3f3ea;line-height:1.5}
+.mpa-auth-brand ol{margin:0;padding:0;list-style:none;display:grid;gap:10px;counter-reset:passo}
+.mpa-auth-brand li{position:relative;padding:12px 12px 12px 48px;border-radius:14px;background:rgba(255,255,255,.12);line-height:1.4;counter-increment:passo}
+.mpa-auth-brand li::before{content:counter(passo);position:absolute;left:12px;top:11px;width:26px;height:26px;border-radius:50%;background:#fff;color:#0b5c39;font-weight:800;display:grid;place-items:center}
+.mpa-auth-card{background:#fff;border:1px solid #dde6df;border-radius:22px;padding:clamp(18px,3vw,30px);box-shadow:0 10px 30px rgba(31,67,49,.08)}
+.mpa-auth-card h2{margin:4px 0 6px;color:#173f5c;font-size:24px}
+.mpa-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:5px;margin-bottom:18px;border-radius:14px;background:#eef3ef}
+.mpa-tabs button{min-height:44px;border:0;border-radius:10px;background:transparent;color:#315063;font:inherit;font-weight:800;cursor:pointer}
+.mpa-tabs button[aria-selected="true"]{background:#fff;color:#0b5c39;box-shadow:0 2px 8px rgba(31,67,49,.12)}
+.mpa-auth-card fieldset{margin:0;padding:14px;border:1px solid #e1e7e3;border-radius:16px;display:grid;gap:12px}
+.mpa-auth-card legend{padding:0 6px;color:#0b5c39;font-weight:800}
+.mpa-auth-card .mpa-btn{min-height:50px;font-size:16px}
+.mpa-link{border:0;background:none;padding:6px 0;color:#0b7a42;font:inherit;font-weight:800;text-decoration:underline;cursor:pointer;justify-self:start}
+.mpa-check{display:flex!important;grid-template-columns:none!important;align-items:flex-start;gap:10px;font-weight:600!important;line-height:1.45}
+.mpa-check input{width:20px!important;min-height:20px!important;height:20px;margin-top:2px;flex:none}
+.mpa-auth-switch{margin:16px 0 0;text-align:center}
+.mpa-pending{text-align:center}
+.mpa-pending-icon{font-size:46px;line-height:1;margin:6px 0 10px}
+.mpa-pending p{color:#4f6573;line-height:1.55}
+.mpa-pending .mpa-actions{justify-content:center;margin-top:14px}
+.mpa-form .mpa-status:not(:empty){padding:10px 12px;border-radius:12px;background:#f2f7f4;color:#17384f}
+.mf-notice{display:flex;align-items:center;gap:14px;margin:0 0 16px;padding:14px 16px;border:1px solid #f0d58a;border-radius:16px;background:#fff8e3;color:#4d3b00}
+.mf-notice>span{font-size:26px}
+.mf-notice div{flex:1}
+.mf-notice b{display:block}
+.mf-notice small{display:block;margin-top:2px;color:#6b5a1f}
+.mf-count{display:inline-grid;place-items:center;min-width:24px;height:24px;margin-left:8px;padding:0 7px;border-radius:999px;background:#c62828;color:#fff;font-size:13px;font-weight:800;vertical-align:middle}
+@media (max-width:820px){.mpa-auth{grid-template-columns:1fr}.mpa-auth-brand{position:static;padding:22px}.mpa-auth-brand ol{display:none}.mf-notice{flex-wrap:wrap}}
