@@ -11,3 +11,8 @@ test('repasse recusa outros métodos e parâmetros inválidos',async()=>{
  assert.equal((await onRequest({request:new Request('https://x/api/tce-despesas?ano=2025&mes=1',{method:'POST'})})).status,405);
  assert.equal((await onRequest({request:new Request('https://x/api/tce-despesas?ano=1999&mes=1')})).status,400);
 });
+import fs from 'node:fs';
+test('repasse está nas rotas das funções e fora do cache do aplicativo',()=>{
+ assert.ok(JSON.parse(fs.readFileSync('www/_routes.json','utf8')).include.includes('/api/tce-despesas'));
+ assert.match(fs.readFileSync('www/service-worker.js','utf8'),/'\/api\/tce-despesas'/);
+});
