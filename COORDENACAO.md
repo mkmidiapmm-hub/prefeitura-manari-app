@@ -70,6 +70,7 @@ Fonte: plataforma da Rarotec, com o link em `source_url`.
 - **`emendas` (3):** transferências especiais da União (Transferegov) de 2022 e 2023: 202212180001 e 202312180001 (Gonzaga Patriota) e 202342130003 (Milton Coelho). Valores e datas das ordens bancárias.
 - **`transferencias` (4):** repasses do Fundo Nacional da Cultura (Aldir Blanc 2020, Paulo Gustavo, PNAB 2023 e PNAB 2025). No PNAB 2025 o valor realizado é a parcela de 24/02/2026.
 - **`convenios` (14):** todos os instrumentos com vigência desde 2007 no Portal da Transparência do Governo Federal (Funasa, FNDE, Ministério das Cidades e Sudene), com valor celebrado, contrapartida e valor liberado. Os anteriores a 2007, excluídos ou anulados, não entraram.
+- **`saude_servicos` (20):** unidades públicas ativas no CNES, com endereço, horário, profissionais por cargo (sem nomes), serviços e telefone. Fora: centro da Covid e SAMU, desativados no CNES. Não publicar os e-mails pessoais que constam no CNES.
 - **`plano_contratacoes`:** o PNCP informa que não há PCA cadastrado para 2025 nem 2026. Depende do setor de Licitações.
 
 ### Leis do Controle Interno (situação em 17/12/2026, 14h05)
