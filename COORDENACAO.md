@@ -84,3 +84,7 @@ As 31 leis do Drive já foram comparadas, por número e ano, com o módulo `leis
 - **A confirmar:** Complementares 10/2025 e 14/2025 têm o mesmo texto e datas divergentes; estão publicadas sem data.
 
 Não usar "Publicar rascunhos completos" no módulo `leis`. Assinaturas digitais podem mostrar CPF: conferir todo PDF antes de publicar e usar cópia com o número coberto.
+
+### Responsável pelo e-SIC e pela Ouvidoria (17/12/2026, 22h30)
+
+Maria Gesikelle de Souza não responde mais. Nos registros `sic_atendimento` e `ouvidoria_atendimento`, o campo Responsável está como "Em designação pela Prefeitura". **Não colocar nenhum nome** até Jonathas mandar o nome completo da nova responsável. O site institucional (`www/app.js`) ainda mostra o nome antigo: não mexer sem a ordem dele.
