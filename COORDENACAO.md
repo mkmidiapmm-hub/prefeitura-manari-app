@@ -73,6 +73,7 @@ Fonte: plataforma da Rarotec, com o link em `source_url`.
 - **`saude_servicos` (20):** unidades públicas ativas no CNES, com endereço, horário, profissionais por cargo (sem nomes), serviços e telefone. Fora: centro da Covid e SAMU, desativados no CNES. Não publicar os e-mails pessoais que constam no CNES.
 - **`tabela_remuneratoria` (10):** subsídios (Lei 291/2024), cargos comissionados e funções gratificadas (LC 10/2025) e piso do magistério 2026 (LC 20/2026), lidos nos PDFs. A LC 14/2025 tem texto idêntico ao da LC 10/2025, inclusive a data: confirmar com o Controle Interno antes de usar.
 - **`conselho_fundeb`:** rascunho completado e publicado com a composição do SisCACS/FNDE (mandato 2023–2026, termina em 31/12/2026). Os e-mails conselhofundeb@ e vicepresidenciacacs@, que constam no FNDE, foram criados em 17/12 como apelidos da caixa educacao@; conselhofundeb@ está publicado no contato. Faltam conselheiros de estudantes, sociedade civil, Conselho Tutelar e escolas do campo.
+- **`receitas` (21):** receita de 2026 por espécie, prevista e arrecadada até outubro, do RREO do 5º bimestre (Siconfi, Anexo 1). Soma conferida com o total do RREO. Quando sair o 6º bimestre, atualizar estes mesmos 21 registros, sem criar novos.
 - **`obras_publicas`:** tentar a API do ObrasGov (api.obrasgov.gestao.gov.br), fora do ar em 17/12 às 23h.
 - **`plano_contratacoes`:** o PNCP informa que não há PCA cadastrado para 2025 nem 2026. Depende do setor de Licitações.
 
