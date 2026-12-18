@@ -71,6 +71,7 @@ Fonte: plataforma da Rarotec, com o link em `source_url`.
 - **`transferencias` (4):** repasses do Fundo Nacional da Cultura (Aldir Blanc 2020, Paulo Gustavo, PNAB 2023 e PNAB 2025). No PNAB 2025 o valor realizado é a parcela de 24/02/2026.
 - **`convenios` (14):** todos os instrumentos com vigência desde 2007 no Portal da Transparência do Governo Federal (Funasa, FNDE, Ministério das Cidades e Sudene), com valor celebrado, contrapartida e valor liberado. Os anteriores a 2007, excluídos ou anulados, não entraram.
 - **`saude_servicos` (20):** unidades públicas ativas no CNES, com endereço, horário, profissionais por cargo (sem nomes), serviços e telefone. Fora: centro da Covid e SAMU, desativados no CNES. Não publicar os e-mails pessoais que constam no CNES.
+- **`tabela_remuneratoria` (10):** subsídios (Lei 291/2024), cargos comissionados e funções gratificadas (LC 10/2025) e piso do magistério 2026 (LC 20/2026), lidos nos PDFs. A LC 14/2025 tem texto idêntico ao da LC 10/2025, inclusive a data: confirmar com o Controle Interno antes de usar.
 - **`plano_contratacoes`:** o PNCP informa que não há PCA cadastrado para 2025 nem 2026. Depende do setor de Licitações.
 
 ### Leis do Controle Interno (situação em 17/12/2026, 14h05)
