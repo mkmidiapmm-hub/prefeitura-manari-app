@@ -1,0 +1,100 @@
+{
+ "receitas": {
+  "2023": {
+   "registros": 21,
+   "previsao_atualizada": 88087995.0,
+   "arrecadado": 75733687.14,
+   "rreo_subtotal_previsao": 88087995.0,
+   "rreo_subtotal_arrecadado": 75733687.14
+  },
+  "2024": {
+   "registros": 22,
+   "previsao_atualizada": 95040568.0,
+   "arrecadado": 107876432.92,
+   "rreo_subtotal_previsao": 95040568.0,
+   "rreo_subtotal_arrecadado": 107876432.92
+  },
+  "2025": {
+   "registros": 22,
+   "previsao_atualizada": 123000000.0,
+   "arrecadado": 125153290.27,
+   "rreo_subtotal_previsao": 123000000.0,
+   "rreo_subtotal_arrecadado": 125153290.27
+  }
+ },
+ "despesas_por_funcao": {
+  "2023": {
+   "Exceto intraorçamentárias": {
+    "funcoes": 17,
+    "subfuncoes": 34,
+    "dotacao_inicial": 81988795.0,
+    "dotacao_atualizada": 81782717.4,
+    "valor_empenhado": 80469393.12,
+    "valor_liquidado": 79981137.63
+   },
+   "Intraorçamentárias": {
+    "funcoes": 6,
+    "subfuncoes": 10,
+    "dotacao_inicial": 6099200.0,
+    "dotacao_atualizada": 6305277.6,
+    "valor_empenhado": 6289901.02,
+    "valor_liquidado": 6289901.02
+   }
+  },
+  "2024": {
+   "Exceto intraorçamentárias": {
+    "funcoes": 17,
+    "subfuncoes": 37,
+    "dotacao_inicial": 89520508.0,
+    "dotacao_atualizada": 109872020.19,
+    "valor_empenhado": 105768782.05,
+    "valor_liquidado": 105099283.08
+   },
+   "Intraorçamentárias": {
+    "funcoes": 6,
+    "subfuncoes": 10,
+    "dotacao_inicial": 5520060.0,
+    "dotacao_atualizada": 5917636.0,
+    "valor_empenhado": 5609682.98,
+    "valor_liquidado": 5609682.98
+   }
+  },
+  "2025": {
+   "Exceto intraorçamentárias": {
+    "funcoes": 17,
+    "subfuncoes": 37,
+    "dotacao_inicial": 115732000.0,
+    "dotacao_atualizada": 119105066.89,
+    "valor_empenhado": 116617862.99,
+    "valor_liquidado": 114016612.99
+   },
+   "Intraorçamentárias": {
+    "funcoes": 6,
+    "subfuncoes": 10,
+    "dotacao_inicial": 7268000.0,
+    "dotacao_atualizada": 7995834.34,
+    "valor_empenhado": 7975393.75,
+    "valor_liquidado": 7975393.75
+   }
+  },
+  "2026": {
+   "Exceto intraorçamentárias": {
+    "funcoes": 17,
+    "subfuncoes": 39,
+    "dotacao_inicial": 127468000.0,
+    "dotacao_atualizada": 138668300.0,
+    "valor_empenhado": 131316105.43,
+    "valor_liquidado": 114978864.09
+   },
+   "Intraorçamentárias": {
+    "funcoes": 6,
+    "subfuncoes": 13,
+    "dotacao_inicial": 7542000.0,
+    "dotacao_atualizada": 7060000.0,
+    "valor_empenhado": 6831791.11,
+    "valor_liquidado": 5343953.53
+   }
+  }
+ },
+ "problemas": []
+}

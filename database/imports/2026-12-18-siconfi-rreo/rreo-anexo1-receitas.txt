@@ -1,0 +1,122 @@
+2023|ReceitasExcetoIntraOrcamentarias|RECEITAS (EXCETO INTRA-ORÇAMENTÁRIAS) (I)|84800995|84800995|17309932.45|74586012.05
+2023|ReceitasCorrentes|RECEITAS CORRENTES|84177133|84177133|16750684.74|73410257.76
+2023|ReceitaTributaria|IMPOSTOS, TAXAS E CONTRIBUIÇÕES DE MELHORIA|3293901|3293901|726106.03|3094537.38
+2023|Impostos|Impostos|3280627|3280627|726106.03|3094205.88
+2023|Taxas|Taxas|13274|13274||331.5
+2023|ReceitaDeContribuicoes|CONTRIBUIÇÕES|3250960|3250960|825800.39|2697401.35
+2023|ContribuicoesSociais|Contribuições Sociais|3080000|3080000|783154.65|2438858.21
+2023|ContribuicoesEconomicas|Contribuições Econômicas|170960|170960|42645.74|258543.14
+2023|ReceitaPatrimonial|RECEITA PATRIMONIAL|985594|985594|29115.81|419668.91
+2023|ReceitasImobiliarias|Exploração do Patrimônio Imobiliário do Estado|14959|14959||
+2023|ReceitasDeValoresMobiliarios|Valores Mobiliários|906031|906031|29115.81|419668.91
+2023|OutrasReceitasPatrimoniais|Demais Receitas Patrimoniais|64604|64604||
+2023|ReceitaDeServicos|RECEITA DE SERVIÇOS|489306|489306||
+2023|ServicosAdministrativosEComerciaisGerais|Serviços Administrativos e Comerciais Gerais|465081|465081||
+2023|ServicosEAtividadesReferentesASaude|Serviços e Atividades Referentes à Saúde|23111|23111||
+2023|OutrosServicos|Outros Serviços|1114|1114||
+2023|TransferenciasCorrentes|TRANSFERÊNCIAS CORRENTES|75198927|75198927|15169662.51|67093591.52
+2023|TransferenciasCorrentesDaUniaoEDeSuasEntidades|Transferências da União e de suas Entidades|44061159|44061159|8915330.79|39629091.74
+2023|TransferenciasCorrentesDosEstadosEDoDistritoFederalEDeSuasEntidades|Transferências dos Estados e do Distrito Federal e de suas Entidades|7203368|7203368|2837471.32|7933915.36
+2023|TransferenciasCorrentesDeOutrasInstituicoesPublicas|Transferências de Outras Instituições Públicas|23934400|23934400|3416860.4|19530584.42
+2023|OutrasReceitasCorrentes|OUTRAS RECEITAS CORRENTES|958445|958445||105058.6
+2023|IndenizacoesERestituicoes|Indenizações, Restituições e Ressarcimentos|214521|214521||101612.88
+2023|BensDireitosEValoresIncorporadosAoPatrimonioPublico|Bens, Direitos e Valores Incorporados ao Patrimônio Público|74795|74795||
+2023|ReceitasCorrentesDiversas|Demais Receitas Correntes|669129|669129||3445.72
+2023|ReceitasDeCapital|RECEITAS DE CAPITAL|623862|623862|559247.71|1175754.29
+2023|AlienacaoDeBens|ALIENAÇÃO DE BENS|14960|14960||
+2023|AlienacaoDeBensMoveis|Alienação de Bens Móveis|7480|7480||
+2023|AlienacaoDeBensImoveis|Alienação de Bens Imóveis|7480|7480||
+2023|TransferenciasDeCapital|TRANSFERÊNCIAS DE CAPITAL|608902|608902|559247.71|1175754.29
+2023|TransferenciasDeCapitalDaUniaoEDeSuasEntidades|Transferências da União e de suas Entidades|376093|376093|500000|925714.29
+2023|TransferenciasDeCapitalDosEstadosEDoDistritoFederalEDeSuasEntidades|Transferências dos Estados e do Distrito Federal e de suas Entidades|232809|232809|59247.71|250040
+2023|ReceitasIntraOrcamentariasTotal|RECEITAS (INTRA-ORÇAMENTÁRIAS) (II)|3287000|3287000|329014.21|1147675.09
+2023|SubtotalDasReceitas|SUBTOTAL DAS RECEITAS (III) = (I + II)|88087995|88087995|17638946.66|75733687.14
+2023|TotalReceitas|TOTAL DAS RECEITAS (V) = (III + IV)|88087995|88087995|17638946.66|75733687.14
+2023|Deficit|DÉFICIT (VI)||||10537351.51
+2023|TotalReceitasComDeficit|TOTAL COM DÉFICIT (VII) = (V + VI)|88087995|88087995|17638946.66|86271038.65
+2023|ReceitasIntraOrcamentarias|RECEITAS (INTRA-ORÇAMENTÁRIAS) (II)|3287000|3287000|329014.21|1147675.09
+2023|ReceitasCorrentesIntra|RECEITAS CORRENTES|3287000|3287000|329014.21|1147675.09
+2023|ReceitaDeContribuicoesIntra|CONTRIBUIÇÕES|3287000|3287000|329014.21|1147675.09
+2023|ContribuicoesSociaisIntra|Contribuições Sociais|3287000|3287000|329014.21|1147675.09
+2024|ReceitasExcetoIntraOrcamentarias|RECEITAS (EXCETO INTRA-ORÇAMENTÁRIAS) (I)|91104118|91104118|20777890.11|103340303.78
+2024|ReceitasCorrentes|RECEITAS CORRENTES|90449062|90449062|20777890.11|103096124.14
+2024|ReceitaTributaria|IMPOSTOS, TAXAS E CONTRIBUIÇÕES DE MELHORIA|3458594|3458594|2152053.32|3663757.51
+2024|Impostos|Impostos|3444661|3444661|2150929.32|3658888.33
+2024|Taxas|Taxas|13933|13933|1124|4869.18
+2024|ReceitaDeContribuicoes|CONTRIBUIÇÕES|3413508|3413508|856494.15|4585121.45
+2024|ContribuicoesSociais|Contribuições Sociais|3234000|3234000|851165.1|4430384.41
+2024|ContribuicoesEconomicas|Contribuições Econômicas|179508|179508|5329.05|154737.04
+2024|ReceitaPatrimonial|RECEITA PATRIMONIAL|1034875|1034875|32233.71|205791.62
+2024|ReceitasImobiliarias|Exploração do Patrimônio Imobiliário do Estado|15707|15707||
+2024|ReceitasDeValoresMobiliarios|Valores Mobiliários|951334|951334|32233.71|205791.62
+2024|OutrasReceitasPatrimoniais|Demais Receitas Patrimoniais|67834|67834||
+2024|ReceitaDeServicos|RECEITA DE SERVIÇOS|28672|28672||
+2024|ServicosAdministrativosEComerciaisGerais|Serviços Administrativos e Comerciais Gerais|3235|3235||
+2024|ServicosEAtividadesReferentesASaude|Serviços e Atividades Referentes à Saúde|24267|24267||
+2024|OutrosServicos|Outros Serviços|1170|1170||
+2024|TransferenciasCorrentes|TRANSFERÊNCIAS CORRENTES|81507045|81507045|17737108.93|94640973.56
+2024|TransferenciasCorrentesDaUniaoEDeSuasEntidades|Transferências da União e de suas Entidades|48814306|48814306|11818462.64|62830417.19
+2024|TransferenciasCorrentesDosEstadosEDoDistritoFederalEDeSuasEntidades|Transferências dos Estados e do Distrito Federal e de suas Entidades|7561619|7561619|1756554.27|9004488.37
+2024|TransferenciasCorrentesDeOutrasInstituicoesPublicas|Transferências de Outras Instituições Públicas|25131120|25131120|4162092.02|22806068
+2024|OutrasReceitasCorrentes|OUTRAS RECEITAS CORRENTES|1006368|1006368||480
+2024|IndenizacoesERestituicoes|Indenizações, Restituições e Ressarcimentos|225247|225247||480
+2024|BensDireitosEValoresIncorporadosAoPatrimonioPublico|Bens, Direitos e Valores Incorporados ao Patrimônio Público|78535|78535||
+2024|ReceitasCorrentesDiversas|Demais Receitas Correntes|702586|702586||
+2024|ReceitasDeCapital|RECEITAS DE CAPITAL|655056|655056||244179.64
+2024|AlienacaoDeBens|ALIENAÇÃO DE BENS|15708|15708||
+2024|AlienacaoDeBensMoveis|Alienação de Bens Móveis|7854|7854||
+2024|AlienacaoDeBensImoveis|Alienação de Bens Imóveis|7854|7854||
+2024|TransferenciasDeCapital|TRANSFERÊNCIAS DE CAPITAL|639348|639348||244179.64
+2024|TransferenciasDeCapitalDaUniaoEDeSuasEntidades|Transferências da União e de suas Entidades|394897|394897||244179.64
+2024|TransferenciasDeCapitalDosEstadosEDoDistritoFederalEDeSuasEntidades|Transferências dos Estados e do Distrito Federal e de suas Entidades|244451|244451||
+2024|ReceitasIntraOrcamentariasTotal|RECEITAS (INTRA-ORÇAMENTÁRIAS) (II)|3936450|3936450|1392056.83|4536129.14
+2024|SubtotalDasReceitas|SUBTOTAL DAS RECEITAS (III) = (I + II)|95040568|95040568|22169946.94|107876432.92
+2024|TotalReceitas|TOTAL DAS RECEITAS (V) = (III + IV)|95040568|95040568|22169946.94|107876432.92
+2024|Deficit|DÉFICIT (VI)||||3502032.11
+2024|TotalReceitasComDeficit|TOTAL COM DÉFICIT (VII) = (V + VI)|95040568|95040568|22169946.94|111378465.03
+2024|ReceitasIntraOrcamentarias|RECEITAS (INTRA-ORÇAMENTÁRIAS) (II)|3936450|3936450|1392056.83|4536129.14
+2024|ReceitasCorrentesIntra|RECEITAS CORRENTES|3936450|3936450|1392056.83|4536129.14
+2024|ReceitaDeContribuicoesIntra|CONTRIBUIÇÕES|3451350|3451350|1392056.83|4536129.14
+2024|ContribuicoesSociaisIntra|Contribuições Sociais|3451350|3451350|1392056.83|4536129.14
+2024|ReceitaDeServicosIntra|RECEITA DE SERVIÇOS|485100|485100||
+2024|ServicosAdministrativosEComerciaisGeraisIntra|Serviços Administrativos e Comerciais Gerais|485100|485100||
+2025|ReceitasExcetoIntraOrcamentarias|RECEITAS (EXCETO INTRA-ORÇAMENTÁRIAS) (I)|118003245|118003245|24465901.37|118919547.69
+2025|ReceitasCorrentes|RECEITAS CORRENTES|117280939.4|117280939.4|24465901.37|116279585
+2025|ReceitaTributaria|IMPOSTOS, TAXAS E CONTRIBUIÇÕES DE MELHORIA|5033460.85|5033460.85|2974352.96|3885525.26
+2025|Impostos|Impostos|5015203.41|5015203.41|2967872.98|3845110.26
+2025|Taxas|Taxas|18257.44|18257.44|6479.98|40415
+2025|ReceitaDeContribuicoes|CONTRIBUIÇÕES|4117470.4|4117470.4|1080420.81|4934215.91
+2025|ContribuicoesSociais|Contribuições Sociais|3884110|3884110|1042312.09|4751010.85
+2025|ContribuicoesEconomicas|Contribuições Econômicas|233360.4|233360.4||
+2025|ContribuicaoDeIluminacaoPublica|Contribuição para o Custeio do Serviço de Iluminação Pública|||38108.72|183205.06
+2025|ReceitaPatrimonial|RECEITA PATRIMONIAL|446378.74|446378.74|161880.64|841330.77
+2025|ReceitasImobiliarias|Exploração do Patrimônio Imobiliário do Estado|20419.1|20419.1||
+2025|ReceitasDeValoresMobiliarios|Valores Mobiliários|337775.44|337775.44|161880.64|841330.77
+2025|OutrasReceitasPatrimoniais|Demais Receitas Patrimoniais|88184.2|88184.2||
+2025|ReceitaDeServicos|RECEITA DE SERVIÇOS|37273.69|37273.69||193501.31
+2025|ServicosAdministrativosEComerciaisGerais|Serviços Administrativos e Comerciais Gerais|4205.52|4205.52||
+2025|ServicosEAtividadesReferentesASaude|Serviços e Atividades Referentes à Saúde|31547.12|31547.12||
+2025|OutrosServicos|Outros Serviços|1521.05|1521.05||193501.31
+2025|TransferenciasCorrentes|TRANSFERÊNCIAS CORRENTES|106352632.22|106352632.22|20247682.55|106423447.34
+2025|TransferenciasCorrentesDaUniaoEDeSuasEntidades|Transferências da União e de suas Entidades|61978819.84|61978819.84|13521644.69|71689416.68
+2025|TransferenciasCorrentesDosEstadosEDoDistritoFederalEDeSuasEntidades|Transferências dos Estados e do Distrito Federal e de suas Entidades|10373812.38|10373812.38|2551260.65|11600701.06
+2025|TransferenciasCorrentesDeOutrasInstituicoesPublicas|Transferências de Outras Instituições Públicas|34000000|34000000|4174777.21|23133329.6
+2025|OutrasReceitasCorrentes|OUTRAS RECEITAS CORRENTES|1293723.5|1293723.5|1564.41|1564.41
+2025|IndenizacoesERestituicoes|Indenizações, Restituições e Ressarcimentos|279591.1|279591.1||
+2025|BensDireitosEValoresIncorporadosAoPatrimonioPublico|Bens, Direitos e Valores Incorporados ao Patrimônio Público|102095.5|102095.5||
+2025|ReceitasCorrentesDiversas|Demais Receitas Correntes|912036.9|912036.9|1564.41|1564.41
+2025|ReceitasDeCapital|RECEITAS DE CAPITAL|722305.6|722305.6||2639962.69
+2025|AlienacaoDeBens|ALIENAÇÃO DE BENS|20420.4|20420.4||
+2025|AlienacaoDeBensMoveis|Alienação de Bens Móveis|10210.2|10210.2||
+2025|AlienacaoDeBensImoveis|Alienação de Bens Imóveis|10210.2|10210.2||
+2025|TransferenciasDeCapital|TRANSFERÊNCIAS DE CAPITAL|701885.2|701885.2||2639962.69
+2025|TransferenciasDeCapitalDaUniaoEDeSuasEntidades|Transferências da União e de suas Entidades|545116.1|545116.1||2336970.19
+2025|TransferenciasDeCapitalDosEstadosEDoDistritoFederalEDeSuasEntidades|Transferências dos Estados e do Distrito Federal e de suas Entidades|156769.1|156769.1||302992.5
+2025|ReceitasIntraOrcamentariasTotal|RECEITAS (INTRA-ORÇAMENTÁRIAS) (II)|4996755|4996755|1349601.95|6233742.58
+2025|SubtotalDasReceitas|SUBTOTAL DAS RECEITAS (III) = (I + II)|123000000|123000000|25815503.32|125153290.27
+2025|TotalReceitas|TOTAL DAS RECEITAS (V) = (III + IV)|123000000|123000000|25815503.32|125153290.27
+2025|TotalReceitasComDeficit|TOTAL COM DÉFICIT (VII) = (V + VI)|123000000|123000000|25815503.32|125153290.27
+2025|ReceitasIntraOrcamentarias|RECEITAS (INTRA-ORÇAMENTÁRIAS) (II)|4996755|4996755|1349601.95|6233742.58
+2025|ReceitasCorrentesIntra|RECEITAS CORRENTES|4996755|4996755|1349601.95|6233742.58
+2025|ReceitaDeContribuicoesIntra|CONTRIBUIÇÕES|4996755|4996755|1349601.95|6233742.58
+2025|ContribuicoesSociaisIntra|Contribuições Sociais|4996755|4996755|1349601.95|6233742.58
