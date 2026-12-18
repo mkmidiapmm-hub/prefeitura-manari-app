@@ -30,7 +30,7 @@ test('ordem numérica dos contratos e licitações mantém os identificadores or
 test('todas as consultas usam a mesma versão do layout e CSV continua usando todos os campos',()=>{
  const paths=fs.readdirSync('www/transparencia/consultas',{withFileTypes:true}).filter(f=>f.isDirectory()).map(f=>'www/transparencia/consultas/'+f.name+'/index.html');
  paths.push('www/transparencia/publicacoes/index.html');
- for(const path of paths){const page=fs.readFileSync(path,'utf8');assert.match(page,/consulta\.css\?v=6/);assert.match(page,/consulta\.js\?v=7/);assert.match(page,/consultation-page/);}
+ for(const path of paths){const page=fs.readFileSync(path,'utf8');assert.match(page,/consulta\.css\?v=8/);assert.match(page,/consulta\.js\?v=8/);assert.match(page,/consultation-page/);}
  assert.match(fs.readFileSync('www/transparencia/consultas/consulta.js','utf8'),/filtered\.map\(r=>columns\.map\(c=>r\.cells\[c\.key\]\)\)/);
 });
 const {filtersFor,totals}=require('../www/transparencia/consultas/consulta.js');
@@ -89,4 +89,12 @@ test('ordem segue o demonstrativo dentro de cada exercício e esfera',()=>{
  const rows=rreo.filter(r=>r.exercicio>=2025).map(asRow).sort(()=>0.5-Math.random()).sort((a,b)=>recordOrder('despesas_por_funcao',a,b));
  assert.equal(rows[0].cells['data:linha_total'],'DESPESAS (EXCETO INTRA-ORÇAMENTÁRIAS) (I)');assert.equal(rows[0].year,'2026');
  assert.equal(rows[1].cells['data:funcao'],'Legislativa');
+});
+test('consultas grandes mostram 100 linhas por vez e montam detalhes só ao abrir',()=>{
+ const js=fs.readFileSync('www/transparencia/consultas/consulta.js','utf8');
+ assert.match(js,/const PAGE=100/);
+ assert.match(js,/fillDetail\(cell,r\)/);
+ assert.match(js,/id='consult-more'/);
+ assert.match(js,/Prefer='count=exact'/);
+ assert.match(fs.readFileSync('www/transparencia/consultas/consulta.css','utf8'),/\.consult-more\)/);
 });

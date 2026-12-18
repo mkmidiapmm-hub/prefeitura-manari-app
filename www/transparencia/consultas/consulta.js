@@ -128,11 +128,19 @@
    badge.textContent=v;node.append(badge);
   }else node.textContent=showValue(col.key,v);
  }
- function render(){
-  const query=norm(byId('query').value);
-  filtered=records.filter(r=>(!byId('year').value||r.year===byId('year').value)&&(!byId('month').value||r.date.slice(5,7)===byId('month').value)&&extra.every(x=>!x.select.value||norm(r.cells[x.key])===norm(x.select.value))&&columns.some(c=>norm(r.cells[c.key]).includes(query))).sort((a,b)=>recordOrder(chosen,a,b));
-  body.replaceChildren();
-  filtered.forEach((r,index)=>{
+ const PAGE=100;let shown=0,renderTimer=0,lazy=[];
+ // Monta os detalhes só quando o cidadão abre a linha: módulos grandes (despesas) têm milhares de registros.
+ function fillDetail(cell,r){
+   const fields=doc.createElement('dl');fields.className='consult-fields';
+   for(const col of columns){
+    if(!hasValue(r.cells[col.key])||(col.key==='summary'&&duplicateSummary(r.cells,columns)))continue;
+    const pair=doc.createElement('div');pair.className='consult-field';
+    if(col.type==='textarea'||col.key==='summary'||col.link)pair.classList.add('consult-field-wide');
+    const dt=doc.createElement('dt');dt.textContent=col.label;const dd=doc.createElement('dd');putValue(dd,col,r.cells[col.key]);pair.append(dt,dd);fields.append(pair);
+   }
+   cell.append(fields);
+ }
+ function addRow(r,index){
    const tr=body.insertRow();tr.className='consult-record';
    for(const group of groups){
     const td=tr.insertCell();td.dataset.label=group.label;
@@ -150,20 +158,24 @@
    }
    const actions=tr.insertCell();actions.className='consult-row-actions';actions.dataset.label='Documentos e detalhes';
    const detail=body.insertRow();detail.className='consult-detail';detail.id='consulta-detalhe-'+index;detail.hidden=true;
-   const cell=detail.insertCell();cell.colSpan=groups.length+1;
-   const fields=doc.createElement('dl');fields.className='consult-fields';
-   for(const col of columns){
-    if(!hasValue(r.cells[col.key])||(col.key==='summary'&&duplicateSummary(r.cells,columns)))continue;
-    const pair=doc.createElement('div');pair.className='consult-field';
-    if(col.type==='textarea'||col.key==='summary'||col.link)pair.classList.add('consult-field-wide');
-    const dt=doc.createElement('dt');dt.textContent=col.label;const dd=doc.createElement('dd');putValue(dd,col,r.cells[col.key]);pair.append(dt,dd);fields.append(pair);
-   }
-   cell.append(fields);
+   const cell=detail.insertCell();cell.colSpan=groups.length+1;lazy.push([cell,r]);
    const button=doc.createElement('button');button.type='button';button.className='consult-details-button';const closedLabel=chosen==='contratos'&&hasValue(r.cells['data:amendments'])?'Detalhes e aditivos':'Ver detalhes';button.textContent=closedLabel;button.setAttribute('aria-expanded','false');button.setAttribute('aria-controls',detail.id);
-   button.onclick=()=>{detail.hidden=!detail.hidden;button.setAttribute('aria-expanded',String(!detail.hidden));button.textContent=detail.hidden?closedLabel:'Fechar detalhes';};
+   button.onclick=()=>{if(!cell.childNodes.length)fillDetail(cell,r);detail.hidden=!detail.hidden;button.setAttribute('aria-expanded',String(!detail.hidden));button.textContent=detail.hidden?closedLabel:'Fechar detalhes';};
    actions.append(button);
    for(const col of columns.filter(c=>c.link&&hasValue(r.cells[c.key]))){const href=safeLink(r.cells[col.key]);if(href)actions.append(linkTo(href,col.key==='source'?'Fonte oficial':'Documento'));}
-  });
+ }
+ function showMore(limit){
+  const end=Math.min(filtered.length,limit);for(let i=shown;i<end;i++)addRow(filtered[i],i);shown=end;
+  let more=byId('consult-more');
+  if(shown<filtered.length){
+   if(!more){more=doc.createElement('button');more.type='button';more.id='consult-more';more.className='consult-more';more.onclick=()=>showMore(shown+PAGE);head.closest('table').parentElement.after(more);}
+   more.hidden=false;more.textContent='Mostrar mais '+Math.min(PAGE,filtered.length-shown)+' (exibindo '+shown+' de '+filtered.length+')';
+  }else if(more)more.hidden=true;
+ }
+ function render(){
+  const query=norm(byId('query').value);
+  filtered=records.filter(r=>(!byId('year').value||r.year===byId('year').value)&&(!byId('month').value||r.date.slice(5,7)===byId('month').value)&&extra.every(x=>!x.select.value||norm(r.cells[x.key])===norm(x.select.value))&&columns.some(c=>norm(r.cells[c.key]).includes(query))).sort((a,b)=>recordOrder(chosen,a,b));
+  body.replaceChildren();shown=0;lazy=[];showMore(PAGE);
   const msg=records.length?filtered.length+' registro(s) encontrado(s).':warnings.length?'Não foi possível confirmar todos os dados da consulta.':'Aguardando publicação dos dados oficiais pelo setor responsável. A ausência de registros não comprova inexistência.';
   byId('status').textContent=msg+(warnings.length?' '+warnings.join(' '):'');
   byId('csv').disabled=byId('pdf').disabled=!filtered.length;
@@ -174,7 +186,8 @@
   const url=URL.createObjectURL(new Blob(['\ufeff',rows.map(r=>r.map(csvCell).join(';')).join('\r\n')],{type:'text/csv;charset=utf-8'}));
   const a=doc.createElement('a');a.href=url;a.download=(generic?chosen:slug)+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
  };
- byId('pdf').onclick=()=>root.print();
+ // A impressão inclui até 1.000 registros filtrados; para mais, o CSV traz todos.
+ byId('pdf').onclick=()=>{if(shown<filtered.length&&filtered.length<=1000)showMore(filtered.length);for(const [cell,r] of lazy)if(!cell.childNodes.length)fillDetail(cell,r);root.print();};
  function showTotals(){
   let box=byId('consult-totals');const t=totals(chosen,filtered);
   if(!t){if(box)box.hidden=true;return;}
@@ -255,7 +268,7 @@
    doc.querySelector('form').append(wrap);extra.push({key,select});
   }
   const clear=doc.createElement('button');clear.type='button';clear.className='consult-clear';clear.textContent='Limpar filtros';clear.onclick=()=>{doc.querySelector('form').reset();render();};doc.querySelector('form').append(clear);
-  doc.querySelector('form').oninput=render;doc.querySelector('form').onsubmit=e=>{e.preventDefault();render();};render();
+  doc.querySelector('form').oninput=()=>{clearTimeout(renderTimer);renderTimer=setTimeout(render,250);};doc.querySelector('form').onsubmit=e=>{e.preventDefault();render();};render();
  }
  if(!generic||chosen)load().catch(()=>{byId('status').textContent='Falha ao carregar os dados. Atualize a página para tentar novamente.';});
 })(typeof window!=='undefined'?window:globalThis);
