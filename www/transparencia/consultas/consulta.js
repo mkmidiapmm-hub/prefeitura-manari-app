@@ -184,11 +184,14 @@
   box.textContent='Totais dos registros filtrados'+(t.basis?' ('+t.basis+')':'')+': '+(t.items.length?t.items.map(([l,v])=>l+' '+money(v)).join(' · '):'sem valores informados')+(t.percent!=null?' ('+t.percent.toLocaleString('pt-BR')+'% da previsão)':'')+'.';
  }
  function loadRuntime(){if(root.MANARI_PUBLIC_CONFIG)return Promise.resolve();return new Promise((resolve,reject)=>{const s=doc.createElement('script');s.src=new URL('portal-runtime.js',scriptBase).href;s.onload=resolve;s.onerror=reject;doc.head.append(s);});}
- async function getRows(table,params){
+ async function getRows(table,params,withTotal){
   const cfg=root.MANARI_PUBLIC_CONFIG;if(!cfg?.supabaseUrl||!cfg?.supabaseAnonKey)throw Error('Configuração pública indisponível');
   const url=new URL(cfg.supabaseUrl+'/rest/v1/'+table);for(const [k,v]of Object.entries(params))url.searchParams.set(k,v);
-  const r=await fetch(url,{headers:{apikey:cfg.supabaseAnonKey},cache:'no-store'});if(!r.ok)throw Error('Falha na consulta');
-  const data=await r.json();if(!Array.isArray(data))throw Error('Resposta inválida');return data;
+  const headers={apikey:cfg.supabaseAnonKey};if(withTotal)headers.Prefer='count=exact';
+  const r=await fetch(url,{headers,cache:'no-store'});if(!r.ok)throw Error('Falha na consulta');
+  const data=await r.json();if(!Array.isArray(data))throw Error('Resposta inválida');
+  if(!withTotal)return data;
+  const total=Number(String(r.headers.get('content-range')||'').split('/')[1]);return {rows:data,total:Number.isFinite(total)?total:NaN};
  }
  async function loadPublished(){
   if(!chosen)throw Error('Consulta sem módulo vinculado');
@@ -202,10 +205,21 @@
    for(const [key,label] of related){const a=doc.createElement('a');a.href='/transparencia/publicacoes/?modulo='+key;a.textContent=label;if(key===chosen)a.setAttribute('aria-current','page');nav.append(a);}
    byId('module-description').after(nav);
   }
-  const list=[];
-  for(let offset=0;;offset+=1000){
-   const part=await getRows('portal_records',{select:'id,title,summary,data,file_url,source_url,published_at,updated_at',module:'eq.'+chosen,status:'eq.published',order:'published_at.desc,id.asc',limit:'1000',offset:String(offset)});
-   list.push(...part);if(part.length<1000)break;if(offset>=49000)throw Error('Limite de consulta excedido');
+  // Primeira página informa o total; as demais são pedidas em paralelo (módulos grandes, como despesas, têm milhares de registros).
+  const page=offset=>({select:'id,title,summary,data,file_url,source_url,published_at,updated_at',module:'eq.'+chosen,status:'eq.published',order:'published_at.desc,id.asc',limit:'1000',offset:String(offset)});
+  const first=await getRows('portal_records',page(0),true);
+  const list=[...first.rows];
+  if(first.rows.length===1000){
+   const total=Number.isFinite(first.total)?first.total:null;
+   if(total!==null){
+    if(total>50000)throw Error('Limite de consulta excedido');
+    const offsets=[];for(let o=1000;o<total;o+=1000)offsets.push(o);
+    const parts=new Array(offsets.length);let next=0;
+    await Promise.all(Array.from({length:Math.min(4,offsets.length)},async()=>{while(next<offsets.length){const i=next++;parts[i]=await getRows('portal_records',page(offsets[i]));}}));
+    for(const part of parts)list.push(...part);
+   }else{
+    for(let offset=1000;;offset+=1000){const part=await getRows('portal_records',page(offset));list.push(...part);if(part.length<1000)break;if(offset>=49000)throw Error('Limite de consulta excedido');}
+   }
   }
   const rows=slug==='emendas-pix'?list.filter(isPix):list;
   const cols=[{key:'title',label:'Título'},{key:'summary',label:'Resumo'},...schema.fields.map(f=>({key:'data:'+f.key,label:f.label,type:f.type})),...(schema.allows_statement?statementFields.map(([k,label])=>({key:'data:'+k,label})):[]),{key:'published',label:'Publicado em'},{key:'updated',label:'Atualizado em'},{key:'file',label:'Documento',link:true},{key:'source',label:'Fonte oficial',link:true}];
