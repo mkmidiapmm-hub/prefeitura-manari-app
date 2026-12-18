@@ -44,6 +44,7 @@ Leia este arquivo antes de começar e atualize o quadro ao começar e ao termina
 ### Contas de setor (18/12/2026)
 
 - **Licitações:** convite criado pelo Claude, com a sessão de administrador do Jonathas, para Everson Henrique Vieira Lacerda (operador indicado pelo Jonathas). Perfil gestor do setor, com os módulos do setor `licitacoes` (fornecedores, dispensas, licitações, contratos, atas, fiscais, sancionados e plano de contratações). Vence em 25/12/2026. **Não criar outro convite para o mesmo e-mail:** isso invalida o anterior. O link fica com o Jonathas.
+- **Redefinir senha (18/12, 10h45):** o Claude incluiu "Esqueci minha senha" no login e no convite (`www/portal-auth.js`). O botão envia o e-mail de recuperação com retorno para a própria página do portal, preservando o convite, e a volta abre a tela "Criar nova senha". Depende de duas configurações do Supabase, a cargo do ChatGPT: `https://www.manari.pe.gov.br/**` na lista de URLs de retorno do Auth e envio de e-mail funcionando (SMTP). O Everson já tinha conta desde 09/09/2026 e não lembra a senha.
 - Convites ainda não aceitos (vencem em 22/12): Júnior Anthony (Convênios), Luis França (Finanças) e Wilza (Ouvidoria). Os de Vania (Assistência e Saúde) venceram em outubro.
 
 ### Cuidado para não duplicar
