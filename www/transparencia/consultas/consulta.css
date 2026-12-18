@@ -15,6 +15,7 @@ body.manari-emerald.consultation-page{background:#f7f5ed!important;color:#173d32
 .consultation-page .actions button{border:1px solid #116046;border-radius:8px;padding:9px 15px;min-height:40px;background:#116046;color:#fff;font-weight:700}
 .consultation-page .actions button:disabled{opacity:.5;cursor:not-allowed}
 .consultation-page #status{font-weight:650;margin:16px 0 8px}
+.consultation-page .consult-totals{margin:4px 0 8px;padding:10px 14px;border-left:4px solid #116046;background:#f2f8f4;border-radius:6px;font-weight:600}
 .consultation-page .scroll{width:100%;overflow:visible;border:1px solid #d6dfd5;border-radius:12px;background:#fff;box-shadow:0 4px 20px #082f2710}
 .consultation-page table{border-collapse:separate;border-spacing:0;table-layout:fixed;width:100%;color:#173d32;font-size:.89rem;line-height:1.5}
 .consultation-page th,.consultation-page td{overflow-wrap:anywhere;text-align:left;padding:13px 11px;vertical-align:top;border-bottom:1px solid #e2e7df}

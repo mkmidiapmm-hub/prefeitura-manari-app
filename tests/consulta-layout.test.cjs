@@ -30,6 +30,27 @@ test('ordem numérica dos contratos e licitações mantém os identificadores or
 test('todas as consultas usam a mesma versão do layout e CSV continua usando todos os campos',()=>{
  const paths=fs.readdirSync('www/transparencia/consultas',{withFileTypes:true}).filter(f=>f.isDirectory()).map(f=>'www/transparencia/consultas/'+f.name+'/index.html');
  paths.push('www/transparencia/publicacoes/index.html');
- for(const path of paths){const page=fs.readFileSync(path,'utf8');assert.match(page,/consulta\.css\?v=3/);assert.match(page,/consulta\.js\?v=3/);assert.match(page,/consultation-page/);}
+ for(const path of paths){const page=fs.readFileSync(path,'utf8');assert.match(page,/consulta\.css\?v=4/);assert.match(page,/consulta\.js\?v=4/);assert.match(page,/consultation-page/);}
  assert.match(fs.readFileSync('www/transparencia/consultas/consulta.js','utf8'),/filtered\.map\(r=>columns\.map\(c=>r\.cells\[c\.key\]\)\)/);
+});
+const {filtersFor,totals}=require('../www/transparencia/consultas/consulta.js');
+test('receitas e despesas têm colunas e filtros de classificação próprios',()=>{
+ const rec=presentationGroups('receitas',cols('receitas')).flatMap(g=>g.cols.map(c=>c.key));
+ for(const f of ['data:category','data:origin','data:species','data:forecast','data:amount','data:exercise'])assert.ok(rec.includes(f),f);
+ const desp=presentationGroups('despesas',cols('despesas')).flatMap(g=>g.cols.map(c=>c.key));
+ for(const f of ['data:function','data:subfunction','data:stage','data:amount','data:economic_category','data:funding_source','data:unit','data:supplier'])assert.ok(desp.includes(f),f);
+ assert.deepEqual(filtersFor('receitas').slice(0,3).map(f=>f[0]),['data:category','data:origin','data:species']);
+ for(const k of ['data:stage','data:function','data:subfunction','data:economic_category','data:funding_source','data:supplier','data:unit'])assert.ok(filtersFor('despesas').some(f=>f[0]===k),k);
+ assert.equal(new Set(filtersFor('despesas').map(f=>f[0])).size,filtersFor('despesas').length);
+ assert.deepEqual(filtersFor('licitacoes').map(f=>f[0]),['data:status_detail','data:modality','data:contractor','data:supplier','data:type','data:unit']);
+});
+test('totais somam só registros comparáveis e não misturam exercícios',()=>{
+ const r=(year,ref,f,a)=>({year,cells:{'data:reference_date':ref,'data:forecast':f,'data:amount':a}});
+ assert.deepEqual(totals('receitas',[r('2026','2026-10-31',100,80.5),r('2026','2026-10-31',50,19.5)]),{items:[['Previsão atualizada',150],['Arrecadado',100]],percent:66.7});
+ assert.match(totals('receitas',[r('2025','2025-12-31',1,1),r('2026','2026-10-31',1,1)]).note,/ano/);
+ assert.match(totals('receitas',[r('2026','2026-08-31',1,1),r('2026','2026-10-31',1,1)]).note,/mês/);
+ const d=(stage,amount)=>({year:'2026',cells:{'data:stage':stage,'data:amount':amount}});
+ assert.deepEqual(totals('despesas',[d('Empenhada',10),d('Liquidada',7),d('Paga',5),d('Paga',1.25)]).items,[['Empenhada',10],['Liquidada',7],['Paga',6.25]]);
+ assert.equal(totals('licitacoes',[d('Paga',1)]),null);
+ assert.equal(totals('receitas',[]),null);
 });

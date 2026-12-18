@@ -22,7 +22,32 @@
   fiscais_contratos:[['Contrato','data:contract_number','title'],['Fiscal','data:name'],['Designação','data:appointment'],['Período','data:start_date','data:end_date']],
   sancionados:[['Fornecedor','data:supplier','title','data:document'],['Sanção','data:penalty'],['Fundamento','data:legal_basis'],['Período','data:start_date','data:end_date']],
   plano_contratacoes:[['Plano','title','data:exercise'],['Descrição','data:description'],['Aprovação','data:approval_date']],
-  ordem_pagamentos:[['Ordem','data:sequence','data:date','data:exercise'],['Favorecido','data:supplier'],['Contrato','data:contract_number'],['Valor','data:amount'],['Fonte','data:source']]
+  ordem_pagamentos:[['Ordem','data:sequence','data:date','data:exercise'],['Favorecido','data:supplier'],['Contrato','data:contract_number'],['Valor','data:amount'],['Fonte','data:source']],
+  receitas:[['Receita','title','data:category','data:origin','data:species'],['Período','data:exercise','data:month','data:reference_date'],['Previsão atualizada','data:forecast'],['Arrecadado','data:amount']],
+  despesas:[['Despesa','title','data:function','data:subfunction','data:program'],['Unidade','data:unit'],['Favorecido','data:supplier','data:document'],['Fase e valor','data:stage','data:amount'],['Classificação','data:economic_category','data:funding_source'],['Período','data:exercise','data:reference_date']]
+ }
+ // Filtros próprios de cada módulo, além dos gerais (ano, mês e pesquisa).
+ const moduleFilters={
+  receitas:[['data:category','Categoria econômica'],['data:origin','Origem'],['data:species','Espécie']],
+  despesas:[['data:stage','Fase'],['data:function','Função'],['data:subfunction','Subfunção'],['data:economic_category','Categoria econômica'],['data:funding_source','Fonte de recursos']]
+ };
+ const commonFilters=[['data:status_detail','Situação'],['data:modality','Modalidade'],['data:contractor','Empresa'],['data:supplier','Fornecedor'],['data:type','Tipo'],['data:unit','Unidade']];
+ function filtersFor(module){const seen=new Set();return [...(moduleFilters[module]||[]),...commonFilters].filter(([key])=>!seen.has(key)&&seen.add(key));}
+ const procurement=['licitacoes','contratos','dispensas_inexigibilidades','atas_srp','plano_contratacoes','fiscais_contratos','sancionados','ordem_pagamentos'];
+ const money=v=>Number(v).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+ // Soma só registros comparáveis: um único exercício e, nas receitas (valores acumulados), uma única data de referência.
+ function totals(module,rows){
+  if(!['receitas','despesas'].includes(module)||!rows.length)return null;
+  if(new Set(rows.map(r=>r.year)).size>1)return {note:'Selecione um ano para ver os totais.'};
+  const num=(r,k)=>{const v=Number(r.cells['data:'+k]);return Number.isFinite(v)?v:0;};
+  const sum=(list,k)=>Math.round(list.reduce((t,r)=>t+num(r,k),0)*100)/100;
+  if(module==='receitas'){
+   if(new Set(rows.map(r=>String(r.cells['data:reference_date']||''))).size>1)return {note:'Os valores são acumulados: selecione um mês para ver os totais.'};
+   const forecast=sum(rows,'forecast'),amount=sum(rows,'amount');
+   return {items:[['Previsão atualizada',forecast],['Arrecadado',amount]],percent:forecast?Math.round(amount/forecast*1000)/10:null};
+  }
+  const stages=[['Empenhada',/empenh/],['Liquidada',/liquid/],['Paga',/pag/]];
+  return {items:stages.map(([label,re])=>[label,sum(rows.filter(r=>re.test(norm(r.cells['data:stage']))),'amount')]).filter(([,v])=>v)};
  };
  const hasValue=v=>v!==null&&v!==undefined&&String(v).trim()!=='';
  function presentationGroups(module,cols){
@@ -45,7 +70,7 @@
   return b.year.localeCompare(a.year,'pt-BR',{numeric:true})||(x&&y?Number(x)-Number(y):x?-1:y?1:0)||String(a.cells[key]||'').localeCompare(String(b.cells[key]||''),'pt-BR',{numeric:true});
  }
  const duplicateSummary=(cells,all)=>hasValue(cells.summary)&&all.some(c=>c.key.startsWith('data:')&&hasValue(cells[c.key])&&norm(cells[c.key])===norm(cells.summary));
- const api={routes,isPix,csvCell,presentationGroups,dateKey,yearKey,recordOrder,duplicateSummary};
+ const api={routes,isPix,csvCell,presentationGroups,dateKey,yearKey,recordOrder,duplicateSummary,filtersFor,totals};
  if(typeof module!=='undefined'&&module.exports){module.exports=api;return;}
  const doc=root.document,byId=id=>doc.getElementById(id);
  const slug=location.pathname.replace(/\/index\.html$/,'/').split('/').filter(Boolean).pop();
@@ -123,6 +148,7 @@
   const msg=records.length?filtered.length+' registro(s) encontrado(s).':warnings.length?'Não foi possível confirmar todos os dados da consulta.':'Aguardando publicação dos dados oficiais pelo setor responsável. A ausência de registros não comprova inexistência.';
   byId('status').textContent=msg+(warnings.length?' '+warnings.join(' '):'');
   byId('csv').disabled=byId('pdf').disabled=!filtered.length;
+  showTotals();
  }
  byId('csv').onclick=()=>{
   const rows=[columns.map(c=>c.label),...filtered.map(r=>columns.map(c=>r.cells[c.key]))];
@@ -130,6 +156,14 @@
   const a=doc.createElement('a');a.href=url;a.download=(generic?chosen:slug)+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
  };
  byId('pdf').onclick=()=>root.print();
+ function showTotals(){
+  let box=byId('consult-totals');const t=totals(chosen,filtered);
+  if(!t){if(box)box.hidden=true;return;}
+  if(!box){box=doc.createElement('p');box.id='consult-totals';box.className='consult-totals';box.setAttribute('aria-live','polite');byId('status').after(box);}
+  box.hidden=false;
+  if(t.note){box.textContent=t.note;return;}
+  box.textContent='Totais dos registros filtrados: '+(t.items.length?t.items.map(([l,v])=>l+' '+money(v)).join(' · '):'sem valores informados')+(t.percent!=null?' ('+t.percent.toLocaleString('pt-BR')+'% da previsão)':'')+'.';
+ }
  function loadRuntime(){if(root.MANARI_PUBLIC_CONFIG)return Promise.resolve();return new Promise((resolve,reject)=>{const s=doc.createElement('script');s.src=new URL('portal-runtime.js',scriptBase).href;s.onload=resolve;s.onerror=reject;doc.head.append(s);});}
  async function getRows(table,params){
   const cfg=root.MANARI_PUBLIC_CONFIG;if(!cfg?.supabaseUrl||!cfg?.supabaseAnonKey)throw Error('Configuração pública indisponível');
@@ -143,7 +177,7 @@
   const schemas=await getRows('portal_module_schemas',{select:'module,title,description,fields,allows_statement',module:'eq.'+chosen,active:'eq.true',limit:'1'});
   const schema=schemas[0];if(!schema||!Array.isArray(schema.fields))throw Error('Módulo indisponível');
   if(generic){doc.querySelector('h1').textContent=schema.title;doc.title=schema.title+' | Portal da Transparência de Manari';byId('module-description').textContent=schema.description||'';}
-  if(generic&&Object.hasOwn(layouts,chosen)){
+  if(generic&&procurement.includes(chosen)){
    const nav=doc.createElement('nav');nav.className='consult-related';nav.setAttribute('aria-label','Licitações e contratos');
    const related=[['licitacoes','Licitações'],['contratos','Contratos'],['dispensas_inexigibilidades','Dispensas e inexigibilidades'],['atas_srp','Atas'],['plano_contratacoes','Plano anual'],['fiscais_contratos','Fiscais'],['sancionados','Sanções'],['ordem_pagamentos','Ordem de pagamentos']];
    for(const [key,label] of related){const a=doc.createElement('a');a.href='/transparencia/publicacoes/?modulo='+key;a.textContent=label;if(key===chosen)a.setAttribute('aria-current','page');nav.append(a);}
@@ -181,7 +215,7 @@
   byId('updated').textContent='Última atualização dos registros desta consulta: '+(latest?latest.slice(0,10):'não confirmada');
   for(const y of [...new Set(records.map(r=>r.year).filter(y=>/^\d{4}$/.test(y)))].sort().reverse())byId('year').add(new Option(y,y));
   for(let m=1;m<=12;m++){const month=String(m).padStart(2,'0');byId('month').add(new Option(month,month));}
-  for(const [key,label] of [['data:status_detail','Situação'],['data:modality','Modalidade'],['data:contractor','Empresa'],['data:supplier','Fornecedor'],['data:type','Tipo'],['data:unit','Unidade']]){
+  for(const [key,label] of filtersFor(chosen)){
    if(!columns.some(c=>c.key===key))continue;
    const values=[...new Map(records.map(r=>String(r.cells[key]??'').trim()).filter(Boolean).map(v=>[norm(v),v])).values()].sort((a,b)=>a.localeCompare(b,'pt-BR',{numeric:true}));if(values.length<2)continue;
    const wrap=doc.createElement('label'),select=doc.createElement('select');wrap.append(label+' ',select);select.add(new Option('Todos',''));for(const v of values)select.add(new Option(v,v));
