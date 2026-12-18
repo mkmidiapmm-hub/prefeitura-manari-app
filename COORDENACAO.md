@@ -33,7 +33,7 @@ Leia este arquivo antes de começar e atualize o quadro ao começar e ao termina
 | Layout das consultas públicas | livre | Publicado pelo ChatGPT às 11h26 (`63b182d`) |
 | Licitações | livre | 253 publicadas, 29 rascunhos (13 criados às 10h10: origem não confirmada, não publicar) |
 | Contratos | livre | 122 publicados, 15 rascunhos (14 criados às 10h10: origem não confirmada, não publicar) |
-| Dispensas e inexigibilidades | Claude | 185 publicadas em 17/12 com autorização do Jonathas. 30 rascunhos retidos por falta de dados, valor zero, possível CPF ou possível duplicidade: conferir um a um, não usar "Publicar rascunhos completos" |
+| Dispensas e inexigibilidades | Claude | 185 publicadas em 17/12 com autorização do Jonathas. Os 30 rascunhos foram conferidos um a um em 18/12 (ver "Rascunhos de dispensas" abaixo). Nada foi alterado: aguarda o Jonathas |
 | Critérios essenciais do PNTP | Claude | Conferidos em 17/12. RGF completo de 2022 ao 2º quadrimestre de 2026. RREO completo até o 5º bimestre de 2026 (obtido no Siconfi em 17/12, versão sem o bloco de assinaturas). As consultas de despesa abrem em dezembro sem lançamentos: aviso incluído no guia e na janela |
 | PPA, LDO, LOA, RGF, RREO, prestações de contas, leis, portarias, planos da Saúde | livre | 182 publicados, com link para a origem; faltam os PDFs no nosso armazenamento |
 | Receitas e despesas com filtros (`www/transparencia/consultas/consulta.js`) | livre | **Concluído em 18/12/2026, 10h20.** Publicados pelo Claude, com autorização do Jonathas: 65 receitas de 2023–2025 (módulo `receitas`, agora 86 publicadas) e 298 registros de `despesas_por_funcao` (RREO Anexo 2, 2023–2026). Conferido como visitante: receitas 2025 = previsão R$ 123.000.000,00 / arrecadado R$ 125.153.290,27; despesas 2026 (exceto intra, até out.) = empenhado R$ 131.316.105,43 / liquidado R$ 114.978.864,09, iguais ao RREO. Links no portal (card Despesas) e no Guia do Auditor (critérios 4.1 e 4.2). Arquivos e controles em `database/imports/2026-12-18-siconfi-rreo/`. Pendente: despesas individualizadas (empenhos, liquidações, pagamentos), que dependem da Contabilidade; ao sair o RREO do 6º bimestre de 2026, atualizar os 21 registros de receitas 2026 e os 79 de despesas 2026, sem criar novos |
@@ -76,6 +76,18 @@ Fonte: plataforma da Rarotec, com o link em `source_url`.
 - **`receitas` (21):** receita de 2026 por espécie, prevista e arrecadada até outubro, do RREO do 5º bimestre (Siconfi, Anexo 1). Soma conferida com o total do RREO. Quando sair o 6º bimestre, atualizar estes mesmos 21 registros, sem criar novos.
 - **`obras_publicas`:** tentar a API do ObrasGov (api.obrasgov.gestao.gov.br), fora do ar em 17/12 às 23h.
 - **`plano_contratacoes`:** o PNCP informa que não há PCA cadastrado para 2025 nem 2026. Depende do setor de Licitações.
+
+### Rascunhos de dispensas (conferidos em 18/12/2026, 10h40)
+
+Conferidos contra as 197 dispensas publicadas, a validação da gestão e as fontes do TCE-PE e do PNCP. Nada foi publicado nem arquivado.
+
+- **Prontos para publicar (8):** Dispensa 12/2025 (Pepaulo, R$ 48.820,00), Dispensa 17/2025 (E & M, R$ 120.600,27, o registro com fundamento legal), Dispensa 8/2024 (E & M, R$ 72.000,02), Dispensa 4/2024 (laboratório, R$ 58.801,27), Dispensas 10/2020 e 25/2020 (Flavio das Neves, R$ 166.800,00 cada: processos 34/2020 e 55/2020, dois contratos emergenciais com o mesmo objeto) e Inexigibilidades 7/2019 e 6/2019 (Elayne Tyne, R$ 25.000,00 cada: São João em Umbuzeiro Doce e Dia das Mães, eventos diferentes).
+- **CPF no nome do fornecedor (1):** Inexigibilidade 4/2019. O contratado aparece como "VALKYRIA BEZERRA SANTOS" seguido do CPF. Retirar o número antes de publicar.
+- **Cópia de dispensa já publicada (4):** Dispensas por valor 28, 29, 35 e 39/2025 (mesmo número, processo, fornecedor e valor). Arquivar, não publicar.
+- **Repetido entre os rascunhos (1):** a segunda Dispensa 17/2025, sem fundamento legal. Arquivar.
+- **Mesmo show em duas unidades do TCE-PE (4):** Inexigibilidade 5/2023 (Pablo, R$ 160.000,00) e 4/2023 (Desejo de Menina, R$ 120.000,00) aparecem duas vezes cada, nas unidades 764 e 1359 do LICON. Na 4/2023 o contratado diverge (Yalê Entretenimento × Yara Tche e Alessandro Eventos). Licitações deve dizer qual registro vale.
+- **Número já usado por outra dispensa (1):** Dispensa 27/2025 (caminhões-pipa, M & F, R$ 113.538,80, processo 16/2025). Já há uma Dispensa 27/2025 publicada (Charles Cristiane, R$ 49.790,00, processo 51/2025). Confirmar com Licitações.
+- **Sem contratado, valor ou fundamento (11):** Inexigibilidades 1 e 2/2025, 1, 3, 6, 7, 8 e 9/2024, 1/2021 e 6/2020 (valor zero e sem contratado; a 6/2020 também sem fonte) e Inexigibilidade 1/2022 (Bradesco, R$ 99.999,96, sem fundamento legal). Dependem de Licitações.
 
 ### Leis do Controle Interno (situação em 17/12/2026, 14h05)
 
