@@ -15,7 +15,7 @@ test('Central de Gestão tem build independente do portal público e mantém o m
  assert.match(cms,/sectorGroups/);
  const auth=fs.readFileSync(path.join(out,'portal-auth.js'),'utf8');
  assert.match(auth,/await window\.ManariSectorCMS\.open\(\)/);
- assert.match(auth,/admin_create_portal_invite/);
+ assert.match(auth,/admin_grant_portal_access/);
  assert.match(auth,/data-review-requests/);
  assert.match(auth,/if\(!await acceptInviteIfPresent\(\)\)open\(\)/);
  const cfg={window:{}};vm.createContext(cfg);
