@@ -40,6 +40,8 @@
  const moneyText=new Set(['data:inscritas_rp_nao_processados']);
  const commonFilters=[['data:status_detail','Situação'],['data:modality','Modalidade'],['data:contractor','Empresa'],['data:supplier','Fornecedor'],['data:type','Tipo'],['data:unit','Unidade']];
  function filtersFor(module){const seen=new Set();return [...(moduleFilters[module]||[]),...commonFilters].filter(([key])=>!seen.has(key)&&seen.add(key));}
+ // Módulos com milhares de registros por ano carregam um exercício de cada vez (parâmetro ?ano=).
+ const byYear=['despesas'];
  const procurement=['licitacoes','contratos','dispensas_inexigibilidades','atas_srp','plano_contratacoes','fiscais_contratos','sancionados','ordem_pagamentos'];
  const money=v=>Number(v).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
  // Soma só registros comparáveis: um único exercício e, nas receitas (valores acumulados), uma única data de referência.
@@ -219,7 +221,14 @@
    byId('module-description').after(nav);
   }
   // Primeira página informa o total; as demais são pedidas em paralelo (módulos grandes, como despesas, têm milhares de registros).
-  const page=offset=>({select:'id,title,summary,data,file_url,source_url,published_at,updated_at',module:'eq.'+chosen,status:'eq.published',order:'published_at.desc,id.asc',limit:'1000',offset:String(offset)});
+  let years=null,year=null;
+  if(byYear.includes(chosen)){
+   const now=new Date().getFullYear(),list=[];for(let y=now;y>=2013;y--)list.push(y);
+   const counts=await Promise.all(list.map(y=>getRows('portal_records',{select:'id',module:'eq.'+chosen,status:'eq.published','data->>exercise':'eq.'+y,limit:'1'}).then(r=>r.length?y:null,()=>null)));
+   years=counts.filter(Boolean).map(String);
+   const wanted=new URLSearchParams(location.search).get('ano');year=years.includes(wanted)?wanted:(years[0]||null);
+  }
+  const page=offset=>({select:'id,title,summary,data,file_url,source_url,published_at,updated_at',module:'eq.'+chosen,status:'eq.published',...(year?{'data->>exercise':'eq.'+year}:{}),order:'published_at.desc,id.asc',limit:'1000',offset:String(offset)});
   const first=await getRows('portal_records',page(0),true);
   const list=[...first.rows];
   if(first.rows.length===1000){
@@ -236,14 +245,15 @@
   }
   const rows=slug==='emendas-pix'?list.filter(isPix):list;
   const cols=[{key:'title',label:'Título'},{key:'summary',label:'Resumo'},...schema.fields.map(f=>({key:'data:'+f.key,label:f.label,type:f.type})),...(schema.allows_statement?statementFields.map(([k,label])=>({key:'data:'+k,label})):[]),{key:'published',label:'Publicado em'},{key:'updated',label:'Atualizado em'},{key:'file',label:'Documento',link:true},{key:'source',label:'Fonte oficial',link:true}];
-  return {cols,rows:rows.map(r=>({date:dateKey(r),year:yearKey(r),updated:r.updated_at||r.published_at||'',cells:{title:r.title,summary:r.summary,published:r.published_at,updated:r.updated_at,file:r.file_url,source:r.source_url,...Object.fromEntries([...schema.fields.map(f=>f.key),...(schema.allows_statement?statementFields.map(f=>f[0]):[])].map(k=>['data:'+k,r.data?.[k]??'']))}}))};
+  return {years,year,cols,rows:rows.map(r=>({date:dateKey(r),year:yearKey(r),updated:r.updated_at||r.published_at||'',cells:{title:r.title,summary:r.summary,published:r.published_at,updated:r.updated_at,file:r.file_url,source:r.source_url,...Object.fromEntries([...schema.fields.map(f=>f.key),...(schema.allows_statement?statementFields.map(f=>f[0]):[])].map(k=>['data:'+k,r.data?.[k]??'']))}}))};
  }
  async function load(){
   const [legacy,live]=await Promise.allSettled([
    generic?Promise.resolve({registros:[]}):fetch('./dados.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error();return r.json();}),
    loadPublished()
   ]);
-  if(live.status==='fulfilled'){columns=live.value.cols;records=live.value.rows;}else warnings.push('Falha ao consultar as publicações do banco; tente atualizar.');
+  let onlyYears=null,currentYear=null;
+  if(live.status==='fulfilled'){columns=live.value.cols;records=live.value.rows;onlyYears=live.value.years;currentYear=live.value.year;}else warnings.push('Falha ao consultar as publicações do banco; tente atualizar.');
   if(legacy.status==='fulfilled'&&Array.isArray(legacy.value.registros)){
    const old=legacy.value.registros;
    if(old.length){
@@ -259,7 +269,11 @@
   head.closest('table').dataset.module=chosen||'';
   const latest=records.reduce((d,r)=>r.updated>d?r.updated:d,'');
   byId('updated').textContent='Última atualização dos registros desta consulta: '+(latest?latest.slice(0,10):'não confirmada');
-  for(const y of [...new Set(records.map(r=>r.year).filter(y=>/^\d{4}$/.test(y)))].sort().reverse())byId('year').add(new Option(y,y));
+  if(onlyYears){
+   // Um exercício por vez: trocar o ano recarrega a consulta com ?ano=.
+   const sel=byId('year');sel.replaceChildren(...onlyYears.map(y=>new Option(y,y)));if(currentYear)sel.value=currentYear;
+   sel.addEventListener('change',e=>{e.stopPropagation();const u=new URL(location.href);u.searchParams.set('ano',sel.value);location.href=u.href;});
+  }else for(const y of [...new Set(records.map(r=>r.year).filter(y=>/^\d{4}$/.test(y)))].sort().reverse())byId('year').add(new Option(y,y));
   for(let m=1;m<=12;m++){const month=String(m).padStart(2,'0');byId('month').add(new Option(month,month));}
   for(const [key,label] of filtersFor(chosen)){
    if(!columns.some(c=>c.key===key))continue;
@@ -267,7 +281,7 @@
    const wrap=doc.createElement('label'),select=doc.createElement('select');wrap.append(label+' ',select);select.add(new Option('Todos',''));for(const v of values)select.add(new Option(showValue(key,v),v));
    doc.querySelector('form').append(wrap);extra.push({key,select});
   }
-  const clear=doc.createElement('button');clear.type='button';clear.className='consult-clear';clear.textContent='Limpar filtros';clear.onclick=()=>{doc.querySelector('form').reset();render();};doc.querySelector('form').append(clear);
+  const clear=doc.createElement('button');clear.type='button';clear.className='consult-clear';clear.textContent='Limpar filtros';clear.onclick=()=>{doc.querySelector('form').reset();if(onlyYears&&currentYear)byId('year').value=currentYear;render();};doc.querySelector('form').append(clear);
   doc.querySelector('form').oninput=()=>{clearTimeout(renderTimer);renderTimer=setTimeout(render,250);};doc.querySelector('form').onsubmit=e=>{e.preventDefault();render();};render();
  }
  if(!generic||chosen)load().catch(()=>{byId('status').textContent='Falha ao carregar os dados. Atualize a página para tentar novamente.';});
