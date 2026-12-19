@@ -1,4 +1,4 @@
-const CACHE='manari-v6-99-despesas-por-ano';
+const CACHE='manari-v7-00-filtros-por-link';
 const VERSION='6.68';
 const NATAL_BASE=new URL('divino-natal/',self.registration.scope).pathname;
 const isNatalPath=pathname=>pathname===NATAL_BASE.slice(0,-1)||pathname.startsWith(NATAL_BASE);

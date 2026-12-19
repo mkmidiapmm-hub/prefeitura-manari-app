@@ -30,7 +30,7 @@ test('ordem numérica dos contratos e licitações mantém os identificadores or
 test('todas as consultas usam a mesma versão do layout e CSV continua usando todos os campos',()=>{
  const paths=fs.readdirSync('www/transparencia/consultas',{withFileTypes:true}).filter(f=>f.isDirectory()).map(f=>'www/transparencia/consultas/'+f.name+'/index.html');
  paths.push('www/transparencia/publicacoes/index.html');
- for(const path of paths){const page=fs.readFileSync(path,'utf8');assert.match(page,/consulta\.css\?v=8/);assert.match(page,/consulta\.js\?v=9/);assert.match(page,/consultation-page/);}
+ for(const path of paths){const page=fs.readFileSync(path,'utf8');assert.match(page,/consulta\.css\?v=8/);assert.match(page,/consulta\.js\?v=10/);assert.match(page,/consultation-page/);}
  assert.match(fs.readFileSync('www/transparencia/consultas/consulta.js','utf8'),/filtered\.map\(r=>columns\.map\(c=>r\.cells\[c\.key\]\)\)/);
 });
 const {filtersFor,totals}=require('../www/transparencia/consultas/consulta.js');
@@ -103,4 +103,11 @@ test('despesas carregam um exercício por vez',()=>{
  assert.match(js,/const byYear=\['despesas'\]/);
  assert.match(js,/'data->>exercise':'eq\.'\+year/);
  assert.match(js,/searchParams\.set\('ano'/);
+});
+test('links do guia podem abrir a consulta já filtrada',()=>{
+ const js=fs.readFileSync('www/transparencia/consultas/consulta.js','utf8');
+ assert.match(js,/'filtro_'\+x\.key\.replace/);
+ const mapa=fs.readFileSync('www/transparencia/mapa/index.html','utf8');
+ assert.match(mapa,/modulo=despesas&amp;filtro_elemento_despesa=Di%C3%A1rias%20-%20Civil/);
+ assert.match(mapa,/modulo=despesas">Empenhos com credor/);
 });
