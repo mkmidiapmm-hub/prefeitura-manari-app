@@ -24,12 +24,14 @@
   plano_contratacoes:[['Plano','title','data:exercise'],['Descrição','data:description'],['Aprovação','data:approval_date']],
   ordem_pagamentos:[['Ordem','data:sequence','data:date','data:exercise'],['Favorecido','data:supplier'],['Contrato','data:contract_number'],['Valor','data:amount'],['Fonte','data:source']],
   receitas:[['Receita','title','data:category','data:origin','data:species'],['Período','data:exercise','data:month','data:reference_date'],['Previsão atualizada','data:forecast'],['Arrecadado','data:amount']],
+  receitas_natureza:[['Natureza','data:codigo','data:natureza','data:nivel'],['Classificação','data:categoria','data:origem','data:especie'],['Valores realizados','data:receita_bruta','data:deducao_fundeb','data:outras_deducoes','data:receita_liquida'],['Exercício','data:exercicio']],
   despesas_por_funcao:[['Classificação','data:funcao','data:subfuncao','data:linha_total','data:nivel_agregacao'],['Período','data:exercicio','data:bimestre','data:data_referencia'],['Esfera','data:esfera'],['Dotação','data:dotacao_inicial','data:dotacao_atualizada'],['Execução','data:valor_empenhado','data:valor_liquidado','data:valor_pago']],
   despesas:[['Despesa','title','data:historico','data:function','data:subfunction','data:program'],['Unidade','data:unit','data:unidade_gestora'],['Favorecido','data:supplier','data:document','data:tipo_credor'],['Execução','data:stage','data:amount','data:valor_empenhado','data:valor_liquidado','data:valor_pago'],['Classificação','data:economic_category','data:elemento_despesa','data:funding_source'],['Período','data:exercise','data:reference_date']]
  }
  // Filtros próprios de cada módulo, além dos gerais (ano, mês e pesquisa).
  const moduleFilters={
   receitas:[['data:category','Categoria econômica'],['data:origin','Origem'],['data:species','Espécie']],
+  receitas_natureza:[['data:nivel','Nível'],['data:categoria','Categoria econômica'],['data:origem','Origem'],['data:especie','Espécie']],
   despesas_por_funcao:[['data:bimestre','Bimestre'],['data:esfera','Esfera orçamentária'],['data:nivel_agregacao','Nível de agregação'],['data:funcao','Função'],['data:subfuncao','Subfunção']],
   despesas:[['data:stage','Fase'],['data:unidade_gestora','Unidade gestora'],['data:function','Função'],['data:subfunction','Subfunção'],['data:tipo_credor','Tipo de credor'],['data:elemento_despesa','Elemento de despesa'],['data:economic_category','Categoria econômica'],['data:funding_source','Fonte de recursos']]
  };
@@ -46,7 +48,7 @@
  const money=v=>Number(v).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
  // Soma só registros comparáveis: um único exercício e, nas receitas (valores acumulados), uma única data de referência.
  function totals(module,rows){
-  if(!['receitas','despesas','despesas_por_funcao'].includes(module)||!rows.length)return null;
+  if(!['receitas','receitas_natureza','despesas','despesas_por_funcao'].includes(module)||!rows.length)return null;
   if(new Set(rows.map(r=>r.year)).size>1)return {note:'Selecione um ano para ver os totais.'};
   const num=(r,k)=>{const v=Number(r.cells['data:'+k]);return Number.isFinite(v)?v:0;};
   const sum=(list,k)=>Math.round(list.reduce((t,r)=>t+num(r,k),0)*100)/100;
@@ -54,6 +56,12 @@
    if(new Set(rows.map(r=>String(r.cells['data:reference_date']||''))).size>1)return {note:'Os valores são acumulados: selecione um mês para ver os totais.'};
    const forecast=sum(rows,'forecast'),amount=sum(rows,'amount');
    return {items:[['Previsão atualizada',forecast],['Arrecadado',amount]],percent:forecast?Math.round(amount/forecast*1000)/10:null};
+  }
+  if(module==='receitas_natureza'){
+   // Soma só o nível de categoria econômica: os demais níveis detalham os mesmos valores.
+   const base=rows.filter(r=>r.cells['data:nivel']==='Categoria econômica');
+   if(!base.length)return {note:'Os totais aparecem quando o nível de categoria econômica está na seleção.'};
+   return {items:[['Receita bruta','receita_bruta'],['Deduções para o Fundeb','deducao_fundeb'],['Outras deduções','outras_deducoes'],['Receita líquida','receita_liquida']].map(([l,k])=>[l,sum(base,k)]),basis:'soma das categorias econômicas'};
   }
   if(module==='despesas_por_funcao'){
    // Soma um só nível: as funções (que já somam suas subfunções) ou, sem elas, as subfunções. Linhas de total nunca entram na soma.
@@ -83,6 +91,7 @@
  function dateKey(r){return String(r.data?._reference_date||r.data?.reference_date||r.data?.data_referencia||r.data?.opening_date||r.data?.date||r.data?.data||r.data?.competence||r.data?.start_date||r.published_at||'').slice(0,10);}
  function yearKey(r){return String(r.data?.exercise||r.data?.exercicio||r.data?.year||dateKey(r).slice(0,4));}
  function recordOrder(module,a,b){
+  if(module==='receitas_natureza')return b.year.localeCompare(a.year)||String(a.cells['data:codigo']||'').localeCompare(String(b.cells['data:codigo']||''),'pt-BR',{numeric:true});
   if(module==='despesas_por_funcao')return b.year.localeCompare(a.year)||String(a.cells['data:esfera']||'').localeCompare(String(b.cells['data:esfera']||''),'pt-BR')||Number(a.cells['data:ordem_no_demonstrativo']||0)-Number(b.cells['data:ordem_no_demonstrativo']||0);
   const key=module==='contratos'?'data:contract_number':module==='licitacoes'?'title':null;
   if(!key)return 0;

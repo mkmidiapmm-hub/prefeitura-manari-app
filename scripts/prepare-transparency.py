@@ -87,6 +87,11 @@ for _f in modules['despesas']['fields']:
  if _f['key']=='tipo_credor':_f['options']=['Pessoa jurídica','Pessoa física']
  if _f['key']=='tipo_empenho':_f['options']=['Ordinário','Estimativo','Global']
 modules['despesas'].update(description='Despesas individualizadas por empenho, com os valores empenhado, liquidado e pago, conforme a prestação de contas enviada ao TCE-PE (Sagres). O CPF de pessoas físicas não é publicado.')
+# Receitas por natureza (critério 3.2): DCA Anexo I-C do Siconfi, receitas realizadas com o desdobramento da natureza. Claude, 19/12/2026.
+M('receitas_natureza','Receitas por natureza','financas','exercicio:Exercício*:number|codigo:Código da natureza*|natureza:Natureza da receita*|nivel:Nível*:select|categoria:Categoria econômica|origem:Origem|especie:Espécie|receita_bruta:Receita bruta realizada:currency|deducao_fundeb:Dedução para o Fundeb:currency|outras_deducoes:Outras deduções:currency|receita_liquida:Receita líquida realizada:currency|fonte_documental:Fonte documental*:textarea','Finanças')
+for _f in modules['receitas_natureza']['fields']:
+ if _f['key']=='nivel':_f['options']=['Categoria econômica','Origem','Espécie','Desdobramento']
+modules['receitas_natureza'].update(description='Receitas realizadas por natureza, do nível de categoria econômica até o desdobramento, conforme a Declaração de Contas Anuais (DCA, Anexo I-C) enviada ao Tesouro Nacional (Siconfi).',sort_order=24)
 # Fix historical department aliases, without changing existing record ownership.
 aliases={'patrimonio_frota':'patrimonio','convenios_emendas':'convenios','ouvidoria_lai':'ouvidoria'}
 groups={'financas':'Finanças','rh':'Pessoal','licitacoes':'Compras','obras':'Obras','controle_interno':'Controle e contas','juridico':'Atos e legislação','administracao':'Institucional','ouvidoria':'Cidadão','saude':'Saúde','educacao':'Educação','assistencia':'Assistência'}

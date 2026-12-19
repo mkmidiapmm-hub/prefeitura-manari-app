@@ -30,7 +30,7 @@ test('ordem numérica dos contratos e licitações mantém os identificadores or
 test('todas as consultas usam a mesma versão do layout e CSV continua usando todos os campos',()=>{
  const paths=fs.readdirSync('www/transparencia/consultas',{withFileTypes:true}).filter(f=>f.isDirectory()).map(f=>'www/transparencia/consultas/'+f.name+'/index.html');
  paths.push('www/transparencia/publicacoes/index.html');
- for(const path of paths){const page=fs.readFileSync(path,'utf8');assert.match(page,/consulta\.css\?v=8/);assert.match(page,/consulta\.js\?v=10/);assert.match(page,/consultation-page/);}
+ for(const path of paths){const page=fs.readFileSync(path,'utf8');assert.match(page,/consulta\.css\?v=8/);assert.match(page,/consulta\.js\?v=11/);assert.match(page,/consultation-page/);}
  assert.match(fs.readFileSync('www/transparencia/consultas/consulta.js','utf8'),/filtered\.map\(r=>columns\.map\(c=>r\.cells\[c\.key\]\)\)/);
 });
 const {filtersFor,totals}=require('../www/transparencia/consultas/consulta.js');
@@ -110,4 +110,10 @@ test('links do guia podem abrir a consulta já filtrada',()=>{
  const mapa=fs.readFileSync('www/transparencia/mapa/index.html','utf8');
  assert.match(mapa,/modulo=despesas&amp;filtro_elemento_despesa=Di%C3%A1rias%20-%20Civil/);
  assert.match(mapa,/modulo=despesas">Empenhos com credor/);
+});
+test('receitas por natureza somam só as categorias econômicas',()=>{
+ const r=(nivel,b,f,o)=>({year:'2025',cells:{'data:nivel':nivel,'data:receita_bruta':b,'data:deducao_fundeb':f,'data:outras_deducoes':o,'data:receita_liquida':b-f-o}});
+ const t=totals('receitas_natureza',[r('Categoria econômica',100,10,0),r('Categoria econômica',5,0,0),r('Origem',100,10,0),r('Desdobramento',3,0,0)]);
+ assert.deepEqual(t.items,[['Receita bruta',105],['Deduções para o Fundeb',10],['Outras deduções',0],['Receita líquida',95]]);
+ assert.match(fs.readFileSync('www/transparencia/mapa/index.html','utf8'),/modulo=receitas_natureza/);
 });
