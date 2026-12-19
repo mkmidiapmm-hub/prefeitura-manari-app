@@ -118,3 +118,13 @@ Não usar "Publicar rascunhos completos" no módulo `leis`. Assinaturas digitais
 ### Responsável pelo e-SIC e pela Ouvidoria (17/12/2026, 22h30)
 
 Maria Gesikelle de Souza não responde mais. Nos registros `sic_atendimento` e `ouvidoria_atendimento`, o campo Responsável está como "Em designação pela Prefeitura". **Não colocar nenhum nome** até Jonathas mandar o nome completo da nova responsável. Nome retirado também do site (`www/app.js`), por ordem dele.
+
+## Plano do Jonathas para o Selo Ouro (19/12, 10h56) — execução do Claude
+
+**Prioridade 1, critérios essenciais (3.1, 3.2, 4.1, 4.2, 4.3, 11.5, 11.6, 11.8, 11.9, 11.10), conferidos um a um em 19/12:**
+- 11.9 e 11.10: faltavam LDO 2022 e LOA 2022. **Corrigido (11h20):** publicados `LDO 2022 — Lei nº 268/2021` e `LOA 2022 — Lei nº 270/2021` nos módulos `ldo` e `loa`, usando as versões públicas já revisadas pelo ChatGPT na Prestação de Contas de Governo 2022 (mesmos arquivos; downloads conferidos: 200, application/pdf). Agora LDO e LOA cobrem 2021–2026.
+- 11.5 RGF: 2022–2026 completos (3º quadrimestre de 2026 ainda não vence). 11.6 RREO: 2022–2026 completos (6º bimestre de 2026 ainda não vence). 11.8 PPA: 2018–2021, 2022–2025 e 2026–2029.
+- 4.1 e 4.2: atendidos (empenhos 2024–2026 com empenhado, liquidado e pago; despesas por função 2023–2026).
+- 4.3: empenhos com credor, valor e histórico atendidos; **falta a identificação do procedimento licitatório originário**, que o `DespesasMunicipais` do TCE-PE não traz. Depende de outra fonte do TCE-PE (fora do ar em 19/12) ou da Contabilidade.
+- 3.1: atendido no nível de origem (RREO). **3.2 parcial:** falta o desdobramento da natureza da receita. Fonte encontrada: Siconfi, MSC orçamentária (classes 5 e 6, natureza da receita com 8 dígitos, acessível do portal). Montar a importação quando o Chrome do Jonathas estiver ligado, conferindo o total com o RREO antes de publicar.
+- TCE-PE e PNCP fora do ar em 19/12 de manhã; TransfereGov respondeu: emendas Pix (3) e convênios (15) do portal batem com a fonte federal.
