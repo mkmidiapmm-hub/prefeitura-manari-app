@@ -14,6 +14,7 @@
       if (!card.hidden) count++;
     }
     for (const group of groups) { group.hidden = list || !group.querySelector('.directory-card:not([hidden])'); group.classList.toggle('single', group === open); }
+    $('tp-acessos-rapidos').hidden = !list; $('directory-clear').hidden = !q.value;
     $('subjects').hidden = !list; $('tp-more').hidden = !list; $('directory-groups').hidden = list; $('directory-back').hidden = list; $('subjects-more').hidden = !list;
     title.textContent = text ? 'Resultado da busca' : open ? open.querySelector('h3').textContent : rh ? 'Recursos Humanos — RH' : home[0];
     subtitle.textContent = open ? open.dataset.descricao : list ? home[1] : '';
@@ -30,10 +31,19 @@
     const c = d.id && cards.find(x => x.id === d.id);
     if (c) { selected = c; c.classList.add('directory-selected'); q.value = c.querySelector('h4').textContent; } else if (!d.id) q.value = params.get('q') || '';
   } else q.value = params.get('q') || '';
-  $('directory-search').onsubmit = e => { e.preventDefault(); render(true); };
+  function showResults() {
+    render(true);
+    title.tabIndex = -1;
+    title.focus({ preventScroll: true });
+    $('consultar').scrollIntoView({ block: 'start' });
+  }
+  $('directory-search').onsubmit = e => { e.preventDefault(); showResults(); };
+  document.querySelectorAll('.tp-suggest [data-query]').forEach(button => button.addEventListener('click', () => {
+    selected = null; rh = false; q.value = button.dataset.query; showResults();
+  }));
   q.addEventListener('input', () => { selected = null; render(); });
   const leave = () => { reset(); if (location.hash.startsWith('#assunto-')) history.pushState(null, '', location.pathname); render(true); };
-  $('directory-clear').onclick = leave;
+  $('directory-clear').onclick = () => { leave(); q.focus({ preventScroll: true }); };
   $('directory-back').onclick = () => { leave(); title.tabIndex = -1; title.focus({ preventScroll: true }); $('consultar').scrollIntoView(); };
   addEventListener('popstate', () => render(true));
   addEventListener('hashchange', () => { if (current()) { reset(); title.tabIndex = -1; title.focus({ preventScroll: true }); } render(true); if (current()) $('consultar').scrollIntoView(); });
