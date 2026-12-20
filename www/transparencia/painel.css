@@ -37,3 +37,32 @@ body.manari-emerald{padding-bottom:96px}
 @media(max-width:650px){html{scroll-padding-top:0}.header{position:static}.tp-hero{min-height:400px}.subject-grid{gap:12px}.manari-emerald .subject-card{padding:18px 10px 16px}.subject-card h3{font-size:.95rem;margin-top:12px}.subject-card p{font-size:.82rem;margin-bottom:12px}.subject-card .op-icon{width:58px;height:58px}.subject-card .op-icon svg{width:32px;height:32px}.block-head{flex-wrap:wrap}.manari-emerald :is(.block-more,#directory-back){width:100%;justify-content:center}}
 @media(prefers-reduced-motion:reduce){.tp-hero>img,.tp-down span,#tp-menu[open]{animation:none}.subject-card,.subject-card:after,.subject-arrow,.tp .directory-card,.tp .directory-card:after{transition:none!important}}
 @media print{.tp-bar,.tp-down{display:none}}
+
+/* Fundo da área de serviços pública. A capa (.tp-hero), o cabeçalho,
+   a barra de navegação e as demais páginas mantêm o visual original. */
+.tp-layout-art{
+  background-color:#f8f9f6;
+  background-image:linear-gradient(#ffffff62,#ffffff8c),url('./fundo-layout-manari.webp');
+  background-position:center,center 53%;
+  background-size:cover,cover;
+  background-attachment:fixed,fixed;
+  background-repeat:no-repeat;
+  color:#173d32;
+  padding-bottom:18px;
+}
+/* As faixas são regiões do próprio plano de fundo, abaixo da capa. */
+.tp-layout-art::before,.tp-layout-art::after{content:"";display:block;width:100%;max-width:1180px;margin:auto;background-image:url('./fundo-layout-manari.webp');background-size:100% auto;background-repeat:no-repeat}
+.tp-layout-art::before{aspect-ratio:864/112;background-position:center top}
+.tp-layout-art::after{aspect-ratio:864/48;background-position:center bottom}
+.manari-emerald .tp-layout-art :is(.block-head h2,.directory-group>h3,.breadcrumb,.archive-note,#directory-status){color:#173d32}
+.manari-emerald .tp-layout-art .block-head p{color:#28483b}
+.manari-emerald .tp-layout-art :is(.breadcrumb,.archive-note) a{color:#075134}
+.tp-layout-art :is(.breadcrumb,.block-head>div,#directory-status,.directory-group>h3,.archive-note,#tp-more>section>p){background:#fffefaed;border-radius:10px;padding:8px 12px}
+.tp-layout-art #directory-status:empty{display:none}
+@media(max-width:650px){.tp-layout-art{background-position:center,center 52%;background-size:cover,cover}.tp-layout-art .breadcrumb{flex-wrap:wrap}.tp-layout-art::before,.tp-layout-art::after{max-width:100%}}
+@supports(-webkit-touch-callout:none){.tp-layout-art{background-attachment:scroll;background-size:cover,100% auto;background-repeat:no-repeat,repeat-y}}
+@media(forced-colors:active){.tp-layout-art{background:Canvas!important;color:CanvasText!important}.tp-layout-art::before,.tp-layout-art::after{display:none}.tp-layout-art :is(.breadcrumb,.block-head>div,#directory-status,.directory-group>h3,.archive-note,#tp-more>section>p){background:Canvas!important;color:CanvasText!important}}
+.manari-high-contrast .tp-layout-art{background:#000!important;color:#fff!important}
+.manari-high-contrast .tp-layout-art::before,.manari-high-contrast .tp-layout-art::after{display:none}
+.manari-high-contrast .tp-layout-art :is(.breadcrumb,.block-head>div,#directory-status,.directory-group>h3,.archive-note,#tp-more>section>p){background:#000!important;color:#fff!important}
+@media print{.tp-layout-art{background:#fff!important;color:#173d32}.tp-layout-art::before,.tp-layout-art::after{display:none}}
