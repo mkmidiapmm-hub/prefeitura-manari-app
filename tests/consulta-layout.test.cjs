@@ -30,7 +30,7 @@ test('ordem numérica dos contratos e licitações mantém os identificadores or
 test('todas as consultas usam a mesma versão do layout e CSV continua usando todos os campos',()=>{
  const paths=fs.readdirSync('www/transparencia/consultas',{withFileTypes:true}).filter(f=>f.isDirectory()).map(f=>'www/transparencia/consultas/'+f.name+'/index.html');
  paths.push('www/transparencia/publicacoes/index.html');
- for(const path of paths){const page=fs.readFileSync(path,'utf8');assert.match(page,/consulta\.css\?v=8/);assert.match(page,/consulta\.js\?v=11/);assert.match(page,/consultation-page/);}
+ for(const path of paths){const page=fs.readFileSync(path,'utf8');assert.match(page,/consulta\.css\?v=8/);assert.match(page,/consulta\.js\?v=12/);assert.match(page,/consultation-page/);}
  assert.match(fs.readFileSync('www/transparencia/consultas/consulta.js','utf8'),/filtered\.map\(r=>columns\.map\(c=>r\.cells\[c\.key\]\)\)/);
 });
 const {filtersFor,totals}=require('../www/transparencia/consultas/consulta.js');
@@ -116,4 +116,9 @@ test('receitas por natureza somam só as categorias econômicas',()=>{
  const t=totals('receitas_natureza',[r('Categoria econômica',100,10,0),r('Categoria econômica',5,0,0),r('Origem',100,10,0),r('Desdobramento',3,0,0)]);
  assert.deepEqual(t.items,[['Receita bruta',105],['Deduções para o Fundeb',10],['Outras deduções',0],['Receita líquida',95]]);
  assert.match(fs.readFileSync('www/transparencia/mapa/index.html','utf8'),/modulo=receitas_natureza/);
+});
+test('balanço anual tem consulta própria e está no guia (11.1)',()=>{
+ const js=fs.readFileSync('www/transparencia/consultas/consulta.js','utf8');
+ assert.match(js,/balanco_anual:\[\['Conta'/);
+ assert.match(fs.readFileSync('www/transparencia/mapa/index.html','utf8'),/modulo=balanco_anual/);
 });

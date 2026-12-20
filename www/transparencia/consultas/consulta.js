@@ -24,6 +24,7 @@
   plano_contratacoes:[['Plano','title','data:exercise'],['Descrição','data:description'],['Aprovação','data:approval_date']],
   ordem_pagamentos:[['Ordem','data:sequence','data:date','data:exercise'],['Favorecido','data:supplier'],['Contrato','data:contract_number'],['Valor','data:amount'],['Fonte','data:source']],
   receitas:[['Receita','title','data:category','data:origin','data:species'],['Período','data:exercise','data:month','data:reference_date'],['Previsão atualizada','data:forecast'],['Arrecadado','data:amount']],
+  balanco_anual:[['Conta','data:codigo','data:conta'],['Demonstrativo','data:demonstrativo','data:exercicio'],['Saldo','data:valor','data:sinal']],
   receitas_natureza:[['Natureza','data:codigo','data:natureza','data:nivel'],['Classificação','data:categoria','data:origem','data:especie'],['Valores realizados','data:receita_bruta','data:deducao_fundeb','data:outras_deducoes','data:receita_liquida'],['Exercício','data:exercicio']],
   despesas_por_funcao:[['Classificação','data:funcao','data:subfuncao','data:linha_total','data:nivel_agregacao'],['Período','data:exercicio','data:bimestre','data:data_referencia'],['Esfera','data:esfera'],['Dotação','data:dotacao_inicial','data:dotacao_atualizada'],['Execução','data:valor_empenhado','data:valor_liquidado','data:valor_pago']],
   despesas:[['Despesa','title','data:historico','data:function','data:subfunction','data:program'],['Unidade','data:unit','data:unidade_gestora'],['Favorecido','data:supplier','data:document','data:tipo_credor'],['Execução','data:stage','data:amount','data:valor_empenhado','data:valor_liquidado','data:valor_pago'],['Classificação','data:economic_category','data:elemento_despesa','data:funding_source'],['Período','data:exercise','data:reference_date']]
@@ -31,6 +32,7 @@
  // Filtros próprios de cada módulo, além dos gerais (ano, mês e pesquisa).
  const moduleFilters={
   receitas:[['data:category','Categoria econômica'],['data:origin','Origem'],['data:species','Espécie']],
+  balanco_anual:[['data:demonstrativo','Demonstrativo']],
   receitas_natureza:[['data:nivel','Nível'],['data:categoria','Categoria econômica'],['data:origem','Origem'],['data:especie','Espécie']],
   despesas_por_funcao:[['data:bimestre','Bimestre'],['data:esfera','Esfera orçamentária'],['data:nivel_agregacao','Nível de agregação'],['data:funcao','Função'],['data:subfuncao','Subfunção']],
   despesas:[['data:stage','Fase'],['data:unidade_gestora','Unidade gestora'],['data:function','Função'],['data:subfunction','Subfunção'],['data:tipo_credor','Tipo de credor'],['data:elemento_despesa','Elemento de despesa'],['data:economic_category','Categoria econômica'],['data:funding_source','Fonte de recursos']]
@@ -91,6 +93,7 @@
  function dateKey(r){return String(r.data?._reference_date||r.data?.reference_date||r.data?.data_referencia||r.data?.opening_date||r.data?.date||r.data?.data||r.data?.competence||r.data?.start_date||r.published_at||'').slice(0,10);}
  function yearKey(r){return String(r.data?.exercise||r.data?.exercicio||r.data?.year||dateKey(r).slice(0,4));}
  function recordOrder(module,a,b){
+  if(module==='balanco_anual')return b.year.localeCompare(a.year)||String(a.cells['data:demonstrativo']||'').localeCompare(String(b.cells['data:demonstrativo']||''),'pt-BR')||String(a.cells['data:codigo']||'').localeCompare(String(b.cells['data:codigo']||''),'pt-BR',{numeric:true});
   if(module==='receitas_natureza')return b.year.localeCompare(a.year)||String(a.cells['data:codigo']||'').localeCompare(String(b.cells['data:codigo']||''),'pt-BR',{numeric:true});
   if(module==='despesas_por_funcao')return b.year.localeCompare(a.year)||String(a.cells['data:esfera']||'').localeCompare(String(b.cells['data:esfera']||''),'pt-BR')||Number(a.cells['data:ordem_no_demonstrativo']||0)-Number(b.cells['data:ordem_no_demonstrativo']||0);
   const key=module==='contratos'?'data:contract_number':module==='licitacoes'?'title':null;

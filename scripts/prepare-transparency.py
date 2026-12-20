@@ -92,6 +92,12 @@ M('receitas_natureza','Receitas por natureza','financas','exercicio:Exercício*:
 for _f in modules['receitas_natureza']['fields']:
  if _f['key']=='nivel':_f['options']=['Categoria econômica','Origem','Espécie','Desdobramento']
 modules['receitas_natureza'].update(description='Receitas realizadas por natureza, do nível de categoria econômica até o desdobramento, conforme a Declaração de Contas Anuais (DCA, Anexo I-C) enviada ao Tesouro Nacional (Siconfi).',sort_order=24)
+# Balanço anual (critério 11.1): DCA Anexos I-AB (Balanço Patrimonial) e I-HI (Variações Patrimoniais) do Siconfi. Claude, 19/12/2026.
+M('balanco_anual','Balanço patrimonial e variações patrimoniais','financas','exercicio:Exercício*:number|demonstrativo:Demonstrativo*:select|codigo:Código da conta|conta:Conta*|valor:Valor em 31/12:currency|fonte_documental:Fonte documental*:textarea|sinal:Sinal do saldo:select','Finanças')
+for _f in modules['balanco_anual']['fields']:
+ if _f['key']=='demonstrativo':_f['options']=['Balanço Patrimonial','Demonstração das Variações Patrimoniais']
+ if _f['key']=='sinal':_f['options']=['Negativo (conta redutora ou déficit)']
+modules['balanco_anual'].update(description='Balanço patrimonial (ativo, passivo e patrimônio líquido) e demonstração das variações patrimoniais do Município, conforme a Declaração de Contas Anuais (DCA, Anexos I-AB e I-HI) enviada ao Tesouro Nacional (Siconfi). Complementa os documentos da prestação de contas.',sort_order=26)
 # Fix historical department aliases, without changing existing record ownership.
 aliases={'patrimonio_frota':'patrimonio','convenios_emendas':'convenios','ouvidoria_lai':'ouvidoria'}
 groups={'financas':'Finanças','rh':'Pessoal','licitacoes':'Compras','obras':'Obras','controle_interno':'Controle e contas','juridico':'Atos e legislação','administracao':'Institucional','ouvidoria':'Cidadão','saude':'Saúde','educacao':'Educação','assistencia':'Assistência'}
