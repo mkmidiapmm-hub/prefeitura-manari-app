@@ -45,11 +45,13 @@ body.tp-fundo-manari::before{content:"";position:fixed;inset:0;z-index:-1;pointe
 .tp-fundo-manari .tp::before,.tp-fundo-manari .tp::after{content:"";display:block;width:100%;max-width:1180px;margin:auto;background-image:url('./fundo-manari.webp');background-size:100% auto;background-repeat:no-repeat}
 .tp-fundo-manari .tp::before{aspect-ratio:864/112;background-position:center top}
 .tp-fundo-manari .tp::after{aspect-ratio:864/48;background-position:center bottom}
-.tp-fundo-manari .tp-hero{background: url('./fundo-manari.webp') center 52%/cover no-repeat #103d32}
-.tp-fundo-manari .tp-hero:after{background:linear-gradient(90deg,#092d23a8,#092d2378 50%,#092d239c)}
-.tp-fundo-manari .tp-hero-text{background:#082f267b;border-radius:24px;padding:24px 30px 30px;margin:20px;box-shadow:0 8px 28px #082c2425}
-.tp-fundo-manari .tp-hero .eyebrow{color:#fff3c5}
-.tp-fundo-manari .tp-hero p{color:#fff}
+.tp-fundo-manari .tp-hero{background:url('./fundo-manari.webp') center 26%/cover no-repeat #f6f6f3;place-items:center start}
+.tp-fundo-manari .tp-hero:after{background:linear-gradient(90deg,#ffffff38,#ffffff00 70%)}
+.tp-fundo-manari .tp-hero-text{background:#fffefaed;border:1px solid #ffffffba;border-radius:24px;padding:26px 30px 30px;margin:20px 24px 66px max(24px,calc((100% - 1180px)/2));max-width:min(56%,680px);text-align:left;box-shadow:0 8px 28px #082c2425}
+.tp-fundo-manari.manari-emerald .tp-hero h1{color:#173d32;text-shadow:none;font-size:clamp(2.4rem,5.5vw,4.5rem)}
+.tp-fundo-manari .tp-hero .eyebrow{color:#0b6b33}
+.tp-fundo-manari .tp-hero p{color:#28483b;margin:0}
+.tp-fundo-manari .tp-down{background:#0b6b33;box-shadow:0 4px 16px #103d3233}
 .tp-fundo-manari.manari-emerald .block-head h2,.tp-fundo-manari.manari-emerald .directory-group>h3,.tp-fundo-manari.manari-emerald :is(.breadcrumb,.archive-note,#directory-status,footer.wrap){color:#173d32}
 .tp-fundo-manari.manari-emerald .block-head p{color:#28483b}
 .tp-fundo-manari.manari-emerald :is(.breadcrumb,.archive-note,footer.wrap) a{color:#075134}
@@ -58,7 +60,7 @@ body.tp-fundo-manari::before{content:"";position:fixed;inset:0;z-index:-1;pointe
 .tp-fundo-manari #tp-more>section>p{background:#fffefaeb;border-radius:10px;padding:8px 12px}
 .tp-fundo-manari.manari-emerald #manariVisitCounter{color:#173d32!important;background:#fffefaeb!important;border-color:#d9e4da!important}
 .tp-fundo-manari.manari-emerald #manariVisitCounter strong{color:#173d32!important}
-@media(max-width:650px){.tp-fundo-manari .tp-hero{background-position:center 51%;min-height:400px}.tp-fundo-manari .tp-hero-text{padding:20px 14px 24px;margin:16px 12px 66px}.tp-fundo-manari .tp-hero h1{font-size:clamp(2.1rem,8.5vw,3.3rem)}.tp-fundo-manari .tp-hero p{font-size:1rem}.tp-fundo-manari::before{background-size:auto,cover}}
+@media(max-width:650px){.tp-fundo-manari .tp-hero{background-position:center 51%;min-height:400px;place-items:center}.tp-fundo-manari .tp-hero-text{padding:20px 14px 24px;margin:16px 12px 66px;max-width:calc(100% - 24px);text-align:center}.tp-fundo-manari.manari-emerald .tp-hero h1{font-size:clamp(1.9rem,7.7vw,3.1rem);overflow-wrap:anywhere}.tp-fundo-manari .tp-hero p{font-size:1rem}.tp-fundo-manari::before{background-size:auto,cover}}
 @media(forced-colors:active){body.manari-emerald.tp-fundo-manari{background:Canvas!important;color:CanvasText!important}.tp-fundo-manari::before,.tp-fundo-manari .tp::before,.tp-fundo-manari .tp::after{display:none}.tp-fundo-manari .tp-hero,.tp-fundo-manari .tp-hero-text,.tp-fundo-manari .block-head>div,.tp-fundo-manari :is(.breadcrumb,#directory-status,.directory-group>h3,.archive-note,footer.wrap){background:Canvas!important;color:CanvasText!important}}
 .manari-high-contrast .tp-fundo-manari::before,.manari-high-contrast .tp-fundo-manari .tp::before,.manari-high-contrast .tp-fundo-manari .tp::after,.manari-high-contrast .tp-fundo-manari .tp-hero::after{display:none}
 .manari-high-contrast body.manari-emerald.tp-fundo-manari,.manari-high-contrast .tp-fundo-manari .tp-hero-text,.manari-high-contrast .tp-fundo-manari .block-head>div,.manari-high-contrast .tp-fundo-manari :is(.breadcrumb,#directory-status,.directory-group>h3,.archive-note,footer.wrap){background:#000!important;color:#fff!important}
