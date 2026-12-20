@@ -55,30 +55,3 @@
   $('tp-search').onclick = () => { $('directory-search').scrollIntoView({ block: 'center' }); q.focus({ preventScroll: true }); };
   render(); if ($('subjects').hidden) requestAnimationFrame(() => $('consultar').scrollIntoView());
 })();
-
-// Sem suporte ao diálogo, os links continuam abrindo diretamente na origem.
-(() => {
-  // data-sector-request preserva a rota pública /cidadao/servidor no roteador legado, inclusive na nova aba.
-  const viewer = document.getElementById('mo-view');
-  if (!viewer?.showModal) return;
-  const close = viewer.querySelector('button');
-  close.addEventListener('click', () => viewer.close());
-  viewer.addEventListener('close', () => viewer.querySelector('iframe')?.remove());
-  for (const link of document.querySelectorAll('a[data-municipio]')) {
-    link.setAttribute('aria-haspopup', 'dialog');
-    link.addEventListener('click', event => {
-      if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button) return;
-      const frame = document.createElement('iframe');
-      frame.title = link.dataset.municipio + ' · Município Online';
-      viewer.querySelector('h2').textContent = link.dataset.municipio;
-      viewer.querySelector('a').href = link.href;
-      viewer.showModal();
-      event.preventDefault();
-      const status = viewer.querySelector('[role=status]');
-      status.hidden = false;
-      frame.addEventListener('load', () => { status.hidden = true; }, { once: true });
-      frame.src = link.href;
-      viewer.append(frame);
-    });
-  }
-})();

@@ -103,7 +103,7 @@ body.tp-identidade-manari.manari-emerald>.header nav a:last-child{color:#fff!imp
 .tp-identidade-manari .subject-card .op-icon{background:var(--fundo);color:var(--tom)}
 .tp-identidade-manari .subject-card:is(:hover,:focus-visible)>.op-icon{background:var(--tom);color:#fff}
 .tp-identidade-manari .block-badge{color:var(--tp-navy)}
-.tp-identidade-manari.manari-emerald :is(a.block-more,#directory-back,#directory-search button:not(.secondary),#tp-menu-close,#mo-view button){background:var(--tp-navy);color:#fff;border-color:var(--tp-navy)}
+.tp-identidade-manari.manari-emerald :is(a.block-more,#directory-back,#directory-search button:not(.secondary),#tp-menu-close){background:var(--tp-navy);color:#fff;border-color:var(--tp-navy)}
 .tp-identidade-manari.manari-emerald .directory-shortcuts a:first-child{background:var(--tp-navy);color:#fff}
 .tp-identidade-manari.manari-emerald .directory-card .tag{background:var(--tp-soft);color:var(--tp-navy)}
 .tp-identidade-manari.manari-emerald .tp-bar{background:#fff;border-top:3px solid var(--tp-navy);box-shadow:0 -6px 22px #163a7022;border-radius:20px 20px 0 0}

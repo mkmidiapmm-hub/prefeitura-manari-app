@@ -1,0 +1,41 @@
+/* Consulta pública integrada. Escopo limitado ao diálogo de consulta.
+   Os endereços originais das consultas são preservados; o aviso e a abertura
+   alternativa ficam disponíveis na ajuda, sem interromper a navegação. */
+#mo-view{
+  margin:auto;padding:0;border:1px solid #d5e1ed;border-radius:16px;
+  background:#fff;color:#183452;width:min(98vw,1550px);max-width:none;
+  height:96vh;height:96dvh;max-height:none;box-shadow:0 12px 45px #0d2d5040;
+}
+#mo-view[open]{display:flex;flex-direction:column}
+#mo-view::backdrop{background:#102b5699}
+#mo-view .mo-header{
+  display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;
+  background:#fff;padding:12px 16px;border-bottom:1px solid #dce5ef;
+}
+body.manari-emerald #mo-view #mo-title{
+  flex:1;min-width:100px;margin:0;color:#173d7b;font:700 clamp(1.03rem,2vw,1.25rem)/1.25 Montserrat,system-ui,sans-serif;
+}
+#mo-view :is(.mo-close,.mo-help-toggle){
+  flex:none;border:1px solid #cad9ea;border-radius:9px;padding:9px 14px;
+  font:700 .92rem/1.3 system-ui,sans-serif;min-height:44px;margin:0;cursor:pointer;
+}
+body.manari-emerald #mo-view .mo-close{background:#173d7b;color:#fff;border-color:#173d7b}
+body.manari-emerald #mo-view .mo-help-toggle{background:#f5f8fc;color:#173d7b}
+#mo-view .mo-help{padding:11px 16px;background:#f6f9fd;border-bottom:1px solid #dce5ef}
+#mo-view .mo-help p{margin:0 0 6px;color:#38566e;font-size:.9rem;line-height:1.5}
+body.manari-emerald #mo-view .mo-help a{display:inline-flex;min-height:44px;align-items:center;gap:6px;font-size:.92rem;font-weight:700;color:#173d7b;text-decoration:underline}
+#mo-view .mo-status{display:flex;align-items:center;justify-content:center;gap:9px;padding:9px 12px;min-height:42px;background:#f6f9fd;color:#42607f;border-bottom:1px solid #dce5ef;font-size:.88rem;font-weight:600}
+#mo-view .mo-help[hidden],#mo-view .mo-status[hidden],#mo-view .mo-spinner[hidden]{display:none!important}
+#mo-view .mo-spinner{width:15px;height:15px;flex:none;border:2px solid #d6e0ed;border-top-color:#173d7b;border-radius:50%;animation:mo-spin .8s linear infinite}
+@keyframes mo-spin{to{transform:rotate(360deg)}}
+#mo-view iframe{display:block;width:100%;flex:1;min-height:0;border:0;background:#fff}
+body:has(#mo-view[open]){overflow:hidden}
+@media(max-width:640px){
+  #mo-view{width:100%;height:100vh;height:100dvh;border:0;border-radius:0}
+  #mo-view .mo-header{padding:10px 11px;gap:7px 8px}
+  #mo-view :is(.mo-close,.mo-help-toggle){font-size:.84rem;padding:9px 11px}
+}
+@media(prefers-reduced-motion:reduce){#mo-view .mo-spinner{animation:none}}
+@media(forced-colors:active){#mo-view,#mo-view .mo-header,#mo-view .mo-help,#mo-view .mo-status{background:Canvas!important;color:CanvasText!important}#mo-view :is(.mo-close,.mo-help-toggle){border:1px solid ButtonText!important}}
+.manari-high-contrast #mo-view,.manari-high-contrast #mo-view :is(.mo-header,.mo-help,.mo-status),.manari-high-contrast #mo-view .mo-help p{background:#000!important;color:#fff!important}
+.manari-high-contrast #mo-view :is(#mo-title,.mo-help a,.mo-help-toggle){color:#ffef00!important}
