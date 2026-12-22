@@ -215,3 +215,5 @@ Frente de auditoria liberada; não altera âmbito da frente de importação fina
 **Início da revisão do lote de contratações diretas (22/12/2026, ChatGPT):** Jonathas autorizou avançar. Auditoria somente leitura dos 94 candidatos; frente exclusiva para cadastrar rascunho do contrato 008/2025-PMM, PC 003/2025, PE 001/2025, Martins Combustíveis, extrato AMUPE 18/02/2025. Nenhum ajuste nos empenhos ou no Remessa; não publicar integral ou vínculo não confirmado. Não editar simultaneamente este contrato.
 
 **Ampliação do lote (22/12, ChatGPT):** extratos oficiais AMUPE confirmados para os contratos ausentes 057/2025, 014/2026, 015/2026, 018/2026 e 019/2026; reservar só estes cinco para cadastro como rascunho, sem alterar contratos publicados. Os 016/2026, 057/2026 e 069/2025 já publicados ficam preservados. Divergências de aditivo e filial registradas na revisão, sem vincular os empenhos.
+
+**Ampliação adicional (22/12, ChatGPT):** reservar exclusivamente os contratos ausentes 058/2025, 075/2025, 019/2025 e 014/2025 para rascunhos baseados nos extratos oficiais AMUPE. Não vincular empenhos com numeração, datas ou valor agregado conflitantes.
