@@ -291,14 +291,14 @@
    if(!columns.some(c=>c.key===key))continue;
    const values=[...new Map(records.map(r=>String(r.cells[key]??'').trim()).filter(Boolean).map(v=>[norm(v),v])).values()].sort((a,b)=>a.localeCompare(b,'pt-BR',{numeric:true}));if(values.length<2)continue;
    const wrap=doc.createElement('label'),select=doc.createElement('select');wrap.append(label+' ',select);select.add(new Option('Todos',''));for(const v of values)select.add(new Option(showValue(key,v),v));
-   doc.querySelector('form').append(wrap);extra.push({key,select});
+   doc.querySelector('form.filters').append(wrap);extra.push({key,select});
   }
   // Links prontos (ex.: guia do auditor): ?filtro_elemento_despesa=Diárias - Civil e ?busca=texto.
   const urlParams=new URLSearchParams(location.search);
   for(const x of extra){const v=urlParams.get('filtro_'+x.key.replace(/^data:/,''));if(v){const opt=[...x.select.options].find(o=>o.value&&norm(o.value)===norm(v));if(opt)x.select.value=opt.value;}}
   if(urlParams.get('busca'))byId('query').value=urlParams.get('busca').slice(0,100);
-  const clear=doc.createElement('button');clear.type='button';clear.className='consult-clear';clear.textContent='Limpar filtros';clear.onclick=()=>{doc.querySelector('form').reset();if(onlyYears&&currentYear)byId('year').value=currentYear;render();};doc.querySelector('form').append(clear);
-  doc.querySelector('form').oninput=()=>{clearTimeout(renderTimer);renderTimer=setTimeout(render,250);};doc.querySelector('form').onsubmit=e=>{e.preventDefault();render();};render();
+  const clear=doc.createElement('button');clear.type='button';clear.className='consult-clear';clear.textContent='Limpar filtros';clear.onclick=()=>{doc.querySelector('form.filters').reset();if(onlyYears&&currentYear)byId('year').value=currentYear;render();};doc.querySelector('form.filters').append(clear);
+  doc.querySelector('form.filters').oninput=()=>{clearTimeout(renderTimer);renderTimer=setTimeout(render,250);};doc.querySelector('form.filters').onsubmit=e=>{e.preventDefault();render();};render();
  }
  if(!generic||chosen)load().catch(()=>{byId('status').textContent='Falha ao carregar os dados. Atualize a página para tentar novamente.';});
 })(typeof window!=='undefined'?window:globalThis);

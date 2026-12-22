@@ -18,6 +18,19 @@
     $('subjects').hidden = !list; $('tp-more').hidden = !list; $('directory-groups').hidden = list; $('directory-back').hidden = list; $('subjects-more').hidden = !list;
     title.textContent = text ? 'Resultado da busca' : open ? open.querySelector('h3').textContent : rh ? 'Recursos Humanos — RH' : home[0];
     subtitle.textContent = open ? open.dataset.descricao : list ? home[1] : '';
+    // O cabeçalho conserva a faixa oficial e acompanha o assunto aberto.
+    const brandTitle = document.querySelector('.tp-brand-title');
+    const brandName = brandTitle?.querySelector('.tp-brand-name');
+    const brandKicker = brandTitle?.querySelector('.tp-brand-kicker');
+    if (brandName && brandKicker) {
+      const name = list ? 'TRANSPARÊNCIA' : title.textContent.toLocaleUpperCase('pt-BR');
+      brandName.textContent = name;
+      brandKicker.hidden = !list;
+      brandTitle.classList.toggle('tp-area-selected', !list);
+      brandTitle.classList.toggle('is-very-long', !list && name.length > 39);
+      const accessible = document.querySelector('.tp-art-brand .sr-only');
+      if (accessible) accessible.textContent = 'Prefeitura de Manari — ' + (list ? 'Portal da Transparência' : title.textContent);
+    }
     $('breadcrumb-current').textContent = open ? 'Portal da Transparência / ' + title.textContent : 'Portal da Transparência';
     window.ManariOpcoes?.badge(document.querySelector('#consultar .block-badge'), open?.dataset.icone || (text ? 'lupa' : rh ? 'pessoas' : 'estrela'));
     $('directory-status').textContent = count + (count === 1 ? ' serviço disponível para consulta' : ' serviços disponíveis para consulta');
