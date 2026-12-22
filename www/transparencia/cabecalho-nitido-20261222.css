@@ -1,0 +1,94 @@
+/* Identidade da home pública: marca original e título tipográfico, sem ampliar
+   o texto rasterizado do antigo recorte de fundo. O PNG original é preservado. */
+.tp-identidade-manari.tp-busca-destaque .header .tp-art-brand {
+  --tp-brand-height:clamp(82px,11vw,180px);
+  position:relative;
+  display:grid;
+  grid-template-columns:minmax(0,43%) minmax(0,57%);
+  align-items:stretch;
+  gap:0;
+  width:100%;
+  max-width:none;
+  height:var(--tp-brand-height);
+  min-height:0;
+  aspect-ratio:auto;
+  overflow:hidden;
+  background:#173d7b;
+  background-image:linear-gradient(117deg,#138842 0 12%,#f8a51b 12% 22%,#0c89cf 22% 34%,#173d7b 34% 45%,#2c963d 45% 55%,#f3ad22 55% 61%,#173d7b 61% 75%,#0d86c2 75% 84%,#87ab30 84% 94%,#173d7b 94%);
+  text-decoration:none;
+}
+.tp-art-brand .tp-brand-logo-panel {
+  display:grid;
+  place-items:center;
+  min-width:0;
+  min-height:0;
+  background:linear-gradient(115deg,#e3f0d2 0 25%,#76b94d 25% 32%,#ed9f1a 32% 37%,#135d9c 37% 64%,#173d7b 64% 85%,#178443 85%);
+}
+/* Exibe a área útil do arquivo transparente de 2000 × 2000 px sem alterar
+   seus pixels, proporção, brasão, lettering ou slogan. */
+.tp-art-brand .tp-brand-mark {
+  position:relative;
+  display:block;
+  width:min(84%,520px,calc(var(--tp-brand-height) * 2.8));
+  aspect-ratio:1826/565;
+  overflow:hidden;
+  flex:none;
+}
+.tp-identidade-manari.manari-emerald .header .tp-art-brand .tp-brand-mark>img {
+  position:absolute;
+  display:block;
+  width:109.529025%!important;
+  height:auto!important;
+  max-width:none!important;
+  left:-3.285871%;
+  top:-106.017699%;
+  object-fit:contain!important;
+  background:transparent!important;
+  padding:0!important;
+  margin:0!important;
+  border:0!important;
+  border-radius:0!important;
+}
+.tp-art-brand .tp-brand-title {
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  min-width:0;
+  margin-top:clamp(5px,.9vw,15px);
+  padding:4px 2.2vw 5px 4vw;
+  background:#fff;
+  clip-path:polygon(5.5% 0,100% 0,100% 100%,0 100%);
+  font-family:Montserrat,system-ui,sans-serif;
+  font-weight:700;
+  color:#173d7b;
+  text-align:center;
+}
+.tp-art-brand .tp-brand-kicker {
+  font-size:clamp(9px,1.55vw,26px);
+  line-height:1.2;
+  letter-spacing:.32em;
+  text-indent:.32em;
+  white-space:nowrap;
+}
+.tp-art-brand .tp-brand-name {
+  font-size:clamp(13px,4.65vw,76px);
+  line-height:1.13;
+  letter-spacing:-.045em;
+  white-space:nowrap;
+  font-weight:700;
+}
+@media screen and (max-width:650px) {
+  .tp-identidade-manari.tp-busca-destaque .header .tp-art-brand {
+    --tp-brand-height:clamp(70px,15vw,100px);
+  }
+  .tp-art-brand .tp-brand-mark {width:90%}
+  .tp-art-brand .tp-brand-title {padding-inline:3vw 1.4vw}
+  .tp-art-brand .tp-brand-name {font-size:clamp(13px,4.55vw,30px)}
+  html:has(.tp-busca-destaque){scroll-padding-top:calc(clamp(70px,15vw,100px) + 86px)}
+}
+.manari-high-contrast .tp-art-brand .tp-brand-title {
+  color:#fff!important;
+  background:#000!important;
+}
