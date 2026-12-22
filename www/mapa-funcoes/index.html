@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mapa de Funções | Manari</title>
+<style>
+:root{--green:#08734b;--dark:#12362a;--line:#d7e4dd;--bg:#f4f8f6;--muted:#60736a}*{box-sizing:border-box}body{margin:0;background:var(--bg);font:16px/1.45 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--dark)}header{background:linear-gradient(135deg,#075339,#13885e);color:#fff;padding:28px max(18px,calc((100% - 1120px)/2))}h1{margin:0;font-size:clamp(24px,4vw,34px)}header p{margin:4px 0 0;opacity:.9}main{max-width:1120px;margin:22px auto 60px;padding:0 16px}.panel,.notice{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:16px}.notice{background:#fff9da;border-color:#e7d88c;color:#675419}.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.toolbar input,.toolbar select{font:inherit;padding:10px;border:1px solid #b9cdc1;border-radius:9px;background:#fff;color:var(--dark)}.toolbar input{flex:1;min-width:210px}.status{margin-left:auto;color:var(--muted);font-size:14px}.progress{height:8px;width:150px;border-radius:99px;background:#e4eee8;overflow:hidden}.progress i{display:block;height:100%;background:#27a16d;transition:width .2s}.group{margin:22px 0}.group h2{font-size:19px;margin:0 0 10px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:15px}.card.completed{opacity:.64;background:#f8fcf9}.row{display:flex;gap:10px;align-items:flex-start}.done{width:22px;height:22px;accent-color:var(--green);margin:2px 0 0}.task{font-weight:750;font-size:16px}.desc{font-size:13px;color:var(--muted);margin:5px 0 12px}.label{display:block;font-size:13px;font-weight:700;color:#466257;margin-top:8px}.label select,.label input{display:block;width:100%;font:inherit;border:1px solid #b9cdc1;border-radius:8px;padding:9px;margin-top:4px;background:#fff;color:var(--dark)}.empty{display:none;text-align:center;padding:30px;color:var(--muted)}.error{background:#fff0ee;border-color:#f0aaa1;color:#8d2014}.ok{color:#0c7049}@media(max-width:600px){header{padding:22px 18px}.toolbar{display:grid;grid-template-columns:1fr 1fr}.toolbar input{grid-column:1/-1}.status{margin:0;grid-column:1/-1}.progress{width:100%}}
+</style>
+</head>
+<body>
+<header><h1>Mapa de Funções do Portal</h1><p>Prefeitura de Manari • atualização compartilhada em tempo real</p></header>
+<main>
+<div id="locked" class="notice">Este link precisa da chave de acesso. Peça ao responsável o link completo de compartilhamento.</div>
+<div id="content" hidden>
+  <div class="notice">Toda alteração é salva automaticamente. Quem estiver com este mesmo link aberto verá as atualizações em poucos segundos.</div>
+  <div class="panel toolbar">
+    <input id="search" type="search" placeholder="Buscar função ou setor">
+    <select id="filter"><option value="">Todos os responsáveis</option></select>
+    <button id="clear" type="button">Limpar filtros</button>
+    <span class="status"><span id="stamp">Carregando…</span> • <span id="count">0/0 concluídas</span></span>
+    <span class="progress"><i id="bar"></i></span>
+  </div>
+  <div id="error" class="notice error" hidden></div>
+  <div id="app"></div>
+  <div id="empty" class="empty">Nenhuma função encontrada com esses filtros.</div>
+</div>
+</main>
+<script>
+const API='https://dxvqiiawthxwkypvsxci.supabase.co/rest/v1';
+const KEY='sb_publishable_Zno2VuYH9oev89OpttorUA_wzNb0EP6';
+const BOARD='95bd4f5a-6841-42d9-a0af-cd8d2c0fbc92';
+const PEOPLE=['A definir','Jarbas — Contabilidade','Everson — Licitações e Contratos','Júnior Antony — Convênios, Emendas e Obras','Wilza — e-SIC e Ouvidoria','Luiz França — Finanças','Controle Interno','Administração / TI','Secretaria responsável','Outro'];
+const TASKS=[
+['Contabilidade e finanças','Receitas orçamentárias','Previsão, arrecadação, classificações e séries por exercício.'],
+['Contabilidade e finanças','Despesas por função','Empenhado, liquidado e pago por função, subfunção e exercício.'],
+['Contabilidade e finanças','Empenhos','Base detalhada de empenhos, inclusive fornecedor e unidade gestora.'],
+['Contabilidade e finanças','Liquidações e pagamentos','Bases detalhadas e atualizadas por exercício.'],
+['Contabilidade e finanças','Relatórios fiscais','RREO, RGF e respectivos anexos.'],
+['Contabilidade e finanças','Planejamento','PPA, LDO, LOA e relatórios de acompanhamento.'],
+['Licitações e contratos','Licitações','Editais, avisos, resultados, documentos e processos licitatórios.'],
+['Licitações e contratos','Dispensas e inexigibilidades','Processos, justificativas, ratificações e documentos públicos.'],
+['Licitações e contratos','Contratos e aditivos','Contratos, aditivos, vigência, valor, contratado e fiscal.'],
+['Licitações e contratos','Atas de registro de preços','Atas, fornecedores e vigência.'],
+['Convênios, emendas e obras','Emendas parlamentares','Origem, objeto, valores, execução e documentos sem dados pessoais.'],
+['Convênios, emendas e obras','Convênios e transferências','Instrumentos, valores, vigência, execução e prestação de contas.'],
+['Convênios, emendas e obras','Obras públicas','Obra, localização, fonte de recursos, execução física e financeira.'],
+['Ouvidoria e acesso à informação','e-SIC','Pedidos de acesso, respostas, prazos e relatórios estatísticos.'],
+['Ouvidoria e acesso à informação','Ouvidoria','Manifestações, encaminhamentos e relatórios sem exposição de dados pessoais.'],
+['Institucional e controle','Estrutura organizacional','Organograma, competências, contatos e norma de estrutura.'],
+['Institucional e controle','Atos normativos','Leis, decretos, portarias e versões verificadas em PDF.'],
+['Institucional e controle','Prestação de contas','Relatórios e anexos por exercício, com revisão de dados sensíveis.'],
+['Institucional e controle','Controle interno','Relatórios, pareceres e acompanhamento das exigências de transparência.'],
+['Gestão do Portal','Contas de acesso','Solicitações de cadastro, aprovação, perfis e permissões por módulo.'],
+['Gestão do Portal','Publicação e revisão','Conferência de documentos, legibilidade, dados pessoais e publicação.'],
+['Gestão do Portal','Guia do Auditor / PNTP','Evidências por critério, links, pendências e atualização do mapa público.']
+].map((x,i)=>({id:'f'+(i+1),group:x[0],task:x[1],desc:x[2]}));
+const token=new URLSearchParams(location.hash.slice(1)).get('chave');
+let state={},lastUpdated='',loading=false;
+const $=s=>document.querySelector(s);
+function headers(extra={}){return Object.assign({'apikey':KEY,'x-board-token':token,'Content-Type':'application/json'},extra)}
+function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function setError(msg){const e=$('#error');e.hidden=!msg;e.textContent=msg||''}
+function stamp(){if(!lastUpdated)return $('#stamp').textContent='Ainda sem alterações';const d=new Date(lastUpdated);$('#stamp').textContent='Atualizado às '+d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit',second:'2-digit'})}
+function render(){const q=$('#search').value.toLowerCase(),f=$('#filter').value;let visible=0;const groups=[...new Set(TASKS.map(t=>t.group))];$('#app').innerHTML=groups.map(g=>{const list=TASKS.filter(t=>{const s=state[t.id]||{};return t.group===g&&(!q||(t.group+t.task+t.desc).toLowerCase().includes(q))&&(!f||s.person===f)});visible+=list.length;if(!list.length)return '';return '<section class="group"><h2>'+esc(g)+' <small>('+list.length+')</small></h2><div class="grid">'+list.map(t=>{const s=state[t.id]||{};return '<article class="card '+(s.done?'completed':'')+'"><div class="row"><input class="done" type="checkbox" data-done="'+t.id+'" '+(s.done?'checked':'')+'><div><div class="task">'+esc(t.task)+'</div><div class="desc">'+esc(t.desc)+'</div></div></div><label class="label">Responsável<select data-person="'+t.id+'">'+PEOPLE.map(p=>'<option '+(s.person===p?'selected':'')+'>'+esc(p)+'</option>').join('')+'</select></label><label class="label">Observação<input data-note="'+t.id+'" value="'+esc(s.note||'')+'" placeholder="Opcional"></label></article>'}).join('')+'</div></section>'}).join('');$('#empty').style.display=visible?'none':'block';const n=TASKS.filter(t=>state[t.id]?.done).length;$('#count').textContent=n+'/'+TASKS.length+' concluídas';$('#bar').style.width=(n/TASKS.length*100)+'%';stamp()}
+async function load(silent=false){if(!token)return;try{const r=await fetch(API+'/function_assignment_boards?id=eq.'+BOARD+'&select=data,updated_at',{headers:headers()});if(!r.ok)throw new Error('Acesso não autorizado');const rows=await r.json();if(!rows[0])throw new Error('Mapa não encontrado');const remote=rows[0];if(remote.updated_at!==lastUpdated){state=remote.data||{};lastUpdated=remote.updated_at;render()}setError('')}catch(e){if(!silent)setError('Não foi possível carregar o mapa. Verifique a conexão e o link compartilhado.')}} 
+async function save(){if(loading)return;loading=true;$('#stamp').textContent='Salvando…';try{const now=new Date().toISOString(),r=await fetch(API+'/function_assignment_boards?id=eq.'+BOARD,{method:'PATCH',headers:headers({'Prefer':'return=representation'}),body:JSON.stringify({data:state,updated_at:now})});if(!r.ok)throw new Error('save');const rows=await r.json();lastUpdated=rows[0]?.updated_at||now;setError('');stamp()}catch(e){setError('Não foi possível salvar agora. A alteração será perdida se a página for fechada antes de tentar novamente.')}finally{loading=false}}
+function change(e){const id=e.target.dataset.done||e.target.dataset.person||e.target.dataset.note;if(!id)return;state[id]=state[id]||{};if(e.target.dataset.done)state[id].done=e.target.checked;if(e.target.dataset.person)state[id].person=e.target.value;if(e.target.dataset.note)state[id].note=e.target.value;render();save()}
+if(!token){$('#locked').hidden=false}else{$('#locked').hidden=true;$('#content').hidden=false;PEOPLE.slice(1).forEach(p=>$('#filter').insertAdjacentHTML('beforeend','<option>'+esc(p)+'</option>'));$('#app').addEventListener('change',change);$('#search').addEventListener('input',render);$('#filter').addEventListener('change',render);$('#clear').onclick=()=>{$('#search').value='';$('#filter').value='';render()};load();setInterval(()=>load(true),2500)}
+</script>
+</body></html>
