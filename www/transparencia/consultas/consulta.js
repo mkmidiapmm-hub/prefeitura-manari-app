@@ -108,6 +108,7 @@
  const doc=root.document,byId=id=>doc.getElementById(id);
  const slug=location.pathname.replace(/\/index\.html$/,'/').split('/').filter(Boolean).pop();
  const generic=doc.documentElement.dataset.consulta==='modulo',asked=new URLSearchParams(location.search).get('modulo')||'';
+ const requested=new URLSearchParams(location.search).get('registro')||'', exactRecord=generic&&/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(requested)?requested:null;
  const chosen=generic?(/^[a-z][a-z0-9_]{1,50}$/.test(asked)?asked:null):routes[slug], scriptBase=new URL('../../',doc.currentScript.src);
  const head=doc.querySelector('thead tr'),body=doc.querySelector('tbody');
  const legacyColumns=[...head.querySelectorAll('th')].map(th=>({key:'legacy:'+th.textContent,label:th.textContent,link:th.textContent==='Documento'}));
@@ -190,7 +191,7 @@
   const query=norm(byId('query').value);
   filtered=records.filter(r=>(!byId('year').value||r.year===byId('year').value)&&(!byId('month').value||r.date.slice(5,7)===byId('month').value)&&extra.every(x=>!x.select.value||norm(r.cells[x.key])===norm(x.select.value))&&columns.some(c=>norm(r.cells[c.key]).includes(query))).sort((a,b)=>recordOrder(chosen,a,b));
   body.replaceChildren();shown=0;lazy=[];showMore(PAGE);
-  const msg=records.length?filtered.length+' registro(s) encontrado(s).':warnings.length?'Não foi possível confirmar todos os dados da consulta.':'Aguardando publicação dos dados oficiais pelo setor responsável. A ausência de registros não comprova inexistência.';
+  const msg=records.length?filtered.length+' registro(s) encontrado(s).':warnings.length?'Não foi possível confirmar todos os dados da consulta.':exactRecord?'Registro público não localizado ou indisponível.':'Aguardando publicação dos dados oficiais pelo setor responsável. A ausência de registros não comprova inexistência.';
   byId('status').textContent=msg+(warnings.length?' '+warnings.join(' '):'');
   byId('csv').disabled=byId('pdf').disabled=!filtered.length;
   showTotals();
@@ -234,13 +235,13 @@
   }
   // Primeira página informa o total; as demais são pedidas em paralelo (módulos grandes, como despesas, têm milhares de registros).
   let years=null,year=null;
-  if(byYear.includes(chosen)){
+  if(byYear.includes(chosen)&&!exactRecord){
    const now=new Date().getFullYear(),list=[];for(let y=now;y>=2013;y--)list.push(y);
    const counts=await Promise.all(list.map(y=>getRows('portal_records',{select:'id',module:'eq.'+chosen,status:'eq.published','data->>exercise':'eq.'+y,limit:'1'}).then(r=>r.length?y:null,()=>null)));
    years=counts.filter(Boolean).map(String);
    const wanted=new URLSearchParams(location.search).get('ano');year=years.includes(wanted)?wanted:(years[0]||null);
   }
-  const page=offset=>({select:'id,title,summary,data,file_url,source_url,published_at,updated_at',module:'eq.'+chosen,status:'eq.published',...(year?{'data->>exercise':'eq.'+year}:{}),order:'published_at.desc,id.asc',limit:'1000',offset:String(offset)});
+  const page=offset=>({select:'id,title,summary,data,file_url,source_url,published_at,updated_at',module:'eq.'+chosen,status:'eq.published',...(exactRecord?{id:'eq.'+exactRecord}:{}),...(year?{'data->>exercise':'eq.'+year}:{}),order:'published_at.desc,id.asc',limit:'1000',offset:String(offset)});
   const first=await getRows('portal_records',page(0),true);
   const list=[...first.rows];
   if(first.rows.length===1000){
@@ -274,6 +275,7 @@
     records.push(...old.map(r=>({date:String(r.Data||''),year:String(r.Data||'').slice(0,4),updated:legacy.value.atualizado||'',cells:{origin:'Base local histórica',...Object.fromEntries(legacyColumns.map(c=>[c.key,r[c.label]]))}})));
    }
   }else warnings.push('Não foi possível verificar a base local histórica.');
+  if(exactRecord){const all=doc.createElement('a');all.href='/transparencia/publicacoes/?modulo='+encodeURIComponent(chosen);all.textContent='Ver todos os registros desta área';byId('status').after(all);}
   if(!columns.length)columns=legacyColumns;
   groups=presentationGroups(chosen,columns);
   head.replaceChildren(...[...groups.map(g=>g.label),'Documentos e detalhes'].map(label=>{const th=doc.createElement('th');th.scope='col';th.textContent=label;return th;}));

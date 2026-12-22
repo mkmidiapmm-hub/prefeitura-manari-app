@@ -8,7 +8,7 @@
     const b = P.el('button', label); b.type = 'button'; b.dataset.type = key;
     b.onclick = () => { type = key; if (!loading) render(); else mark(); }; $('types').append(b); return b;
   });
-  const mark = () => buttons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.type === type)));
+  const mark = () => { buttons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.type === type))); const name=document.querySelector('.tp-area-name'); if(name) name.textContent=type ? TYPES[type][0] : 'Atos normativos'; };
   function card(r) {
     const a = P.el('article', null, 'decree'); a.id = 'registro-' + r.id;
     a.append(P.el('span', TYPES[r.module][1], 'tag'), P.el('h2', r.title), P.el('p', `Número: ${r.data?.number || 'Não informado'} · Data do documento: ${P.brDate(r.data?.date)}`, 'metadata'));

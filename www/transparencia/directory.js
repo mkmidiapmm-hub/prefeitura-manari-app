@@ -37,7 +37,7 @@
     $('directory-empty').hidden = count > 0;
     if (animate && !matchMedia('(prefers-reduced-motion:reduce)').matches) (list ? $('subjects') : $('directory-groups')).animate?.([{ opacity: 0, transform: list ? 'translateX(-26px)' : 'translateX(26px)' }, { opacity: 1, transform: 'none' }], { duration: 300, easing: 'cubic-bezier(.2,.7,.3,1)' });
   }
-  function reset() { q.value = ''; selected = null; rh = false; }
+  function reset() { window.ManariGlobalSearch?.clear(); q.value = ''; selected = null; rh = false; }
   if (mod) {
     const d = window.ManariServiceDirectory.resolve(mod, new URL('../index.html', location.href));
     if (mod === 'esic' || (mod === 'ouvidoria' && !d.id)) { location.replace(d.url); return; }
@@ -46,6 +46,7 @@
   } else q.value = params.get('q') || '';
   function showResults() {
     render(true);
+    window.ManariGlobalSearch?.search(q.value);
     title.tabIndex = -1;
     title.focus({ preventScroll: true });
     $('consultar').scrollIntoView({ block: 'start' });
@@ -54,7 +55,7 @@
   document.querySelectorAll('.tp-suggest [data-query]').forEach(button => button.addEventListener('click', () => {
     selected = null; rh = false; q.value = button.dataset.query; showResults();
   }));
-  q.addEventListener('input', () => { selected = null; render(); });
+  q.addEventListener('input', () => { window.ManariGlobalSearch?.clear(); selected = null; render(); });
   const leave = () => { reset(); if (location.hash.startsWith('#assunto-')) history.pushState(null, '', location.pathname); render(true); };
   $('directory-clear').onclick = () => { leave(); q.focus({ preventScroll: true }); };
   $('directory-back').onclick = () => { leave(); title.tabIndex = -1; title.focus({ preventScroll: true }); $('consultar').scrollIntoView(); };
@@ -66,5 +67,5 @@
   $('tp-menu-open').onclick = () => menu.showModal(); $('tp-menu-close').onclick = () => menu.close();
   menu.addEventListener('click', e => { if (e.target === menu) menu.close(); });
   $('tp-search').onclick = () => { $('directory-search').scrollIntoView({ block: 'center' }); q.focus({ preventScroll: true }); };
-  render(); if ($('subjects').hidden) requestAnimationFrame(() => $('consultar').scrollIntoView());
+  render(); if (params.get('q') && !mod) window.ManariGlobalSearch?.search(q.value); if ($('subjects').hidden) requestAnimationFrame(() => $('consultar').scrollIntoView());
 })();

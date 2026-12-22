@@ -1,0 +1,36 @@
+/* Rotas públicas fora de /transparencia/: identidade azul, sem alterar os formulários. */
+body.tp-area.tp-attendance,body.tp-area.tp-acts{--blue:#173d7b;--muted:#46627c;--line:#d8e1ec;color:#183452}
+body.tp-area.tp-attendance>main{max-width:1400px}
+body.tp-area.tp-attendance .utility{background:#f5f8fc;color:#46627c;border-color:#d8e1ec}
+body.tp-area.tp-attendance .utility a{color:#173d7b}
+.tp-attendance-tools{display:flex;justify-content:flex-end;align-items:center;gap:12px;padding:4px clamp(14px,4vw,52px) 10px;background:#fff}
+.tp-attendance-tools .test-tag{color:#46627c;border-color:#b7c7da;margin:0}
+.tp-attendance-tools .nav-menu summary{color:#173d7b;background:#eef4fb}
+.tp-attendance-tools .nav-menu{z-index:5}
+.tp-attendance-tools .nav-menu nav a{color:#173d7b}
+body.tp-area.tp-attendance :is(.welcome,.hero){background:#fffffff2;border:1px solid #d8e1ec;border-radius:16px;padding:clamp(18px,3vw,38px);margin:0 0 24px}
+body.tp-area.tp-attendance :is(.welcome,.hero) :is(p,.eyebrow,.welcome-link){color:#46627c!important}
+body.tp-area.tp-attendance :is(.art-ring,.art-bubble,.hero-symbol){background-color:#edf3fb;color:#173d7b;border-color:#d8e1ec}
+body.tp-area.tp-attendance :is(.service-card,.service-icon,.channel-card,.channel-icon,.welcome-art,.site-footer) a{color:#173d7b}
+body.tp-area.tp-attendance :is(.card,.service-card,.channel-card,.contact,.site-footer){border-color:#d8e1ec;color:#183452}
+body.tp-area.tp-attendance :is(.service-card,.channel-card){border-top-color:#173d7b}
+body.tp-area.tp-attendance :is(.service-icon,.channel-icon,.eyebrow){color:#173d7b}
+body.tp-area.tp-attendance .site-footer{background:#f5f8fc!important;border-radius:12px;padding:22px}
+body.tp-area.tp-attendance :is(.welcome-link,.service-link,.card-link){color:#173d7b!important}
+body.tp-area.tp-attendance :is(a.primary,a.cta-primary,button.primary){background:#173d7b!important;color:#fff!important;border-color:#173d7b!important}
+body.tp-area.tp-attendance :is(.account,.login-card,.request,.contact){background-color:#fff}
+body.tp-area.tp-acts>main{max-width:1440px}
+body.tp-area.tp-acts :is(.tag,.eyebrow,.metadata,.copy-note){color:#46627c}
+body.tp-area.tp-acts .tag{background:#edf3fb}
+body.tp-area.tp-acts :is(.publication,.decree-card,article,.filters){border-color:#d8e1ec;background:#fff}
+body.tp-area.tp-acts :is(a.button,button[type=submit],button.primary){background:#173d7b;color:white;border-color:#173d7b}
+body.tp-area.tp-acts :is(a,summary){color:#173d7b}
+body.tp-area.tp-acts a.button{color:#fff}
+body.tp-area.tp-acts footer.wrap{color:#183452;background:#f6f8fb;width:100%;max-width:none;padding:24px 3vw}
+body.tp-area.tp-acts footer a{color:#173d7b}
+@media(max-width:600px){.tp-attendance-tools{padding:6px 12px}.tp-attendance-tools .nav-menu nav{max-width:calc(100vw - 28px)}}
+body.tp-area.tp-attendance :is(.button-link.primary,.button-link.amber){background:#173d7b!important;border-color:#173d7b!important;color:#fff!important}
+body.tp-area.tp-attendance :is(.button-link.outline,.secondary){background:#edf3fb;border-color:#b7c7da;color:#173d7b}
+body.tp-area.tp-attendance :is(.service-card.information,.service-card.manifestation){border-top-color:#173d7b}
+body.tp-area.tp-attendance :is(.service-label,.section-kicker,.contact-label,.text-link,.contact-email,.contact-value){color:#173d7b!important}
+body.tp-area.tp-attendance .esic-note{background:#edf3fb;color:#183452}
