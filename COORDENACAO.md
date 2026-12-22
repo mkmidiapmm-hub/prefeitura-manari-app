@@ -211,3 +211,5 @@ order by d.ano,d.empenho,d.id;
 ```
 
 Frente de auditoria liberada; não altera âmbito da frente de importação financeira com Claude.
+
+**Início da revisão do lote de contratações diretas (22/12/2026, ChatGPT):** Jonathas autorizou avançar. Auditoria somente leitura dos 94 candidatos; frente exclusiva para cadastrar rascunho do contrato 008/2025-PMM, PC 003/2025, PE 001/2025, Martins Combustíveis, extrato AMUPE 18/02/2025. Nenhum ajuste nos empenhos ou no Remessa; não publicar integral ou vínculo não confirmado. Não editar simultaneamente este contrato.
