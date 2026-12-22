@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#173d7b">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Meu contracheque | Portal da Transparência de Manari</title>
+  <style>
+    @font-face{font-family:Montserrat;src:url('/assets/fonts/montserrat-bold.ttf') format('truetype');font-weight:700;font-display:swap}
+    *{box-sizing:border-box}
+    body{margin:0;background:#f3f6fa;color:#183452;font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+    .skip{position:absolute;top:-100px;left:14px;z-index:2;background:#fff;padding:12px;color:#173d7b}
+    .skip:focus{top:12px}
+    .header{background:#173d7b;color:#fff;border-bottom:4px solid #e4ae2d}
+    .header-inner{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:16px clamp(16px,3vw,48px)}
+    .brand{display:flex;align-items:center;gap:18px;color:#fff;text-decoration:none;min-width:0}
+    .logo{position:relative;display:block;width:205px;aspect-ratio:1826/565;overflow:hidden;flex:none}
+    .logo img{position:absolute;width:109.529025%;height:auto;max-width:none;left:-3.285871%;top:-106.017699%}
+    .brand-label{font:700 1rem/1.35 Montserrat,system-ui,sans-serif;max-width:220px}
+    .back{color:#fff;font-weight:700;text-decoration:none;border:1px solid #ffffff80;border-radius:9px;padding:10px 14px;white-space:nowrap}
+    .back:hover{background:#ffffff18}
+    main{padding:24px clamp(16px,3vw,48px) 32px}
+    .breadcrumb{display:flex;gap:8px;flex-wrap:wrap;color:#4f6980;font-size:.86rem;margin:0 0 10px}
+    a{color:#173d7b;text-underline-offset:3px}
+    h1{font:700 clamp(1.65rem,3vw,2.3rem)/1.25 Montserrat,system-ui,sans-serif;color:#173d7b;margin:0 0 6px}
+    .intro{margin:0 0 16px;color:#3e5870}
+    .secure-note{display:flex;align-items:flex-start;gap:10px;background:#e8f0f9;border:1px solid #cddced;border-radius:10px;padding:12px 15px;color:#244b77;font-size:.9rem;margin:0 0 14px}
+    .secure-note strong{display:block}
+    .secure-note svg{flex:none;width:22px;height:22px;margin-top:2px}
+    .viewer{background:white;border:1px solid #d6e1ed;border-radius:14px;overflow:hidden;box-shadow:0 6px 20px #173d7b0b}
+    .viewer iframe{display:block;width:100%;height:max(560px,68vh);border:0;background:#fff}
+    .help{margin:0 0 14px;padding:13px 16px;border:1px solid #d6e1ed;border-radius:10px;background:#fff;color:#3a5570;font-size:.9rem}
+    .help summary{cursor:pointer;font-weight:700;color:#173d7b}
+    .help p{margin:8px 0 0}
+    .help a{font-weight:700;display:inline-flex;align-items:center;min-height:44px}
+    :focus-visible{outline:3px solid #d6a720;outline-offset:3px}
+    @media(max-width:600px){
+      .header-inner{flex-wrap:wrap;gap:10px;padding:12px 14px}
+      .brand{gap:9px;flex:1}
+      .logo{width:130px}
+      .brand-label{font-size:.75rem;max-width:120px}
+      .back{font-size:.8rem;padding:7px 10px}
+      main{padding:18px 13px 24px}
+      .secure-note{padding:11px;gap:8px;font-size:.84rem}
+      .viewer iframe{height:max(620px,80vh)}
+    }
+    @media(forced-colors:active){.header,.viewer,.secure-note,.help{background:Canvas;color:CanvasText}.back{color:LinkText}.logo{background:#173d7b;forced-color-adjust:none}}
+  </style>
+</head>
+<body>
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+  <header class="header">
+    <div class="header-inner">
+      <a href="/transparencia/" class="brand" aria-label="Prefeitura de Manari — Portal da Transparência">
+        <span class="logo"><img src="/assets/prefeitura-manari-branca.png" alt="" width="2000" height="2000"></span>
+        <span class="brand-label">Portal da Transparência</span>
+      </a>
+      <a class="back" href="/transparencia/">← Voltar ao Portal</a>
+    </div>
+  </header>
+  <main id="conteudo">
+    <nav aria-label="Caminho de navegação" class="breadcrumb"><a href="/transparencia/">Portal da Transparência</a><span aria-hidden="true">/</span><span aria-current="page">Meu contracheque</span></nav>
+    <h1>Meu contracheque</h1>
+    <p class="intro">Acesse o demonstrativo de pagamento e os serviços do servidor.</p>
+    <div class="secure-note">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></svg>
+      <div><strong>Área de acesso individual</strong> A autenticação é realizada diretamente pelo sistema integrado da folha. O Portal da Transparência não recebe nem armazena seu CPF, senha ou demonstrativo. Consulte a origem e a alternativa de acesso em Ajuda.</div>
+    </div>
+    <details class="help">
+      <summary>Ajuda e acesso alternativo</summary>
+      <p>Este serviço é integrado ao sistema de folha Município Online, responsável pelo login, recuperação de senha e contracheques. Se o navegador bloquear a tela ou não permitir iniciar a sessão, use o acesso direto ao sistema.</p>
+      <a href="https://www.municipioonline.com.br/pe/prefeitura/manari/servidor/login" target="_blank" rel="noopener noreferrer">Abrir acesso direto ao sistema da folha (nova aba)</a>
+      <p>Para dúvidas sobre a folha, procure o setor de Recursos Humanos da Prefeitura.</p>
+    </details>
+    <section class="viewer" aria-label="Sistema integrado de contracheque">
+      <iframe src="https://www.municipioonline.com.br/pe/prefeitura/manari/servidor/login"
+        title="Acesso individual ao sistema de folha da Prefeitura de Manari"
+        sandbox="allow-forms allow-scripts allow-same-origin allow-downloads allow-popups allow-popups-to-escape-sandbox"
+        referrerpolicy="strict-origin-when-cross-origin"></iframe>
+    </section>
+  </main>
+</body>
+</html>
