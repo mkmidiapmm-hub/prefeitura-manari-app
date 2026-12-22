@@ -9,3 +9,8 @@
 .global-search-link{font-size:.86rem}
 .global-search button{background:#173d7b;color:#fff;border:0;border-radius:8px;font:inherit;font-weight:700;padding:10px 18px;min-height:44px;cursor:pointer}
 .global-search-scope{font-size:.84rem;line-height:1.5;color:#46627c;margin:17px 0 0}
+/* A home conserva uma classe legada verde; os resultados seguem a paleta azul. */
+html:not(.manari-high-contrast) body.manari-emerald #global-search-results .global-search-item a{color:#173d7b!important}
+html.manari-high-contrast #global-search-results{background:#000!important;color:#fff!important}
+html.manari-high-contrast #global-search-results :is(h3,h4,p){color:#fff!important}
+html.manari-high-contrast #global-search-results a{color:#ffef00!important}
