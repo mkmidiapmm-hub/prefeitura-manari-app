@@ -35,3 +35,21 @@ não revisados ou SQL de carga contendo informações pessoais no repositório.
 Fontes externas devem ser integradas por dados oficiais com revisão e deduplicação,
 sem enviar consultas pessoais dos cidadãos a terceiros. A pesquisa não afirma consultar
 dados em sistemas privados ou conteúdos que não estejam indexados.
+
+## Segundo lote e anexos (22/12/2026)
+`indice-documental-lote2-20261222.json`: nove PDFs, 20 páginas, sete por OCR.
+A seleção priorizou trechos normativos e agregados de leis, PPA, LDO e LOA.
+A revisão incompleta de um documento **não** significa que todo o PDF está indexado:
+use `--all` e compare as páginas aprovadas nos manifestos ao retomar um documento parcial.
+Os limites do extrator deixam os maiores PDFs de fora até processamento em partes.
+
+A migração `database/portal-document-search-attachments.sql` (aplicar somente a um
+banco com a versão inicial já instalada) amplia a chave por URL e página, mantendo
+RLS e vínculo exato com o registro. Para anexos, somente linhas inteiras publicadas
+no campo `documents` do módulo `prestacao_contas` podem ser indexadas; a retirada da
+linha ou mudança da versão do registro invalida o resultado. Cada anexo tem título
+e link próprios. Use `--attachments` na listagem; o manifesto de aprovação de anexo
+deve incluir `source_url` e `source_label` exatos. Não aprove páginas automaticamente.
+`indice-documental-anexos-lote1-20261222.json`: seis anexos de 2022–2023, dez páginas
+de notas contábeis agregadas. O rodapé eletrônico de assinatura do TCE foi omitido
+apenas do índice nas páginas explicitamente revisadas, sem alterar os originais.

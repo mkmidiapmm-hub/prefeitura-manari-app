@@ -1,0 +1,116 @@
+{
+  "date": "2026-12-22",
+  "scope": "Segundo lote; cobertura parcial por documento",
+  "documents": [
+    {
+      "id": "84826cba-6f58-4179-8410-11b6d7cac1be",
+      "module": "ldo",
+      "title": "LDO 2024",
+      "sha256": "60876c12eb811f67685fe089d6d963afab10825616b78a96e8ae36fb796575b1",
+      "pages": [
+        1,
+        2
+      ],
+      "page_count": 50,
+      "reason": "Revisão individual das páginas normativas ou de valores agregados; páginas não aprovadas continuam fora do índice."
+    },
+    {
+      "id": "7c8402a7-10d7-4fa5-885a-fbcf2a753f96",
+      "module": "ldo",
+      "title": "LDO 2023",
+      "sha256": "004593d3f7e39b33c8f33332fb4c88a03c574b282b730c76c2d92afc200a97e9",
+      "pages": [
+        1,
+        2
+      ],
+      "page_count": 40,
+      "reason": "Revisão individual das páginas normativas ou de valores agregados; páginas não aprovadas continuam fora do índice."
+    },
+    {
+      "id": "72dcb277-fdbe-4a8b-a627-8643286044e7",
+      "module": "ldo",
+      "title": "LDO 2026 — Lei nº 305/2025",
+      "sha256": "2448d5b307f1bd472b9e3bfc53970134b622e787b64542e9a650920066d5cf85",
+      "pages": [
+        1,
+        2
+      ],
+      "page_count": 52,
+      "reason": "Revisão individual das páginas normativas ou de valores agregados; páginas não aprovadas continuam fora do índice."
+    },
+    {
+      "id": "243b682a-4c6c-482a-92d9-7913ae2f52d9",
+      "module": "leis",
+      "title": "Lei Municipal nº 159/2013",
+      "sha256": "9146678704fafbad898f0a6ddc3a90e408c70aed76b3f009f7063af47ed3a544",
+      "pages": [
+        1,
+        2,
+        5
+      ],
+      "page_count": 30,
+      "reason": "Revisão individual das páginas normativas ou de valores agregados; páginas não aprovadas continuam fora do índice."
+    },
+    {
+      "id": "a577c6cb-e48c-4c46-a557-c30af8f4f1aa",
+      "module": "leis",
+      "title": "Lei Municipal nº 293/2024",
+      "sha256": "c2e94d1f96664cf426e823f9365e2532a7fbb23a105c744214cb52edcfab8d92",
+      "pages": [
+        1,
+        2
+      ],
+      "page_count": 3,
+      "reason": "Revisão individual das páginas normativas ou de valores agregados; páginas não aprovadas continuam fora do índice."
+    },
+    {
+      "id": "08a2357b-4668-4828-a944-8a5f95c1ef7a",
+      "module": "leis",
+      "title": "Lei Municipal nº 119/2009",
+      "sha256": "54876b8a14d9ea2c54c205a76d158f3af00602946b6eae4a95d0f471ec9ac31d",
+      "pages": [
+        1,
+        2,
+        5
+      ],
+      "page_count": 16,
+      "reason": "Revisão individual das páginas normativas ou de valores agregados; páginas não aprovadas continuam fora do índice."
+    },
+    {
+      "id": "60e7f929-be6b-48dd-a733-fae7624d163b",
+      "module": "leis",
+      "title": "Lei Municipal nº 291/2024",
+      "sha256": "2f2e19d538aa33c90e1ab9d3ebb92e2075aa18ad6d18c2e42ef6a69d08ea3d73",
+      "pages": [
+        1
+      ],
+      "page_count": 3,
+      "reason": "Revisão individual das páginas normativas ou de valores agregados; páginas não aprovadas continuam fora do índice."
+    },
+    {
+      "id": "921f65c0-82d8-465c-accf-de495b8df186",
+      "module": "loa",
+      "title": "LOA 2021",
+      "sha256": "342493c1231dd4ef548140f66f56842d42337c49f687a4c73b65ff2e9cb1dda0",
+      "pages": [
+        2,
+        3,
+        4
+      ],
+      "page_count": 5,
+      "reason": "Revisão individual das páginas normativas ou de valores agregados; páginas não aprovadas continuam fora do índice."
+    },
+    {
+      "id": "75e247ea-97c2-42e2-b2de-f662a83bbe1a",
+      "module": "ppa",
+      "title": "PPA 2021",
+      "sha256": "dfeeb9b4ba791ab319a5c6740ca813d189c46e27c8082839d005b49ef5ff7544",
+      "pages": [
+        1,
+        2
+      ],
+      "page_count": 3,
+      "reason": "Revisão individual das páginas normativas ou de valores agregados; páginas não aprovadas continuam fora do índice."
+    }
+  ]
+}

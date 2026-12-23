@@ -1,0 +1,94 @@
+{
+  "date": "2026-12-22",
+  "scope": "Primeiro lote de anexos; cobertura parcial por PDF",
+  "documents": [
+    {
+      "id": "035a5a77-dc87-4e5a-813a-40ed4d6421ab",
+      "module": "prestacao_contas",
+      "title": "Prestação de Contas de Gestão 2022",
+      "source_url": "https://dxvqiiawthxwkypvsxci.supabase.co/storage/v1/object/public/portal-documentos/prestacao_contas/1797646668298-Balan-o-Financeiro-Anexo-13-Prefeitura-2022---vers-o-p-blica.pdf",
+      "source_label": "Balanço Financeiro Anexo 13 Prefeitura 2022   versão pública",
+      "sha256": "7bd05b73334c1829ac388f4d135404b1357ff64ea86231c039464a267c651ca0",
+      "pages": [
+        4
+      ],
+      "page_count": 5,
+      "omit_etce_footer": true,
+      "reason": "Notas explicativas contábeis agregadas, páginas revisadas individualmente; rodapé de assinatura eletrônica do TCE excluído do vetor."
+    },
+    {
+      "id": "035a5a77-dc87-4e5a-813a-40ed4d6421ab",
+      "module": "prestacao_contas",
+      "title": "Prestação de Contas de Gestão 2022",
+      "source_url": "https://dxvqiiawthxwkypvsxci.supabase.co/storage/v1/object/public/portal-documentos/prestacao_contas/1797646895715-Balan-o-Patrimonial-Anexo-14-Prefeitura-2022---vers-o-p-blica.pdf",
+      "source_label": "Balanço Patrimonial Anexo 14 Prefeitura 2022   versão pública",
+      "sha256": "18a09dfd8a5cbd9c08071d8e095e8e2950287d580053c017eda1cda2fb692bb7",
+      "pages": [
+        11,
+        13
+      ],
+      "page_count": 17,
+      "omit_etce_footer": true,
+      "reason": "Notas explicativas contábeis agregadas, páginas revisadas individualmente; rodapé de assinatura eletrônica do TCE excluído do vetor."
+    },
+    {
+      "id": "035a5a77-dc87-4e5a-813a-40ed4d6421ab",
+      "module": "prestacao_contas",
+      "title": "Prestação de Contas de Gestão 2022",
+      "source_url": "https://dxvqiiawthxwkypvsxci.supabase.co/storage/v1/object/public/portal-documentos/prestacao_contas/1797646667647-Balan-o-Or-ament-rio-Anexo-12-Prefeitura-2022---vers-o-p-blica.pdf",
+      "source_label": "Balanço Orçamentário Anexo 12 Prefeitura 2022   versão pública",
+      "sha256": "bfedbd871f1bdb850fa9740078e1c4929fdcf060fdd6b2a8c6df495c63176362",
+      "pages": [
+        12,
+        13
+      ],
+      "page_count": 15,
+      "omit_etce_footer": true,
+      "reason": "Notas explicativas contábeis agregadas, páginas revisadas individualmente; rodapé de assinatura eletrônica do TCE excluído do vetor."
+    },
+    {
+      "id": "753e9f5e-3340-435f-881a-baa35c083e59",
+      "module": "prestacao_contas",
+      "title": "Prestação de Contas de Gestão 2023",
+      "source_url": "https://dxvqiiawthxwkypvsxci.supabase.co/storage/v1/object/public/portal-documentos/prestacao_contas/1797677433576-Balan-o-Or-ament-rio-Anexo-12-Prefeitura-2023---vers-o-p-blica.pdf",
+      "source_label": "Balanço Orçamentário Anexo 12 Prefeitura 2023   versão pública",
+      "sha256": "6484c7fd0e339f002f85e3e5f6a32a1f1b7846845f0a64e59b9aa6e954b84e4a",
+      "pages": [
+        12,
+        13
+      ],
+      "page_count": 15,
+      "omit_etce_footer": true,
+      "reason": "Notas explicativas contábeis agregadas, páginas revisadas individualmente; rodapé de assinatura eletrônica do TCE excluído do vetor."
+    },
+    {
+      "id": "753e9f5e-3340-435f-881a-baa35c083e59",
+      "module": "prestacao_contas",
+      "title": "Prestação de Contas de Gestão 2023",
+      "source_url": "https://dxvqiiawthxwkypvsxci.supabase.co/storage/v1/object/public/portal-documentos/prestacao_contas/1797677441519-Balan-o-Patrimonial-Anexo-14-Prefeitura-2023---vers-o-p-blica.pdf",
+      "source_label": "Balanço Patrimonial Anexo 14 Prefeitura 2023   versão pública",
+      "sha256": "facf5cc0cbc37a8f51b73f18ed0bd49bb15e0c4c629a604e06b7e27166d27521",
+      "pages": [
+        12,
+        14
+      ],
+      "page_count": 18,
+      "omit_etce_footer": true,
+      "reason": "Notas explicativas contábeis agregadas, páginas revisadas individualmente; rodapé de assinatura eletrônica do TCE excluído do vetor."
+    },
+    {
+      "id": "753e9f5e-3340-435f-881a-baa35c083e59",
+      "module": "prestacao_contas",
+      "title": "Prestação de Contas de Gestão 2023",
+      "source_url": "https://dxvqiiawthxwkypvsxci.supabase.co/storage/v1/object/public/portal-documentos/prestacao_contas/1797677434609-Balan-o-Financeiro-Anexo-13-Prefeitura-2023---vers-o-p-blica.pdf",
+      "source_label": "Balanço Financeiro Anexo 13 Prefeitura 2023   versão pública",
+      "sha256": "61f873e0a3104855351cbf32137d749a3dc48e6998c90756b41a0be99ee37b8c",
+      "pages": [
+        6
+      ],
+      "page_count": 7,
+      "omit_etce_footer": true,
+      "reason": "Notas explicativas contábeis agregadas, páginas revisadas individualmente; rodapé de assinatura eletrônica do TCE excluído do vetor."
+    }
+  ]
+}

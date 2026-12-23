@@ -4,7 +4,7 @@ Requer PyMuPDF, Tesseract com idioma por para páginas digitalizadas.
 Entrada: manifesto JSON de registros publicados (id, module, file_url, updated_at).
 Saída: JSON local com resultado por página, SHA-256 e alertas; revisar antes de indexar.
 """
-import argparse, concurrent.futures, hashlib, json, pathlib, re, subprocess, tempfile, unicodedata, urllib.request, urllib.parse
+import argparse, concurrent.futures, hashlib, json, pathlib, re, subprocess, tempfile, unicodedata, urllib.request, urllib.parse, uuid
 import fitz
 
 HOST='dxvqiiawthxwkypvsxci.supabase.co'
@@ -63,6 +63,9 @@ def main():
     with concurrent.futures.ThreadPoolExecutor(max_workers=min(max(args.workers,1),6)) as pool:
         jobs={pool.submit(process,r,args):r for r in records}
         for f in concurrent.futures.as_completed(jobs):
-            row=f.result();(output/(row['id']+'.json')).write_text(json.dumps(row,ensure_ascii=False),encoding='utf-8')
+            row=f.result();id=str(uuid.UUID(row['id']))
+            key=id+'-'+hashlib.sha256(row['file_url'].encode()).hexdigest()[:16] if row.get('source_label') else id
+            if row.get('source_key',key)!=key:raise ValueError('Chave de origem inválida')
+            (output/(key+'.json')).write_text(json.dumps(row,ensure_ascii=False),encoding='utf-8')
             print(row['module'],row['title'],row.get('page_count',0),'páginas',sum(p['status']=='revisar' for p in row['pages']),'candidatas', 'ERRO' if row.get('error') else '',flush=True)
 if __name__=='__main__': main()

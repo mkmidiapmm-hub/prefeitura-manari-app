@@ -79,3 +79,30 @@ test('índice documental explícito, vetores pré-calculados e RLS invalidam doc
  assert.doesNotMatch(sql,/GRANT (?:INSERT|UPDATE|DELETE|ALL).*TO anon/i);
  const m=JSON.parse(file('docs/indice-documental-lote-20261222.json'));assert(m.documents.length>0);for(const x of m.documents){assert.match(x.sha256,/^[0-9a-f]{64}$/);assert(x.pages.length>0);assert(!x.text);}
 });
+
+test('anexos possuem índice por arquivo e página e exigem vínculo exato vigente',()=>{
+ const sql=file('database/portal-document-search.sql');
+ const migration=file('database/portal-document-search-attachments.sql');
+ for(const s of [sql,migration]){
+  assert.match(s,/PRIMARY KEY \(record_id,source_url,page_number\)/);
+  assert.match(s,/r\.module='prestacao_contas'/);
+  assert.match(s,/btrim\(lines\.line,.*\)=portal_document_search_pages\.source_label\|\|' — '\|\|portal_document_search_pages\.source_url/);
+  assert.match(s,/PARTITION BY m\.record_id,m\.source_url/);
+  assert.match(s,/count\(DISTINCT \(record_id,source_url\)\)/);
+ }
+ const m=JSON.parse(file('docs/indice-documental-anexos-lote1-20261222.json'));
+ assert.equal(new Set(m.documents.map(d=>d.id+'|'+d.source_url)).size,6);
+ assert.equal(m.documents.reduce((n,d)=>n+d.pages.length,0),10);
+ for(const x of m.documents){assert(x.source_url.endsWith('.pdf'));assert(x.source_label);assert(x.omit_etce_footer);assert(!x.text);}
+});
+
+test('dois anexos do mesmo registro aparecem como PDFs distintos com páginas próprias',async()=>{
+ const base='https://dxvqiiawthxwkypvsxci.supabase.co/storage/v1/object/public/portal-documentos/prestacao_contas/';
+ const rows=['balanco-financeiro','balanco-orcamentario'].map((name,i)=>({record_id:uuid,module:'prestacao_contas',module_title:'Prestação de Contas',title:name,reference_year:'2022',page_number:i+4,matched_pages:1,method:'text',total:2,source_url:base+name+'.pdf'}));
+ const dom=setup(async(url)=>({ok:true,json:async()=>String(url).endsWith('/portal_search_document_pages')?rows:[]}));
+ const w=dom.window,d=w.document;w.ManariGlobalSearch.search('receitas');await wait();
+ assert.equal(d.querySelectorAll('#global-doc-list article').length,2);
+ assert.deepEqual([...d.querySelectorAll('#global-doc-list a[href*="#page="]')].map(a=>a.href),[base+'balanco-financeiro.pdf#page=4',base+'balanco-orcamentario.pdf#page=5']);
+ assert.match(d.getElementById('global-doc-status').textContent,/2 documentos localizados/);
+ w.close();
+});
