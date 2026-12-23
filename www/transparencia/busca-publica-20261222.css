@@ -27,3 +27,9 @@ html.manari-high-contrast #global-search-results a{color:#ffef00!important}
 @media(max-width:420px){.global-search-filters{grid-template-columns:1fr}.global-search-tabs button{min-width:100%}}
 html.manari-high-contrast .global-search-filters :is(label,select,input){background:#000!important;color:#fff!important}
 html.manari-high-contrast .global-search-tabs button{border:1px solid #fff}
+.global-search-filter-box{margin:12px 0 16px;border:1px solid #b7c7da;border-radius:8px;background:#f7faff}
+.global-search-filter-box summary{min-height:44px;padding:11px 14px;color:#173d7b;font-weight:700;cursor:pointer}
+.global-search-filter-box[open] .global-search-filters{padding:0 12px 12px;margin:0}
+@media(max-width:420px){.global-search-tabs{gap:6px}.global-search-tabs button{flex:1 1 0;min-width:0;white-space:normal;padding:8px 6px;font-size:.85rem;line-height:1.25}}
+html.manari-high-contrast .global-search-filter-box{background:#000;color:#fff;border-color:#fff}
+html.manari-high-contrast .global-search-filter-box summary{color:#fff}

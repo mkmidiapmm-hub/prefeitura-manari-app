@@ -13,7 +13,7 @@
   function create(tag,text,cls){const n=document.createElement(tag);if(text)n.textContent=text;if(cls)n.className=cls;return n;}
   function openTab(key,manual=false){active=key;if(manual)manualTab=true;for(const [name,s]of Object.entries(states)){s.panel.hidden=name!==key;s.tab.setAttribute('aria-pressed',String(name===key));}}
   function resetResults(){for(const s of Object.values(states)){s.seq++;s.controller?.abort();s.offset=0;s.total=null;s.list.replaceChildren();s.status.textContent='';s.more.hidden=true;s.tab.textContent=s.name;}}
-  function clear(){resetResults();query='';box.hidden=true;manualTab=false;mod.value=dept.value=year.value='';openTab('records');}
+  function clear(){resetResults();query='';box.hidden=true;manualTab=false;mod.value=dept.value=year.value='';$('global-search-filter-box').open=false;$('global-search-filter-summary').textContent='Filtrar resultados';openTab('records');}
   function recordUrl(row){
     const id=row.record_id;if(!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id)||!allowed.has(row.module))return '';
     if(row.module==='decretos')return '/decretos/?registro='+encodeURIComponent(id)+'#registro-'+encodeURIComponent(id);
@@ -75,7 +75,7 @@
     if(/@|\d{3}[. -]?\d{3}[. -]?\d{3}[-. ]?\d{2}/.test(query)){status.textContent='Por segurança, pesquise por nome, assunto ou número de ato, sem CPF ou e-mail.';return false;}
     if(!/[\p{L}\p{N}]{2}/u.test(query)){status.textContent='Digite palavras ou números para pesquisar.';return false;}return true;
   }
-  function run(){resetResults();manualTab=false;openTab('records');if(!valid())return;for(const [key,s]of Object.entries(states)){s.more.textContent='Mostrar mais resultados';fetchPage(key);}metadata();}
+  function run(){const activeFilters=Object.values(params()).filter(Boolean).length;$('global-search-filter-summary').textContent=activeFilters?'Filtrar resultados · '+activeFilters+' ativo'+(activeFilters===1?'':'s'):'Filtrar resultados';resetResults();manualTab=false;openTab('records');if(!valid())return;for(const [key,s]of Object.entries(states)){s.more.textContent='Mostrar mais resultados';fetchPage(key);}metadata();}
   function search(value){clear();query=String(value||'').trim();if(!query)return;box.hidden=false;run();}
   for(const [key,s]of Object.entries(states)){s.tab.addEventListener('click',()=>openTab(key,true));s.more.addEventListener('click',()=>{s.more.textContent='Mostrar mais resultados';fetchPage(key);});}
   for(const el of [mod,dept,year])el.addEventListener('change',()=>{if(query)run();});
