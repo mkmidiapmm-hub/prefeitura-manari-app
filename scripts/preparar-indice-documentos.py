@@ -18,12 +18,13 @@ def lexical(text):
 def main():
     p=argparse.ArgumentParser();p.add_argument('reviews');p.add_argument('approvals');p.add_argument('output');p.add_argument('--batch-size',type=int,default=80);a=p.parse_args()
     reviews=pathlib.Path(a.reviews);output=pathlib.Path(a.output);output.mkdir(parents=True,exist_ok=True)
-    manifest=json.load(open(a.approvals));rows=[]
+    manifest=json.loads(pathlib.Path(a.approvals).read_text(encoding='utf-8'));rows=[]
     for entry in manifest['documents']:
         id=str(uuid.UUID(entry['id']))
         source=entry.get('source_url')
         key=id+'-'+hashlib.sha256(source.encode()).hexdigest()[:16] if source else id
-        x=json.load(open(reviews/(key+'.json')))
+        x=json.loads((reviews/(key+'.json')).read_text(encoding='utf-8'))
+        if entry.get('omit_after_total') and not entry.get('omit_contabilis_footer'):raise ValueError('Omissão de assinatura requer rodapé Contabilis')
         label=x.get('source_label')
         if label is not None:
             if source!=x['file_url'] or not 1<=len(label)<=240 or x['module']!='prestacao_contas' or entry.get('source_label')!=label:raise ValueError('Anexo não aprovado')
@@ -42,6 +43,15 @@ def main():
                 footer=re.search(r'\bAssinado por:.*?https://etce[.]tce[.]pe[.]gov[.]br/epp/validaDoc[.]seam.*$',body,re.I|re.S)
                 if not footer or footer.start()<60:raise ValueError('Rodapé eletrônico não identificado')
                 body=body[:footer.start()]
+            if entry.get('omit_contabilis_footer'):
+                footer=re.search(r'\bContabilis - Desenvolvido por 3Tecnos Tecnologia.*$',body,re.I|re.S)
+                if not footer or footer.start()<60:raise ValueError('Rodapé Contabilis não identificado')
+                body=body[:footer.start()]
+                if entry.get('omit_after_total'):
+                    # Somente tabela agregada com três totais, seguida de bloco de assinaturas.
+                    total=re.search(r'Total da Despesa:\s*(?:-?[\d.]+,\d{2}\s+){2}-?[\d.]+,\d{2}\b',body,re.I)
+                    if not total or not re.search(r'\b(?:CONTADOR|PREFEITO|SECRETARI[OA])\b',body[total.end():],re.I):raise ValueError('Total e bloco de assinatura não identificados')
+                    body=body[:total.end()]
             if z['status']!='revisar' or z['method'] not in ('text','ocr') or not lexical(body):raise ValueError('Página sem condições de indexação')
             rows.append('('+','.join([literal(id)+'::uuid',str(n),literal(x['file_url']),literal(x['updated_at'])+'::timestamptz',literal(x['sha256']),literal(z['method']),literal(lexical(body)),literal(label) if label else 'NULL::text'])+')')
     for i in range(0,len(rows),a.batch_size):

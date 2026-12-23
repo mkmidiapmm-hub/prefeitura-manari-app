@@ -1,0 +1,91 @@
+{
+  "date": "2026-12-22",
+  "scope": "Terceiro lote; cobertura parcial por PDF",
+  "documents": [
+    {
+      "id": "1d4d58ff-b7c8-4823-b8e8-de6d120b681b",
+      "module": "loa",
+      "title": "LOA 2026 — Lei nº 307/2025",
+      "sha256": "db907648941c0f2711bd9ef3a9a1f27677856bda979e5bb0088266b4d43b1efc",
+      "pages": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "page_count": 309,
+      "reason": "Páginas normativas e agregadas de planejamento, selecionadas por página; sem o bloco de assinatura."
+    },
+    {
+      "id": "466becb7-59c3-4f73-b543-0f6235e56b30",
+      "module": "loa",
+      "title": "LOA 2025",
+      "sha256": "42f90b984bd61106dd11d41ff33a6bda8434e0b2247a333e0b126842261e7f82",
+      "pages": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "page_count": 210,
+      "reason": "Páginas normativas e agregadas de planejamento, selecionadas por página; sem o bloco de assinatura."
+    },
+    {
+      "id": "7933b8ec-0788-4d23-a30a-4b364e44d69e",
+      "module": "ldo",
+      "title": "LDO 2022 — Lei nº 268/2021",
+      "sha256": "5dac8bbb8b6650a656474cc6df5958887cb6a378f497478668e918845a88383d",
+      "pages": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "page_count": 40,
+      "reason": "Páginas normativas e agregadas de planejamento, selecionadas por página; sem o bloco de assinatura.",
+      "omit_etce_footer": true
+    },
+    {
+      "id": "85066797-ba70-46c5-a347-75d626a93c49",
+      "module": "ppa",
+      "title": "PPA 2026–2029 — Lei nº 306/2025",
+      "sha256": "49ee865063e90c00b1afacd00ff2760a81126be300638e9d90c42efd5ebe5912",
+      "pages": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "page_count": 116,
+      "reason": "Páginas normativas e agregadas de planejamento, selecionadas por página; sem o bloco de assinatura."
+    },
+    {
+      "id": "b62d5da2-be24-4c70-9355-3db98094cdb4",
+      "module": "ldo",
+      "title": "LDO 2025",
+      "sha256": "13f035f4d663545b843d53100470fb785b02d6f956c3c47ae4705c2835419cea",
+      "pages": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "page_count": 62,
+      "reason": "Páginas normativas e agregadas de planejamento, selecionadas por página; sem o bloco de assinatura."
+    },
+    {
+      "id": "ff4343ac-6706-4df4-9bda-509786a64dc5",
+      "module": "ppa",
+      "title": "PPA 2025",
+      "sha256": "c2e94d1f96664cf426e823f9365e2532a7fbb23a105c744214cb52edcfab8d92",
+      "pages": [
+        1,
+        2
+      ],
+      "page_count": 3,
+      "reason": "Páginas normativas e agregadas de planejamento, selecionadas por página; sem o bloco de assinatura."
+    }
+  ]
+}

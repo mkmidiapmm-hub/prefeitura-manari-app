@@ -33,8 +33,13 @@ def process(rec, args):
         out['sha256']=hashlib.sha256(data).hexdigest()
         doc=fitz.open(stream=data,filetype='pdf')
         out['page_count']=len(doc)
-        if len(doc)>args.max_pages: raise ValueError('documento excede limite do lote')
-        for i,page in enumerate(doc):
+        start=args.start_page
+        end=min(args.end_page if args.end_page is not None else len(doc),len(doc))
+        if not 1<=start<=end: raise ValueError('intervalo de páginas fora do documento')
+        if end-start+1>args.max_pages: raise ValueError('intervalo excede limite do lote')
+        out['review_range']=[start,end]
+        for i in range(start-1,end):
+            page=doc[i]
             text=page.get_text()
             method='text'
             # OCR apenas quando a camada textual é ausente; nunca aprovar automaticamente.
@@ -56,8 +61,12 @@ def main():
     parser=argparse.ArgumentParser()
     parser.add_argument('manifest');parser.add_argument('output');parser.add_argument('--modules',nargs='+',default=['leis','rreo','rgf'])
     parser.add_argument('--max-pages',type=int,default=60);parser.add_argument('--ocr',action='store_true');parser.add_argument('--tessdata')
+    parser.add_argument('--start-page',type=int,default=1,help='Primeira página (numeração original, a partir de 1)')
+    parser.add_argument('--end-page',type=int,help='Última página inclusiva, para revisão em lotes')
     parser.add_argument('--workers',type=int,default=4);parser.add_argument('--limit',type=int,default=200)
     args=parser.parse_args()
+    if args.start_page<1 or args.max_pages<1 or (args.end_page is not None and args.end_page<args.start_page):
+        parser.error('intervalo de páginas inválido')
     records=[r for r in json.load(open(args.manifest)) if r['module'] in args.modules][:args.limit]
     output=pathlib.Path(args.output);output.mkdir(parents=True,exist_ok=True)
     with concurrent.futures.ThreadPoolExecutor(max_workers=min(max(args.workers,1),6)) as pool:

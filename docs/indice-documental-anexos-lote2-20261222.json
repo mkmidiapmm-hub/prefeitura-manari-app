@@ -1,0 +1,292 @@
+{
+  "date": "2026-12-22",
+  "scope": "Segundo lote de anexos; cobertura parcial por PDF",
+  "documents": [
+    {
+      "id": "035a5a77-dc87-4e5a-813a-40ed4d6421ab",
+      "module": "prestacao_contas",
+      "title": "Prestação de Contas de Gestão 2022",
+      "source_url": "https://dxvqiiawthxwkypvsxci.supabase.co/storage/v1/object/public/portal-documentos/prestacao_contas/1797646897320-Demonstra-o-das-Varia-es-Patrimoniais-Anexo-15-Prefeitura-2022---vers-o-p-blica.pdf",
+      "source_label": "Demonstração das Variações Patrimoniais Anexo 15 Prefeitura 2022   versão pública",
+      "sha256": "69b0e3b1b0ce76fe24078e0530e7dd69817eb337adf3c23366435108a41451b0",
+      "pages": [
+        9,
+        10
+      ],
+      "page_count": 12,
+      "omit_etce_footer": true,
+      "reason": "Notas explicativas de contabilidade agregada, selecionadas por tema e página; rodapé eletrônico omitido do índice."
+    },
+    {
+      "id": "035a5a77-dc87-4e5a-813a-40ed4d6421ab",
+      "module": "prestacao_contas",
+      "title": "Prestação de Contas de Gestão 2022",
+      "source_url": "https://dxvqiiawthxwkypvsxci.supabase.co/storage/v1/object/public/portal-documentos/prestacao_contas/1797648376606-Balan-o-Financeiro-Anexo-13-Fundos-Municipais-2022---vers-o-p-blica.pdf",
+      "source_label": "Balanço Financeiro Anexo 13 Fundos Municipais 2022   versão pública",
+      "sha256": "74b4ccb5412bb0eed0d987181a634c966c4925d39ffe6e1965c14222bb4da9a6",
+      "pages": [
+        4
+      ],
+      "page_count": 17,
+      "omit_etce_footer": true,
+      "reason": "Notas explicativas de contabilidade agregada, selecionadas por tema e página; rodapé eletrônico omitido do índice."
+    },
+    {
+      "id": "035a5a77-dc87-4e5a-813a-40ed4d6421ab",
+      "module": "prestacao_contas",
+      "title": "Prestação de Contas de Gestão 2022",
+      "source_url": "https://dxvqiiawthxwkypvsxci.supabase.co/storage/v1/object/public/portal-documentos/prestacao_contas/1797648554745-Balan-o-Patrimonial-Anexo-14-Fundos-Municipais-2022---vers-o-p-blica.pdf",
+      "source_label": "Balanço Patrimonial Anexo 14 Fundos Municipais 2022   versão pública",
+      "sha256": "20c11c452d64b127f550864890f38ba6fb4e5c9d6ba0993cc30820cd7dccbf15",
+      "pages": [
+        10,
+        12
+      ],
+      "page_count": 47,
+      "omit_etce_footer": true,
+      "reason": "Notas explicativas de contabilidade agregada, selecionadas por tema e página; rodapé eletrônico omitido do índice."
+    },
+    {
+      "id": "035a5a77-dc87-4e5a-813a-40ed4d6421ab",
+      "module": "prestacao_contas",
+      "title": "Prestação de Contas de Gestão 2022",
+      "source_url": "https://dxvqiiawthxwkypvsxci.supabase.co/storage/v1/object/public/portal-documentos/prestacao_contas/1797648553838-Balan-o-Or-ament-rio-Anexo-12-Fundos-Municipais-2022---vers-o-p-blica.pdf",
+      "source_label": "Balanço Orçamentário Anexo 12 Fundos Municipais 2022   versão pública",
+      "sha256": "c10c2c7588360b99c36c08a4fe9af4095fef97071e3dc36bc4cf87d00c1f90fd",
+      "pages": [
+        8,
+        9
+      ],
+      "page_count": 36,
+      "omit_etce_footer": true,
+      "reason": "Notas explicativas de contabilidade agregada, selecionadas por tema e página; rodapé eletrônico omitido do índice."
+    },
+    {
+      "id": "035a5a77-dc87-4e5a-813a-40ed4d6421ab",
+      "module": "prestacao_contas",
+      "title": "Prestação de Contas de Gestão 2022",
+      "source_url": "https://dxvqiiawthxwkypvsxci.supabase.co/storage/v1/object/public/portal-documentos/prestacao_contas/1797648555706-Demonstra-o-das-Varia-es-Patrimoniais-Anexo-15-Fundos-Municipais-2022---vers-o-p-blica.pdf",
+      "source_label": "Demonstração das Variações Patrimoniais Anexo 15 Fundos Municipais 2022   versão pública",
+      "sha256": "d47de9748b8d34aa52c800f9ac172ff44073c21c372ff5cc8eca041cbf7d73fc",
+      "pages": [
+        6,
+        7
+      ],
+      "page_count": 25,
+      "omit_etce_footer": true,
+      "reason": "Notas explicativas de contabilidade agregada, selecionadas por tema e página; rodapé eletrônico omitido do índice."
+    },
+    {
+      "id": "16d6f440-2599-47b8-bdc2-01516928831f",
+      "module": "prestacao_contas",
+      "title": "Prestação de Contas de Governo 2022",
+      "source_url": "https://dxvqiiawthxwkypvsxci.supabase.co/storage/v1/object/public/portal-documentos/prestacao_contas/1797646920203-Demonstra-o-das-Varia-es-Patrimoniais-Anexo-15-consolidado-2022---vers-o-p-blica.pdf",
+      "source_label": "Demonstração das Variações Patrimoniais Anexo 15 consolidado 2022   versão pública",
+      "sha256": "82e5a6b07e25c47a3d69aa4bb56c5f575207dab97f96ebbb86f3703cbbd50ee9",
+      "pages": [
+        9,
+        10
+      ],
+      "page_count": 12,
+      "omit_etce_footer": true,
+      "reason": "Notas explicativas de contabilidade agregada, selecionadas por tema e página; rodapé eletrônico omitido do índice."
+    },
+    {
+      "id": "16d6f440-2599-47b8-bdc2-01516928831f",
+      "module": "prestacao_contas",
+      "title": "Prestação de Contas de Governo 2022",
+      "source_url": "https://dxvqiiawthxwkypvsxci.supabase.co/storage/v1/object/public/portal-documentos/prestacao_contas/1797646686478-Balan-o-Financeiro-Anexo-13-consolidado-2022---vers-o-p-blica.pdf",
+      "source_label": "Balanço Financeiro Anexo 13 consolidado 2022   versão pública",
+      "sha256": "54e539ee54d6ea7be4850b70257ab95ae61d771935eab90654d8ef31ee605cfa",
+      "pages": [
+        4
+      ],
+      "page_count": 6,
+      "omit_etce_footer": true,
+      "reason": "Notas explicativas de contabilidade agregada, selecionadas por tema e página; rodapé eletrônico omitido do índice."
+    },
+    {
+      "id": "16d6f440-2599-47b8-bdc2-01516928831f",
+      "module": "prestacao_contas",
+      "title": "Prestação de Contas de Governo 2022",
+      "source_url": "https://dxvqiiawthxwkypvsxci.supabase.co/storage/v1/object/public/portal-documentos/prestacao_contas/1797646685944-Balan-o-Or-ament-rio-Anexo-12-consolidado-2022---vers-o-p-blica.pdf",
+      "source_label": "Balanço Orçamentário Anexo 12 consolidado 2022   versão pública",
+      "sha256": "2ebdf398f8aee0646ae2360fb4d472c884389224a100295e3350f67d84412797",
+      "pages": [
+        11,
+        12
+      ],
+      "page_count": 15,
+      "omit_etce_footer": true,
+      "reason": "Notas explicativas de contabilidade agregada, selecionadas por tema e página; rodapé eletrônico omitido do índice."
+    },
+    {
+      "id": "16d6f440-2599-47b8-bdc2-01516928831f",
+      "module": "prestacao_contas",
+      "title": "Prestação de Contas de Governo 2022",
+      "source_url": "https://dxvqiiawthxwkypvsxci.supabase.co/storage/v1/object/public/portal-documentos/prestacao_contas/1797646919044-Balan-o-Patrimonial-Anexo-14-consolidado-2022---vers-o-p-blica.pdf",
+      "source_label": "Balanço Patrimonial Anexo 14 consolidado 2022   versão pública",
+      "sha256": "f9f9cf5a8ae9438a81154049689ca83c77bd4d99198b819f04bf260abb36e117",
+      "pages": [
+        15
+      ],
+      "page_count": 21,
+      "omit_etce_footer": true,
+      "reason": "Notas explicativas de contabilidade agregada, selecionadas por tema e página; rodapé eletrônico omitido do índice."
+    },
+    {
+      "id": "753e9f5e-3340-435f-881a-baa35c083e59",
+      "module": "prestacao_contas",
+      "title": "Prestação de Contas de Gestão 2023",
+      "source_url": "https://dxvqiiawthxwkypvsxci.supabase.co/storage/v1/object/public/portal-documentos/prestacao_contas/1797678151567-Demonstra-o-das-Varia-es-Patrimoniais-Fundos-Municipais-2023---vers-o-p-blica.pdf",
+      "source_label": "Demonstração das Variações Patrimoniais Fundos Municipais 2023   versão pública",
+      "sha256": "2324d28414826dad6249332db78473c7b9faeb3c8d687084d97099aa3a318955",
+      "pages": [
+        6,
+        7
+      ],
+      "page_count": 25,
+      "omit_etce_footer": true,
+      "reason": "Notas explicativas de contabilidade agregada, selecionadas por tema e página; rodapé eletrônico omitido do índice."
+    },
+    {
+      "id": "753e9f5e-3340-435f-881a-baa35c083e59",
+      "module": "prestacao_contas",
+      "title": "Prestação de Contas de Gestão 2023",
+      "source_url": "https://dxvqiiawthxwkypvsxci.supabase.co/storage/v1/object/public/portal-documentos/prestacao_contas/1797678152493-Balan-o-Or-ament-rio-Anexo-12-Fundos-Municipais-2023---vers-o-p-blica.pdf",
+      "source_label": "Balanço Orçamentário Anexo 12 Fundos Municipais 2023   versão pública",
+      "sha256": "6fa3a54837df87224c581b80c9f5f6fa38759842af1b685bed477caf27004d39",
+      "pages": [
+        8,
+        9
+      ],
+      "page_count": 30,
+      "omit_etce_footer": true,
+      "reason": "Notas explicativas de contabilidade agregada, selecionadas por tema e página; rodapé eletrônico omitido do índice."
+    },
+    {
+      "id": "753e9f5e-3340-435f-881a-baa35c083e59",
+      "module": "prestacao_contas",
+      "title": "Prestação de Contas de Gestão 2023",
+      "source_url": "https://dxvqiiawthxwkypvsxci.supabase.co/storage/v1/object/public/portal-documentos/prestacao_contas/1797678149219-Balan-o-Financeiro-Anexo-13-Fundos-Municipais-2023---vers-o-p-blica.pdf",
+      "source_label": "Balanço Financeiro Anexo 13 Fundos Municipais 2023   versão pública",
+      "sha256": "2e2049067a79d6be05b986c5da15404912c62e77e0bb646c9741172f60d605db",
+      "pages": [
+        6
+      ],
+      "page_count": 22,
+      "omit_etce_footer": true,
+      "reason": "Notas explicativas de contabilidade agregada, selecionadas por tema e página; rodapé eletrônico omitido do índice."
+    },
+    {
+      "id": "753e9f5e-3340-435f-881a-baa35c083e59",
+      "module": "prestacao_contas",
+      "title": "Prestação de Contas de Gestão 2023",
+      "source_url": "https://dxvqiiawthxwkypvsxci.supabase.co/storage/v1/object/public/portal-documentos/prestacao_contas/1797677440587-Demonstra-o-das-Varia-es-Patrimoniais-Anexo-15-Prefeitura-2023---vers-o-p-blica.pdf",
+      "source_label": "Demonstração das Variações Patrimoniais Anexo 15 Prefeitura 2023   versão pública",
+      "sha256": "b321b5816364fde6127131237ed437495d79929d7a242ab8a23065cb2943dfc6",
+      "pages": [
+        9,
+        10
+      ],
+      "page_count": 12,
+      "omit_etce_footer": true,
+      "reason": "Notas explicativas de contabilidade agregada, selecionadas por tema e página; rodapé eletrônico omitido do índice."
+    },
+    {
+      "id": "753e9f5e-3340-435f-881a-baa35c083e59",
+      "module": "prestacao_contas",
+      "title": "Prestação de Contas de Gestão 2023",
+      "source_url": "https://dxvqiiawthxwkypvsxci.supabase.co/storage/v1/object/public/portal-documentos/prestacao_contas/1797678153097-Balan-o-Patrimonial-Anexo-14-Fundos-Municipais-2023---vers-o-p-blica.pdf",
+      "source_label": "Balanço Patrimonial Anexo 14 Fundos Municipais 2023   versão pública",
+      "sha256": "4a759f0b3f728521427b809fe0a9bdd4cd5c11cbc0be79b18c36f68fb77504ec",
+      "pages": [
+        10,
+        12
+      ],
+      "page_count": 47,
+      "omit_etce_footer": true,
+      "reason": "Notas explicativas de contabilidade agregada, selecionadas por tema e página; rodapé eletrônico omitido do índice."
+    },
+    {
+      "id": "d3c0154b-18f4-48a2-9ba9-64407286d810",
+      "module": "prestacao_contas",
+      "title": "Prestação de Contas de Governo 2024",
+      "source_url": "https://dxvqiiawthxwkypvsxci.supabase.co/storage/v1/object/public/portal-documentos/prestacao_contas/1797679702594-Demonstrativo-da-Despesa-por-Natureza-Consolidado-2024.pdf",
+      "source_label": "Demonstrativo da Despesa por Natureza Consolidado 2024",
+      "sha256": "276912e5f64219d9969ee4eaba2c7df32e732caa01128666684d4ad2008fde20",
+      "pages": [
+        1
+      ],
+      "page_count": 1,
+      "omit_etce_footer": true,
+      "omit_contabilis_footer": true,
+      "reason": "Tabela orçamentária agregada de 2024, selecionada por página; sem rodapé eletrônico, chave do relatório ou bloco de assinatura."
+    },
+    {
+      "id": "d3c0154b-18f4-48a2-9ba9-64407286d810",
+      "module": "prestacao_contas",
+      "title": "Prestação de Contas de Governo 2024",
+      "source_url": "https://dxvqiiawthxwkypvsxci.supabase.co/storage/v1/object/public/portal-documentos/prestacao_contas/1797679703845-Demonstrativo-da-Despesa-por-Fun-o-e-Programa-por-Fonte-Consolidado-2024.pdf",
+      "source_label": "Demonstrativo da Despesa por Função e Programa por Fonte Consolidado 2024",
+      "sha256": "784eade378898b2d44e9560ac30e390b3e28fd4139174ae5b65967573549ba09",
+      "pages": [
+        1
+      ],
+      "page_count": 2,
+      "omit_etce_footer": true,
+      "omit_contabilis_footer": true,
+      "reason": "Tabela orçamentária agregada de 2024, selecionada por página; sem rodapé eletrônico, chave do relatório ou bloco de assinatura."
+    },
+    {
+      "id": "d3c0154b-18f4-48a2-9ba9-64407286d810",
+      "module": "prestacao_contas",
+      "title": "Prestação de Contas de Governo 2024",
+      "source_url": "https://dxvqiiawthxwkypvsxci.supabase.co/storage/v1/object/public/portal-documentos/prestacao_contas/1797679703078-Demonstrativo-da-Despesa-por-Fun-o-e-Programa-Consolidado-2024.pdf",
+      "source_label": "Demonstrativo da Despesa por Função e Programa Consolidado 2024",
+      "sha256": "5dfcbd78adce018a9f7c6f58af9f9ecc8b393e1d9d8ebaae419336e1da66a424",
+      "pages": [
+        1,
+        2,
+        3
+      ],
+      "page_count": 4,
+      "omit_etce_footer": true,
+      "omit_contabilis_footer": true,
+      "reason": "Tabela orçamentária agregada de 2024, selecionada por página; sem rodapé eletrônico, chave do relatório ou bloco de assinatura."
+    },
+    {
+      "id": "d71ef9a8-2fd8-4232-9a4b-7679ff81d88a",
+      "module": "prestacao_contas",
+      "title": "Prestação de Contas de Gestão 2024",
+      "source_url": "https://dxvqiiawthxwkypvsxci.supabase.co/storage/v1/object/public/portal-documentos/prestacao_contas/1797679284820-Demonstrativo-da-Despesa-por-Fun-o-e-Programa-Prefeitura-2024.pdf",
+      "source_label": "Demonstrativo da Despesa por Função e Programa Prefeitura 2024",
+      "sha256": "0990a720c48d000f68dea0a5190904d62c2ac8421b816672715a3da5664f7448",
+      "pages": [
+        1
+      ],
+      "page_count": 2,
+      "omit_etce_footer": true,
+      "omit_contabilis_footer": true,
+      "reason": "Tabela orçamentária agregada de 2024, selecionada por página; sem rodapé eletrônico, chave do relatório ou bloco de assinatura."
+    },
+    {
+      "id": "d71ef9a8-2fd8-4232-9a4b-7679ff81d88a",
+      "module": "prestacao_contas",
+      "title": "Prestação de Contas de Gestão 2024",
+      "source_url": "https://dxvqiiawthxwkypvsxci.supabase.co/storage/v1/object/public/portal-documentos/prestacao_contas/1797679285231-Demonstrativo-da-Despesa-por-Fun-es-Fundos-Municipais-2024.pdf",
+      "source_label": "Demonstrativo da Despesa por Funções Fundos Municipais 2024",
+      "sha256": "be5da3361f1476a10ab569f5a5e08b56d1113c001e98e785a2d7a476e0075b3a",
+      "pages": [
+        1,
+        2,
+        3
+      ],
+      "page_count": 3,
+      "omit_etce_footer": true,
+      "omit_contabilis_footer": true,
+      "reason": "Tabela orçamentária agregada de 2024, selecionada por página; sem rodapé eletrônico, chave do relatório ou bloco de assinatura.",
+      "omit_after_total": true
+    }
+  ]
+}

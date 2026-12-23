@@ -53,3 +53,26 @@ deve incluir `source_url` e `source_label` exatos. Não aprove páginas automati
 `indice-documental-anexos-lote1-20261222.json`: seis anexos de 2022–2023, dez páginas
 de notas contábeis agregadas. O rodapé eletrônico de assinatura do TCE foi omitido
 apenas do índice nas páginas explicitamente revisadas, sem alterar os originais.
+
+## Terceiro lote e segundo lote de anexos (22/12/2026)
+Manifestos `indice-documental-lote3-20261222.json` (6 documentos de planejamento,
+24 páginas) e `indice-documental-anexos-lote2-20261222.json` (19 anexos, 33 páginas).
+São páginas normativas, notas contábeis e demonstrativos de valores agregados:
+LOA 2025/2026, LDO 2022/2025, PPA 2025/2026–2029 e prestações de contas de 2022–2024.
+As outras páginas não ficam automaticamente aprovadas. Dois arquivos LOA com bloco
+de assinatura digital incorporado foram retidos nesta revisão.
+
+O extrator agora permite revisar PDFs grandes por intervalo inclusivo
+(páginas originais preservadas, SHA-256 do arquivo inteiro):
+```sh
+python scripts/indexar-documentos-publicos.py /tmp/manifesto.json /tmp/revisao-1-15 --modules loa ppa ldo --start-page 1 --end-page 15 --max-pages 15
+```
+Use diretórios separados para cada intervalo, pois o arquivo JSON por origem é
+substituído ao repetir uma execução no mesmo diretório. Para retomar documentos
+parciais, use `--all` na listagem e compare as páginas aprovadas.
+Para tabelas Contabilis verificadas, a aprovação explícita `omit_contabilis_footer`
+exclui o rodapé e a chave do relatório; `omit_after_total` só funciona em conjunto
+com ela quando a página contém três totais agregados e bloco de assinatura
+identificado. Nenhum texto residual de assinatura é aprovado automaticamente.
+O arquivo original nunca é modificado. Testes locais: `python tests/test_document_index_tools.py`
+(requer PyMuPDF), além da suíte Node do projeto.
