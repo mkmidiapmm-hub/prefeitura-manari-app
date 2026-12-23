@@ -11,7 +11,7 @@ function setup(fetch){
 }
 test('busca consulta RPC pública por POST, pagina e abre registro específico',async()=>{
  const calls=[],row={record_id:uuid,module:'contratos',module_title:'Contratos',title:'Contrato de teste',reference_year:'2026',total:26};
- const dom=setup(async(url,opts)=>{calls.push([url,opts]);return {ok:true,json:async()=>Array.from({length:JSON.parse(opts.body).p_offset?1:25},()=>row)};});
+ const dom=setup(async(url,opts)=>{if(!String(url).endsWith('/portal_global_search'))return {ok:true,json:async()=>[]};calls.push([url,opts]);return {ok:true,json:async()=>Array.from({length:JSON.parse(opts.body).p_offset?1:25},()=>row)};});
  const w=dom.window,d=w.document;w.ManariGlobalSearch.search('Nome de teste');await wait();
  assert.equal(calls.length,1);assert.equal(calls[0][1].method,'POST');assert.equal(JSON.parse(calls[0][1].body).p_query,'Nome de teste');
  assert.equal(d.querySelectorAll('.global-search-item').length,25);
@@ -21,13 +21,13 @@ test('busca consulta RPC pública por POST, pagina e abre registro específico',
  assert.equal(d.getElementById('global-search-more').hidden,true);w.ManariGlobalSearch.clear();assert.equal(d.getElementById('global-search-results').hidden,true);w.close();
 });
 test('erro não se confunde com ausência; busca não envia CPF ou e-mail',async()=>{
- let n=0;const dom=setup(async()=>{n++;return {ok:false};});const w=dom.window,d=w.document;
+ let n=0;const dom=setup(async(url)=>{if(String(url).endsWith('/portal_global_search'))n++;return {ok:false};});const w=dom.window,d=w.document;
  w.ManariGlobalSearch.search('123.456.789-00');await wait();assert.equal(n,0);
  w.ManariGlobalSearch.search('teste@example.test');await wait();assert.equal(n,0);
  w.ManariGlobalSearch.search('Contrato');await wait();assert.equal(n,1);assert.match(d.getElementById('global-search-status').textContent,/Não foi possível/);w.close();
 });
 test('resposta tardia não aparece depois de limpar ou trocar pesquisa',async()=>{
- let finish;const dom=setup(()=>new Promise(r=>{finish=r;}));const w=dom.window,d=w.document;
+ let finish;const dom=setup(url=>String(url).endsWith('/portal_global_search')?new Promise(r=>{finish=r;}):Promise.resolve({ok:true,json:async()=>[]}));const w=dom.window,d=w.document;
  w.ManariGlobalSearch.search('Contrato');w.ManariGlobalSearch.clear();finish({ok:true,json:async()=>[{record_id:uuid,module:'contratos',module_title:'Contratos',title:'Teste',total:1}]});await wait();
  assert.equal(d.querySelectorAll('.global-search-item').length,0);assert.equal(d.getElementById('global-search-results').hidden,true);w.close();
 });
@@ -45,4 +45,37 @@ test('SQL tem restrição expressa de publicação, invoker e lista de módulos 
  assert.match(sql,/SECURITY INVOKER/);assert.match(sql,/r\.status='published'/);assert.match(sql,/r\.module IN/);assert.match(sql,/v\.key IN/);
  assert.doesNotMatch(sql,/'saude_filas'|'creches'|'esic_sigilo'|'ouvidoria'|'esic'|'cpf'|'email'|'password'/);
  assert.match(sql,/GRANT EXECUTE.*TO anon, authenticated/);assert.match(file(root+'consultas/consulta.js'),/exactRecord\?\{id:'eq\.'\+exactRecord\}/);
+});
+test('PDF é localizado pela pesquisa textual e abre página exata; resultados documentais não confundem as contagens',async()=>{
+ const calls=[],docRow={record_id:uuid,module:'leis',module_title:'Leis',title:'Lei de teste',reference_year:'2026',page_number:3,matched_pages:2,method:'ocr',total:1,source_url:'https://dxvqiiawthxwkypvsxci.supabase.co/storage/v1/object/public/portal-documentos/leis/teste.pdf'};
+ const dom=setup(async(url,opts)=>{calls.push([String(url),opts]);return {ok:true,json:async()=>String(url).endsWith('/portal_search_document_pages')?[docRow]:[]};});
+ const w=dom.window,d=w.document;w.ManariGlobalSearch.search('reparcelamento');await wait();
+ assert.equal(d.getElementById('global-search-panel-documents').hidden,false);assert.match(d.getElementById('global-doc-status').textContent,/1 documento localizado/);
+ assert.match(d.querySelector('#global-doc-list a[href*="page=3"]').href,/#page=3$/);
+ assert.match(d.getElementById('global-doc-list').textContent,/OCR/);assert.match(d.getElementById('global-search-status').textContent,/Nenhum registro/);
+ assert.equal(calls.filter(([u])=>u.endsWith('/portal_search_document_pages')).length,1);w.close();
+});
+test('filtros são enviados ao banco para toda a pesquisa, e não apenas para a página carregada',async()=>{
+ const calls=[];const dom=setup(async(url,opts)=>{calls.push([String(url),opts]);return {ok:true,json:async()=>String(url).includes('portal_module_schemas')?[{module:'contratos',title:'Contratos'}]:[]};});
+ const w=dom.window,d=w.document;w.ManariGlobalSearch.search('Martins');await wait();
+ const module=d.getElementById('global-search-module'),year=d.getElementById('global-search-year'),dept=d.getElementById('global-search-department');
+ module.value='contratos';year.value='2026';dept.value='licitacoes';module.dispatchEvent(new w.Event('change'));await wait();
+ for(const end of ['/portal_global_search_filtered','/portal_search_document_pages']){
+  const req=calls.filter(([u])=>u.endsWith(end)).at(-1);assert(req);
+  const p=JSON.parse(req[1].body);assert.equal(p.p_module,'contratos');assert.equal(p.p_year,'2026');assert.equal(p.p_department,'licitacoes');
+ }
+ w.close();
+});
+test('não apresenta URL fora do armazenamento público autorizado',async()=>{
+ const row={record_id:uuid,module:'leis',title:'Inseguro',module_title:'Leis',source_url:'https://example.test/falso.pdf',page_number:1,method:'text',total:1};
+ const dom=setup(async(url)=>({ok:true,json:async()=>String(url).endsWith('/portal_search_document_pages')?[row]:[]}));
+ const w=dom.window;w.ManariGlobalSearch.search('lei');await wait();assert.equal(w.document.querySelectorAll('#global-doc-list article').length,0);w.close();
+});
+test('índice documental explícito, vetores pré-calculados e RLS invalidam documentos retirados ou alterados',()=>{
+ const sql=file('database/portal-document-search.sql');
+ assert.match(sql,/ENABLE ROW LEVEL SECURITY/);assert.match(sql,/USING gin\(search_vector\)/);
+ assert.match(sql,/r\.status='published'/);assert.match(sql,/r\.file_url=portal_document_search_pages\.source_url/);
+ assert.match(sql,/r\.updated_at=portal_document_search_pages\.record_updated_at/);assert.match(sql,/SECURITY INVOKER/);
+ assert.doesNotMatch(sql,/GRANT (?:INSERT|UPDATE|DELETE|ALL).*TO anon/i);
+ const m=JSON.parse(file('docs/indice-documental-lote-20261222.json'));assert(m.documents.length>0);for(const x of m.documents){assert.match(x.sha256,/^[0-9a-f]{64}$/);assert(x.pages.length>0);assert(!x.text);}
 });

@@ -14,3 +14,16 @@ html:not(.manari-high-contrast) body.manari-emerald #global-search-results .glob
 html.manari-high-contrast #global-search-results{background:#000!important;color:#fff!important}
 html.manari-high-contrast #global-search-results :is(h3,h4,p){color:#fff!important}
 html.manari-high-contrast #global-search-results a{color:#ffef00!important}
+.global-search [hidden]{display:none!important}
+.global-search-filters{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1.2fr) minmax(100px,.55fr) auto;align-items:end;gap:10px;margin:14px 0 18px}
+.global-search-filters label{display:grid;gap:5px;font-size:.83rem;font-weight:700;color:#183452;min-width:0}
+.global-search-filters select,.global-search-filters input{width:100%;min-width:0;min-height:44px;padding:8px;background:#fff;border:1px solid #b7c7da;border-radius:8px;color:#183452;font:inherit}
+.global-search-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.global-search-tabs button[aria-pressed=false],#global-search-reset-filters{background:#edf3fb!important;color:#173d7b!important;border:1px solid #b7c7da}
+.global-search-tabs button[aria-pressed=true]{background:#173d7b!important;color:#fff!important}
+#global-doc-status{margin:0 0 13px;color:#46627c}
+.global-search-item .global-search-link{display:inline-block;margin:4px 0}
+@media(max-width:760px){.global-search-filters{grid-template-columns:1fr 1fr}.global-search-tabs button{flex:1;min-width:140px}}
+@media(max-width:420px){.global-search-filters{grid-template-columns:1fr}.global-search-tabs button{min-width:100%}}
+html.manari-high-contrast .global-search-filters :is(label,select,input){background:#000!important;color:#fff!important}
+html.manari-high-contrast .global-search-tabs button{border:1px solid #fff}
