@@ -44,7 +44,15 @@
     const c = d.id && cards.find(x => x.id === d.id);
     if (c) { selected = c; c.classList.add('directory-selected'); q.value = c.querySelector('h4').textContent; } else if (!d.id) q.value = params.get('q') || '';
   } else q.value = params.get('q') || '';
+  // Uma entrada por busca, sem colocar o texto digitado na URL.
+  function rememberSearch(submitted) {
+    if (!q.value.trim()) return;
+    const old = history.state?.tpSearch;
+    const method = !old || (old.submitted && old.value !== q.value) ? 'pushState' : 'replaceState';
+    history[method]({tpSearch:{value:q.value, submitted}}, '', location.pathname);
+  }
   function showResults() {
+    rememberSearch(true);
     render(true);
     window.ManariGlobalSearch?.search(q.value);
     title.tabIndex = -1;
@@ -55,11 +63,23 @@
   document.querySelectorAll('.tp-suggest [data-query]').forEach(button => button.addEventListener('click', () => {
     selected = null; rh = false; q.value = button.dataset.query; showResults();
   }));
-  q.addEventListener('input', () => { window.ManariGlobalSearch?.clear(); selected = null; render(); });
-  const leave = () => { reset(); if (location.hash.startsWith('#assunto-')) history.pushState(null, '', location.pathname); render(true); };
+  q.addEventListener('input', () => {
+    if (q.value.trim()) rememberSearch(false);
+    else if (history.state?.tpSearch) history.replaceState(null,'',location.pathname);
+    window.ManariGlobalSearch?.clear(); selected = null; render(); });
+  const leave = () => { reset(); if (location.hash || location.search || history.state?.tpSearch) history.pushState(null, '', location.pathname); render(true); };
   $('directory-clear').onclick = () => { leave(); q.focus({ preventScroll: true }); };
   $('directory-back').onclick = () => { leave(); title.tabIndex = -1; title.focus({ preventScroll: true }); $('consultar').scrollIntoView(); };
-  addEventListener('popstate', () => render(true));
+  function restore() {
+    reset();
+    const search = history.state?.tpSearch;
+    const url = new URLSearchParams(location.search);
+    rh = url.get('setor') === 'rh';
+    q.value = search?.value || url.get('q') || '';
+    render(true);
+    if (search?.submitted || (!search && q.value)) window.ManariGlobalSearch?.search(q.value);
+  }
+  addEventListener('popstate', restore);
   addEventListener('hashchange', () => { if (current()) { reset(); title.tabIndex = -1; title.focus({ preventScroll: true }); } render(true); if (current()) $('consultar').scrollIntoView(); });
   const menu = $('tp-menu'), links = $('tp-menu-links');
   document.querySelectorAll('.header nav a,.subject-card').forEach(a => { const l = document.createElement('a'); l.href = a.getAttribute('href'); l.textContent = a.querySelector('h3')?.textContent || a.textContent; if (a.target) { l.target = a.target; l.rel = a.rel; } links.append(l); });
@@ -67,5 +87,5 @@
   $('tp-menu-open').onclick = () => menu.showModal(); $('tp-menu-close').onclick = () => menu.close();
   menu.addEventListener('click', e => { if (e.target === menu) menu.close(); });
   $('tp-search').onclick = () => { $('directory-search').scrollIntoView({ block: 'center' }); q.focus({ preventScroll: true }); };
-  render(); if (params.get('q') && !mod) window.ManariGlobalSearch?.search(q.value); if ($('subjects').hidden) requestAnimationFrame(() => $('consultar').scrollIntoView());
+  if (history.state?.tpSearch) restore(); else render(); if (params.get('q') && !mod) window.ManariGlobalSearch?.search(q.value); if ($('subjects').hidden) requestAnimationFrame(() => $('consultar').scrollIntoView());
 })();

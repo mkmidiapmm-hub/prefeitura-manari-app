@@ -80,3 +80,80 @@
   }
   if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', start, { once: true }); else start();
 })(typeof window !== 'undefined' ? window : globalThis);
+
+/* Navegação das telas públicas da Transparência. */
+(() => {
+  if (typeof document === 'undefined' || !location.pathname.startsWith('/transparencia/')) return;
+  function setup() {
+    const bar = document.querySelector('nav.tp-bar,nav.tp-area-bar');
+    if (!bar || document.getElementById('tp-return')) return;
+    const home = '/transparencia/';
+    const isPortal = url => {
+      if (!url) return false;
+      const u = new URL(url, location.href);
+      return u.origin === location.origin && u.pathname.startsWith(home) && !u.pathname.startsWith(home+'gestao/');
+    };
+    const style = document.createElement('style');
+    style.textContent = `
+      #tp-return{display:flex;justify-content:center;gap:10px;padding:8px;background:#f1f6fd;border-bottom:1px solid #d5e1ef}
+      body #tp-return a,body #mo-view a.tp-home-link{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:0 14px;min-height:44px;border-radius:9px;border:1px solid #adc4df;font:700 14px/1.2 system-ui;color:#173d7b;background:white;text-decoration:none}
+      body #tp-return a:last-child{background:#173d7b;color:white;border-color:#173d7b}
+      #tp-return svg{width:19px;height:19px;flex:none}
+      body #tp-return a:hover,body #mo-view a.tp-home-link:hover{text-decoration:underline}
+      body nav.tp-return-bar{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+      @media(max-width:650px){
+        body nav.tp-return-bar :is(a,button){flex-direction:column!important;gap:3px!important;font-size:12px!important;padding:3px 0!important;min-height:44px}
+        body #tp-return a{padding:0 9px;font-size:13px}
+      }
+      @media print{#tp-return{display:none}}
+    `;
+    document.head.append(style);
+    const top = document.createElement('nav');
+    top.id = 'tp-return';
+    top.setAttribute('aria-label','Navegação do Portal da Transparência');
+    const icon = path => '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="'+path+'"/></svg>';
+    const back = document.createElement('a');
+    back.href = home;
+    back.innerHTML = icon('M20 12H4m7-7-7 7 7 7')+'Voltar';
+    const start = document.createElement('a');
+    start.href = home;
+    start.innerHTML = icon('M3 10l9-7 9 7v11h-7v-7h-4v7H3Z')+'Início do Portal';
+    top.append(back,start);
+    const header = document.querySelector('header.tp-area-header,header.header');
+    if (header) header.after(top); else document.body.prepend(top);
+    const lower = back.cloneNode(true);
+    bar.classList.add('tp-return-bar');
+    const first = bar.querySelector('a');
+    if (first) {
+      first.href = home;
+      first.setAttribute('aria-label','Início do Portal da Transparência');
+      for (const node of first.childNodes) if (node.nodeType === 3 && node.textContent.trim()==='Início') node.textContent='Início do Portal';
+    }
+    bar.prepend(lower);
+    function goBack(e) {
+      if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+      const nav = window.navigation;
+      const previous = nav?.entries().find(item => item.index === nav.currentEntry.index - 1);
+      const ref = document.referrer;
+      if (history.state?.tpSearch || (nav ? isPortal(previous?.url) : isPortal(ref) && history.length > 1)) {
+        e.preventDefault();
+        history.back();
+      } else if (isPortal(ref) && ref !== location.href) {
+        e.preventDefault();
+        location.assign(ref);
+      }
+    }
+    back.onclick = lower.onclick = goBack;
+    const close = document.getElementById('mo-close');
+    if (close) {
+      close.textContent = '← Voltar';
+      const link = document.createElement('a');
+      link.href = home;
+      link.className = 'tp-home-link';
+      link.textContent = 'Início do Portal';
+      close.after(link);
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded',setup,{once:true});
+  else setup();
+})();
