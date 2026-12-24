@@ -68,6 +68,16 @@
     else if (history.state?.tpSearch) history.replaceState(null,'',location.pathname);
     window.ManariGlobalSearch?.clear(); selected = null; render(); });
   const leave = () => { reset(); if (location.hash || location.search || history.state?.tpSearch) history.pushState(null, '', location.pathname); render(true); };
+  // O início pode ter a mesma URL que os resultados. Limpe a busca sem recarregar o estado anterior.
+  document.addEventListener('click', e => {
+    const link = e.target.closest?.('#tp-return a:last-child, .tp-bar a[aria-label="Início do Portal da Transparência"], #mo-view .tp-home-link');
+    if (!link || e.defaultPrevented || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || e.button) return;
+    e.preventDefault();
+    if ($('mo-view')?.open) $('mo-view').close();
+    leave();
+    window.scrollTo({top:0,behavior:'instant'});
+    link.blur();
+  });
   $('directory-clear').onclick = () => { leave(); q.focus({ preventScroll: true }); };
   $('directory-back').onclick = () => { leave(); title.tabIndex = -1; title.focus({ preventScroll: true }); $('consultar').scrollIntoView(); };
   function restore() {
