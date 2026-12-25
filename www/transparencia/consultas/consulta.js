@@ -46,7 +46,7 @@
  const commonFilters=[['data:status_detail','Situação'],['data:modality','Modalidade'],['data:contractor','Empresa'],['data:supplier','Fornecedor'],['data:type','Tipo'],['data:unit','Unidade']];
  function filtersFor(module){const seen=new Set();return [...(moduleFilters[module]||[]),...commonFilters].filter(([key])=>!seen.has(key)&&seen.add(key));}
  // Módulos com milhares de registros por ano carregam um exercício de cada vez (parâmetro ?ano=).
- const byYear=['despesas'];
+ const byYear=['despesas','ordem_pagamentos'];
  const procurement=['licitacoes','contratos','dispensas_inexigibilidades','atas_srp','plano_contratacoes','fiscais_contratos','sancionados','ordem_pagamentos'];
  const money=v=>Number(v).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
  // Soma só registros comparáveis: um único exercício e, nas receitas (valores acumulados), uma única data de referência.
