@@ -15,6 +15,7 @@
  const csvCell=v=>'"'+String(v??'').replace(/^[\s]*[=+@-]/,m=>"'"+m).replaceAll('"','""')+'"';
  // Agrupa campos sem alterar a fonte, a pesquisa ou a exportação integral.
  const layouts={
+  obras_medicoes:[['Obra / instrumento','data:work','data:contract_number'],['Boletim / item','data:record_type','data:item'],['Referência','data:reference_month','data:reference_date'],['Medido / pago','data:measured','data:paid'],['Quantitativos / preços por item','data:unit','data:contracted_quantity','data:unit_price','data:total','data:executed_quantity'],['Situação','data:status_detail']],
   licitacoes:[['Processo / modalidade','title','data:process_number','data:modality'],['Objeto','data:object'],['Data / exercício','data:opening_date','data:exercise'],['Valores','data:estimated_value','data:homologated_value'],['Situação','data:status_detail']],
   contratos:[['Contrato','data:contract_number','title','data:process_number'],['Contratada','data:supplier','data:document'],['Objeto','data:object'],['Valor','data:amount'],['Vigência','data:start_date','data:end_date'],['Exercício','data:exercise']],
   dispensas_inexigibilidades:[['Processo','title','data:process_number','data:type'],['Contratado','data:supplier'],['Objeto','data:object'],['Valor','data:amount'],['Exercício','data:exercise']],
@@ -31,6 +32,7 @@
  }
  // Filtros próprios de cada módulo, além dos gerais (ano, mês e pesquisa).
  const moduleFilters={
+  obras_medicoes:[['data:record_type','Tipo de registro'],['data:work','Obra'],['data:status_detail','Situação']],
   ordem_pagamentos:[['data:payment_status','Situação do pagamento'],['data:category','Categoria contratual'],['data:source','Fonte de recurso'],['data:budget_unit','Unidade orçamentária']],
   receitas:[['data:category','Categoria econômica'],['data:origin','Origem'],['data:species','Espécie']],
   balanco_anual:[['data:demonstrativo','Demonstrativo']],
@@ -94,6 +96,7 @@
  function dateKey(r){return String(r.data?._reference_date||r.data?.reference_date||r.data?.data_referencia||r.data?.opening_date||r.data?.date||r.data?.data||r.data?.competence||r.data?.start_date||r.published_at||'').slice(0,10);}
  function yearKey(r){return String(r.data?.exercise||r.data?.exercicio||r.data?.year||dateKey(r).slice(0,4));}
  function recordOrder(module,a,b){
+  if(module==='obras_medicoes')return b.year.localeCompare(a.year)||String(a.cells['data:work']||'').localeCompare(String(b.cells['data:work']||''),'pt-BR')||String(a.date||'9999').localeCompare(String(b.date||'9999'))||String(a.cells['data:item']||'').localeCompare(String(b.cells['data:item']||''),'pt-BR',{numeric:true});
   if(module==='ordem_pagamentos')return b.year.localeCompare(a.year)||String(a.cells['data:date']||'9999-12-31').localeCompare(String(b.cells['data:date']||'9999-12-31'))||String(a.cells['data:commitment_number']||'').localeCompare(String(b.cells['data:commitment_number']||''),'pt-BR',{numeric:true})||String(a.cells['data:payment_installment']||'').localeCompare(String(b.cells['data:payment_installment']||''),'pt-BR',{numeric:true});
   if(module==='balanco_anual')return b.year.localeCompare(a.year)||String(a.cells['data:demonstrativo']||'').localeCompare(String(b.cells['data:demonstrativo']||''),'pt-BR')||String(a.cells['data:codigo']||'').localeCompare(String(b.cells['data:codigo']||''),'pt-BR',{numeric:true});
   if(module==='receitas_natureza')return b.year.localeCompare(a.year)||String(a.cells['data:codigo']||'').localeCompare(String(b.cells['data:codigo']||''),'pt-BR',{numeric:true});
@@ -260,7 +263,7 @@
   }
   const rows=slug==='emendas-pix'?list.filter(isPix):list;
   const cols=[{key:'title',label:'Título'},{key:'summary',label:'Resumo'},...schema.fields.map(f=>({key:'data:'+f.key,label:f.label,type:f.type})),...(schema.allows_statement?statementFields.map(([k,label])=>({key:'data:'+k,label})):[]),{key:'published',label:'Publicado em'},{key:'updated',label:'Atualizado em'},{key:'file',label:'Documento',link:true},{key:'source',label:'Fonte oficial',link:true}];
-  return {years,year,cols,rows:rows.map(r=>({date:chosen==='ordem_pagamentos'?String(r.data?.date||''):dateKey(r),year:yearKey(r),updated:r.updated_at||r.published_at||'',cells:{title:r.title,summary:r.summary,published:r.published_at,updated:r.updated_at,file:r.file_url,source:r.source_url,...Object.fromEntries([...schema.fields.map(f=>f.key),...(schema.allows_statement?statementFields.map(f=>f[0]):[])].map(k=>['data:'+k,r.data?.[k]??'']))}}))};
+  return {years,year,cols,rows:rows.map(r=>({date:chosen==='obras_medicoes'?String(r.data?.reference_date||r.data?.reference_month||''):chosen==='ordem_pagamentos'?String(r.data?.date||''):dateKey(r),year:chosen==='obras_medicoes'?String(r.data?.reference_date||r.data?.reference_month||'').slice(0,4)||yearKey(r):yearKey(r),updated:r.updated_at||r.published_at||'',cells:{title:r.title,summary:r.summary,published:r.published_at,updated:r.updated_at,file:r.file_url,source:r.source_url,...Object.fromEntries([...schema.fields.map(f=>f.key),...(schema.allows_statement?statementFields.map(f=>f[0]):[])].map(k=>['data:'+k,r.data?.[k]??'']))}}))};
  }
  async function load(){
   const [legacy,live]=await Promise.allSettled([
