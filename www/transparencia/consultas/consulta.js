@@ -22,7 +22,7 @@
   fiscais_contratos:[['Contrato','data:contract_number','title'],['Fiscal','data:name'],['Designação','data:appointment'],['Período','data:start_date','data:end_date']],
   sancionados:[['Fornecedor','data:supplier','title','data:document'],['Sanção','data:penalty'],['Fundamento','data:legal_basis'],['Período','data:start_date','data:end_date']],
   plano_contratacoes:[['Plano','title','data:exercise'],['Descrição','data:description'],['Aprovação','data:approval_date']],
-  ordem_pagamentos:[['Ordem','data:sequence','data:date','data:exercise'],['Favorecido','data:supplier'],['Contrato','data:contract_number'],['Valor','data:amount'],['Fonte','data:source']],
+  ordem_pagamentos:[['Empenho / parcela','data:commitment_number','data:payment_installment'],['Situação / pagamento','data:payment_status','data:date','data:sequence'],['Liquidação / vencimento','data:liquidation_dates'],['Favorecido','data:supplier'],['Valor informado','data:amount'],['Categoria / fonte','data:category','data:source','data:budget_unit']],
   receitas:[['Receita','title','data:category','data:origin','data:species'],['Período','data:exercise','data:month','data:reference_date'],['Previsão atualizada','data:forecast'],['Arrecadado','data:amount']],
   balanco_anual:[['Conta','data:codigo','data:conta'],['Demonstrativo','data:demonstrativo','data:exercicio'],['Saldo','data:valor','data:sinal']],
   receitas_natureza:[['Natureza','data:codigo','data:natureza','data:nivel'],['Classificação','data:categoria','data:origem','data:especie'],['Valores realizados','data:receita_bruta','data:deducao_fundeb','data:outras_deducoes','data:receita_liquida'],['Exercício','data:exercicio']],
@@ -31,6 +31,7 @@
  }
  // Filtros próprios de cada módulo, além dos gerais (ano, mês e pesquisa).
  const moduleFilters={
+  ordem_pagamentos:[['data:payment_status','Situação do pagamento'],['data:category','Categoria contratual'],['data:source','Fonte de recurso'],['data:budget_unit','Unidade orçamentária']],
   receitas:[['data:category','Categoria econômica'],['data:origin','Origem'],['data:species','Espécie']],
   balanco_anual:[['data:demonstrativo','Demonstrativo']],
   receitas_natureza:[['data:nivel','Nível'],['data:categoria','Categoria econômica'],['data:origem','Origem'],['data:especie','Espécie']],
@@ -93,6 +94,7 @@
  function dateKey(r){return String(r.data?._reference_date||r.data?.reference_date||r.data?.data_referencia||r.data?.opening_date||r.data?.date||r.data?.data||r.data?.competence||r.data?.start_date||r.published_at||'').slice(0,10);}
  function yearKey(r){return String(r.data?.exercise||r.data?.exercicio||r.data?.year||dateKey(r).slice(0,4));}
  function recordOrder(module,a,b){
+  if(module==='ordem_pagamentos')return b.year.localeCompare(a.year)||String(a.cells['data:date']||'9999-12-31').localeCompare(String(b.cells['data:date']||'9999-12-31'))||String(a.cells['data:commitment_number']||'').localeCompare(String(b.cells['data:commitment_number']||''),'pt-BR',{numeric:true})||String(a.cells['data:payment_installment']||'').localeCompare(String(b.cells['data:payment_installment']||''),'pt-BR',{numeric:true});
   if(module==='balanco_anual')return b.year.localeCompare(a.year)||String(a.cells['data:demonstrativo']||'').localeCompare(String(b.cells['data:demonstrativo']||''),'pt-BR')||String(a.cells['data:codigo']||'').localeCompare(String(b.cells['data:codigo']||''),'pt-BR',{numeric:true});
   if(module==='receitas_natureza')return b.year.localeCompare(a.year)||String(a.cells['data:codigo']||'').localeCompare(String(b.cells['data:codigo']||''),'pt-BR',{numeric:true});
   if(module==='despesas_por_funcao')return b.year.localeCompare(a.year)||String(a.cells['data:esfera']||'').localeCompare(String(b.cells['data:esfera']||''),'pt-BR')||Number(a.cells['data:ordem_no_demonstrativo']||0)-Number(b.cells['data:ordem_no_demonstrativo']||0);
@@ -258,7 +260,7 @@
   }
   const rows=slug==='emendas-pix'?list.filter(isPix):list;
   const cols=[{key:'title',label:'Título'},{key:'summary',label:'Resumo'},...schema.fields.map(f=>({key:'data:'+f.key,label:f.label,type:f.type})),...(schema.allows_statement?statementFields.map(([k,label])=>({key:'data:'+k,label})):[]),{key:'published',label:'Publicado em'},{key:'updated',label:'Atualizado em'},{key:'file',label:'Documento',link:true},{key:'source',label:'Fonte oficial',link:true}];
-  return {years,year,cols,rows:rows.map(r=>({date:dateKey(r),year:yearKey(r),updated:r.updated_at||r.published_at||'',cells:{title:r.title,summary:r.summary,published:r.published_at,updated:r.updated_at,file:r.file_url,source:r.source_url,...Object.fromEntries([...schema.fields.map(f=>f.key),...(schema.allows_statement?statementFields.map(f=>f[0]):[])].map(k=>['data:'+k,r.data?.[k]??'']))}}))};
+  return {years,year,cols,rows:rows.map(r=>({date:chosen==='ordem_pagamentos'?String(r.data?.date||''):dateKey(r),year:yearKey(r),updated:r.updated_at||r.published_at||'',cells:{title:r.title,summary:r.summary,published:r.published_at,updated:r.updated_at,file:r.file_url,source:r.source_url,...Object.fromEntries([...schema.fields.map(f=>f.key),...(schema.allows_statement?statementFields.map(f=>f[0]):[])].map(k=>['data:'+k,r.data?.[k]??'']))}}))};
  }
  async function load(){
   const [legacy,live]=await Promise.allSettled([
