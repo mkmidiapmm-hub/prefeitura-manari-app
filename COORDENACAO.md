@@ -496,3 +496,6 @@ Importador temporário `portal-importa-prestacao-lote32-20261223` limitado por J
 
 
 **Encerramento — cabeçalho do site, 27/12/2026 (ChatGPT):** removido o título visual SITE INSTITUCIONAL; logomarca original centralizada sobre a faixa geométrica nas mesmas cores da identidade. Altura do cabeçalho, botão Início, menus, conteúdo, serviços, Portal e dados preservados. CSS v2 na home, cache manari-v7-20-cabecalho-site. 255/255 testes aprovados; 5/5 arquivos alterados verificados idênticos ao código testado; prévia 320, 390 e 1440 px com marca centralizada, sem overflow. Commit 6640c8c publicado no Cloudflare Pages, produção 039bdb71-fa11-4afb-9865-d08d8bb27a5d, success e aliases oficiais. Domínio .gov.br conferido visualmente em 1363 px: título ausente, logomarca original carregada e centralizada, CSS v2, sem rolagem horizontal. Frente liberada.
+
+
+**Início — identificação das áreas do site, 27/12/2026 (ChatGPT):** manter logo centralizada na home; nas áreas internas do site, aplicar faixa da marca com nome da área à direita, inclusive feed e secretarias. Reservados cabeçalho do site, CSS/JS dedicados, páginas institucionais relacionadas, cache e testes; preservar rotas, conteúdo, serviços e Portal. Não editar esses arquivos em paralelo.
