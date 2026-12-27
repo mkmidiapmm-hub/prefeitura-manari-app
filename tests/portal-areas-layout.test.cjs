@@ -78,5 +78,5 @@ test('tema é responsivo, preserva a impressão e mantém cache versionado',()=>
  assert.match(css,/@media print/);
  assert.match(css,/manari-high-contrast/);
  assert.match(css,/fundo-layout-manari\.webp/);
- assert.match(file('www/service-worker.js'),/manari-v7-20-cabecalho-site/);
+ assert.match(file('www/service-worker.js'),/manari-v7-21-areas-site/);
 });

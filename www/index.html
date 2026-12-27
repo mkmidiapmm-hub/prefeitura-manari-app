@@ -28,12 +28,12 @@
     .citizen-shortcuts a{color:inherit;text-decoration:underline;text-underline-offset:3px;line-height:1.6}
     .citizen-shortcuts a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
   </style>
-<link rel="stylesheet" href="/visit-counter.css?v=6.49"><script defer src="/visit-counter.js?v=6.80"></script><link rel="stylesheet" href="visual-layout.css?v=6.52"><link rel="stylesheet" href="/portal-emerald.css?v=6.86"><link rel="stylesheet" href="gallery-manager.css?v=6.61"><link rel="stylesheet" href="/portal-opcoes.css?v=1"><script defer src="/portal-opcoes.js?v=1"></script><link rel="stylesheet" href="/site-identidade-manari.css?v=2"></head>
+<link rel="stylesheet" href="/visit-counter.css?v=6.49"><script defer src="/visit-counter.js?v=6.80"></script><link rel="stylesheet" href="visual-layout.css?v=6.52"><link rel="stylesheet" href="/portal-emerald.css?v=6.86"><link rel="stylesheet" href="gallery-manager.css?v=6.61"><link rel="stylesheet" href="/portal-opcoes.css?v=1"><script defer src="/portal-opcoes.js?v=1"></script><link rel="stylesheet" href="/site-identidade-manari.css?v=3"></head>
 <body class="manari-emerald manari-emerald-portal manari-site-theme">
   <div id="app" class="app-shell">
     <header class="topbar">
       <button class="brand brand-white-lockup site-art-brand" id="homeBtn" aria-label="Ir para início">
-        <span class="site-brand-logo-panel"><span class="site-brand-mark"><img class="brand-white-mark" src="assets/prefeitura-manari-branca.png" alt="Prefeitura Municipal de Manari" width="2000" height="2000"></span></span>
+        <span class="site-brand-logo-panel"><span class="site-brand-mark"><img class="brand-white-mark" src="assets/prefeitura-manari-branca.png" alt="Prefeitura Municipal de Manari" width="2000" height="2000"></span></span><span class="site-area-name" id="siteAreaName" hidden></span>
       </button>
       <nav class="desktop-menu" aria-label="Menu principal">
         <button data-route="home" class="menu-link active">Início</button>
@@ -140,7 +140,7 @@
       main.addEventListener('touchcancel', () => { stripGesture = false; }, {capture:true, passive:true});
     })();
   </script>
-  <script src="app.js?v=6.81"></script>
+  <script src="app.js?v=6.81"></script><script defer src="/site-area-header.js?v=1"></script>
 <script src="sidebar-menu.js?v=6.85"></script><script src="enrollment-popup.js?v=6.80"></script><script src="education-enrollment-banner.js?v=6.39"></script><script src="climate-notice.js?v=6.42"></script><script src="weather-now.js?v=6.50"></script><script src="secretariat-logos.js?v=6.48"></script><script defer src="visual-layout-model.js?v=6.64"></script><script defer src="visual-layout-runtime.js?v=6.64"></script><script defer src="visual-layout-editor.js?v=6.80"></script>
 
 <script defer src="portal-publicacoes.js?v=5"></script><script defer src="home-publicacoes.js?v=3"></script>
