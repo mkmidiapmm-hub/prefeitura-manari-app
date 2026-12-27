@@ -505,3 +505,6 @@ Importador temporário `portal-importa-prestacao-lote32-20261223` limitado por J
 
 
 **Início — transições de navegação e entrada, 27/12/2026 (ChatGPT):** adicionar movimentos suaves no site e no Portal da Transparência públicos; reservar recursos compartilhados de movimento, referências desses recursos, cache e testes. Preservar navegação, conteúdo, pesquisa, gestão, acessibilidade e desempenho; respeitar movimento reduzido. Não editar esses arquivos em paralelo.
+
+
+**Encerramento — transições de navegação e entrada, 27/12/2026 (ChatGPT):** concluído e publicado no commit `b2dbdced05c1a9759f3f1e7b7da569dce3e8e90b`; 261 testes aprovados, testes visuais locais em desktop/mobile e movimento reduzido; deploy de produção Cloudflare bem-sucedido e recursos verificados em manari.pe.gov.br (site, notícias e menu do Portal). Gestão e contracheque preservados. Arquivos liberados para outras tarefas.
