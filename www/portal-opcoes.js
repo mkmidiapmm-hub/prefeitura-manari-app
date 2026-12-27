@@ -76,7 +76,7 @@
     const list = doc.getElementById('module-list'); if (list) new MutationObserver(() => decorate(list)).observe(list, { childList: true, subtree: true });
     // Troca de seção dentro da página inicial.
     const view = doc.getElementById('mainView'); let route = root.location.hash;
-    if (view) new MutationObserver(() => { if (root.location.hash === route) return; route = root.location.hash; if (!still.matches) view.animate?.([{ opacity: 0, transform: 'translateX(26px)' }, { opacity: 1, transform: 'none' }], { duration: 280, easing: 'cubic-bezier(.2,.7,.3,1)' }); }).observe(view, { childList: true });
+    if (view && !doc.documentElement.hasAttribute('data-manari-motion')) new MutationObserver(() => { if (root.location.hash === route) return; route = root.location.hash; if (!still.matches) view.animate?.([{ opacity: 0, transform: 'translateX(26px)' }, { opacity: 1, transform: 'none' }], { duration: 280, easing: 'cubic-bezier(.2,.7,.3,1)' }); }).observe(view, { childList: true });
   }
   if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', start, { once: true }); else start();
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -1,0 +1,28 @@
+/* Movimento público: navegação suave e resposta visual, sem esconder conteúdo. */
+@view-transition { navigation:auto }
+@keyframes manari-page-in { from { opacity:.86; transform:translateY(5px) } to { opacity:1; transform:none } }
+@keyframes manari-page-out { to { opacity:.88; transform:translateY(-3px) } }
+html[data-manari-motion]::view-transition-old(root){animation:manari-page-out 130ms ease-out both}
+html[data-manari-motion]::view-transition-new(root){animation:manari-page-in 230ms cubic-bezier(.2,.65,.3,1) both}
+html[data-manari-motion]::view-transition-group(root){animation-duration:230ms}
+/* O menu usava uma entrada separada de 60px; mantém apenas o efeito compartilhado. */
+html[data-manari-motion] #tp-menu[open]{animation:none!important}
+@supports not (view-transition-name:none){
+  /* A entrada progressiva já é aplicada aos elementos pelo JS. */
+  html[data-manari-motion] main{animation:none}
+}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  html[data-manari-motion] :is(.subject-card,.directory-card,.tp-quick-card,.essential-card,.secretaria-chip,.feature-card,.service-card,.popular-card,.sector-service-tile,.mg-tile,.news-card,.directory-shortcuts a,.emendas-grid>a){
+    transition:translate 170ms ease,box-shadow 170ms ease,border-color 170ms ease,background-color 170ms ease;
+  }
+  html[data-manari-motion] :is(.subject-card,.directory-card,.tp-quick-card,.secretaria-chip,.feature-card,.service-card,.popular-card,.sector-service-tile,.mg-tile,.news-card,.directory-shortcuts a,.emendas-grid>a):hover{translate:0 -2px}
+}
+@media (prefers-reduced-motion:reduce){
+  @view-transition { navigation:none }
+  html[data-manari-motion]::view-transition-old(root),html[data-manari-motion]::view-transition-new(root),html[data-manari-motion]::view-transition-group(root){animation:none!important}
+  html[data-manari-motion] :is(.subject-card,.directory-card,.tp-quick-card,.essential-card,.secretaria-chip,.feature-card,.service-card,.popular-card,.sector-service-tile,.mg-tile,.news-card,.directory-shortcuts a,.emendas-grid>a){transition:none!important;translate:none!important}
+}
+@media print{
+  @view-transition { navigation:none }
+  html[data-manari-motion] main{animation:none!important}
+}

@@ -35,7 +35,7 @@
     window.ManariOpcoes?.badge(document.querySelector('#consultar .block-badge'), open?.dataset.icone || (text ? 'lupa' : rh ? 'pessoas' : 'estrela'));
     $('directory-status').textContent = count + (count === 1 ? ' serviço disponível para consulta' : ' serviços disponíveis para consulta');
     $('directory-empty').hidden = count > 0;
-    if (animate && !matchMedia('(prefers-reduced-motion:reduce)').matches) (list ? $('subjects') : $('directory-groups')).animate?.([{ opacity: 0, transform: list ? 'translateX(-26px)' : 'translateX(26px)' }, { opacity: 1, transform: 'none' }], { duration: 300, easing: 'cubic-bezier(.2,.7,.3,1)' });
+    if (animate && !document.documentElement.hasAttribute('data-manari-motion') && !matchMedia('(prefers-reduced-motion:reduce)').matches) (list ? $('subjects') : $('directory-groups')).animate?.([{ opacity: 0, transform: list ? 'translateX(-26px)' : 'translateX(26px)' }, { opacity: 1, transform: 'none' }], { duration: 300, easing: 'cubic-bezier(.2,.7,.3,1)' });
   }
   function reset() { window.ManariGlobalSearch?.clear(); q.value = ''; selected = null; rh = false; }
   if (mod) {
