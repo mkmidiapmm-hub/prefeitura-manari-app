@@ -31,7 +31,7 @@ test('páginas institucionais mantêm identidade própria e a campanha históric
 });
 test('cache mantém o estilo novo e não altera a cor da aplicação antiga',async()=>{
  const sw=read('www/service-worker.js');
- assert.match(sw,/manari-v7-22-movimento-publico/);
+ assert.match(sw,/manari-v7-23-movimento-css/);
  assert.match(sw,/'site-identidade-manari.css'/);
  assert.doesNotMatch(sw,/'divino-natal-theme\.(?:css|js)'/);
  const context=vm.createContext({URL,Response,Headers,self:{registration:{scope:'https://example.com/'},location:{origin:'https://example.com'},addEventListener(){}}});

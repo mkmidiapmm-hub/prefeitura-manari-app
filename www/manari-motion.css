@@ -1,28 +1,59 @@
-/* Movimento público: navegação suave e resposta visual, sem esconder conteúdo. */
-@view-transition { navigation:auto }
-@keyframes manari-page-in { from { opacity:.86; transform:translateY(5px) } to { opacity:1; transform:none } }
-@keyframes manari-page-out { to { opacity:.88; transform:translateY(-3px) } }
-html[data-manari-motion]::view-transition-old(root){animation:manari-page-out 130ms ease-out both}
-html[data-manari-motion]::view-transition-new(root){animation:manari-page-in 230ms cubic-bezier(.2,.65,.3,1) both}
-html[data-manari-motion]::view-transition-group(root){animation-duration:230ms}
-/* O menu usava uma entrada separada de 60px; mantém apenas o efeito compartilhado. */
-html[data-manari-motion] #tp-menu[open]{animation:none!important}
-@supports not (view-transition-name:none){
-  /* A entrada progressiva já é aplicada aos elementos pelo JS. */
-  html[data-manari-motion] main{animation:none}
+/* Animação visual local. Não captura a página, não espera recursos e não usa JS. */
+/* O opt-in antigo de portal-opcoes.css pode atrasar ou congelar a pintura em certos navegadores. */
+@view-transition { navigation: none; }
+@supports not (view-transition-name: none) {
+  html[data-manari-motion] main { animation: none; }
 }
-@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
-  html[data-manari-motion] :is(.subject-card,.directory-card,.tp-quick-card,.essential-card,.secretaria-chip,.feature-card,.service-card,.popular-card,.sector-service-tile,.mg-tile,.news-card,.directory-shortcuts a,.emendas-grid>a){
-    transition:translate 170ms ease,box-shadow 170ms ease,border-color 170ms ease,background-color 170ms ease;
+@keyframes manari-enter {
+  from { opacity: .42; translate: 0 14px; }
+  to { opacity: 1; translate: none; }
+}
+@keyframes manari-option {
+  from { opacity: .52; translate: 0 9px; }
+  to { opacity: 1; translate: none; }
+}
+/* Não animar o documento inteiro, imagens grandes, listas de resultados, tabelas ou formulários.
+   Os elementos já são visíveis e clicáveis no primeiro quadro. Não usar fill, delay ou will-change.
+   Os seletores são específicos de componentes; conteúdo novo e áreas reabertas entram naturalmente. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  html[data-manari-motion]:not(.m27-scroll-locked) body:not(.mve-editing,.education-dashboard) :is(
+    #mainView .hero-copy,
+    #mainView .strip-heading,
+    #mainView .section-head,
+    #manariFeed:not([hidden]) .mf-heading,
+    #manariFeed:not([hidden]) .mf-filters,
+    #manariFeed:not([hidden]) .mf-post:first-of-type,
+    main.tp .tp-hero-text,
+    main .intro>h1,
+    main>h1,
+    main .mg-hero h1,
+    main .emendas-intro h1,
+    main .budget-hero h1
+  ) { animation: manari-enter 460ms cubic-bezier(.16,.75,.3,1); }
+  html[data-manari-motion]:not(.m27-scroll-locked) body:not(.mve-editing,.education-dashboard) :is(
+    #mainView .secretaria-chip:nth-child(-n+8),
+    #mainView .feature-card:nth-child(-n+6),
+    #mainView .service-card:nth-child(-n+6),
+    #mainView .popular-card:nth-child(-n+6),
+    #mainView .sector-service-tile:nth-child(-n+6),
+    #subjects:not([hidden])>.subject-card:nth-child(-n+8),
+    #directory-groups:not([hidden])>.directory-group.single:not([hidden]) .directory-grid>.directory-card:nth-child(-n+8),
+    main .tp-quick-card:nth-child(-n+6),
+    main .essential-card:nth-child(-n+6),
+    main .mg-tile:nth-child(-n+6),
+    main .emendas-grid>a:nth-child(-n+6),
+    #tp-menu[open] .tp-menu-head,
+    #tp-menu[open] #tp-menu-links>a:nth-child(-n+8)
+  ) { animation: manari-option 420ms cubic-bezier(.16,.75,.3,1); }
+  /* Se o usuário tocar ou focar durante a entrada, a opção fica imediatamente estática. */
+  html[data-manari-motion] :is(.secretaria-chip,.feature-card,.service-card,.popular-card,.sector-service-tile,.subject-card,.directory-card,.tp-quick-card,.essential-card,.mg-tile,.emendas-grid>a,#tp-menu-links>a):is(:active,:focus-visible) {
+    animation: none!important;
   }
-  html[data-manari-motion] :is(.subject-card,.directory-card,.tp-quick-card,.secretaria-chip,.feature-card,.service-card,.popular-card,.sector-service-tile,.mg-tile,.news-card,.directory-shortcuts a,.emendas-grid>a):hover{translate:0 -2px}
 }
-@media (prefers-reduced-motion:reduce){
-  @view-transition { navigation:none }
-  html[data-manari-motion]::view-transition-old(root),html[data-manari-motion]::view-transition-new(root),html[data-manari-motion]::view-transition-group(root){animation:none!important}
-  html[data-manari-motion] :is(.subject-card,.directory-card,.tp-quick-card,.essential-card,.secretaria-chip,.feature-card,.service-card,.popular-card,.sector-service-tile,.mg-tile,.news-card,.directory-shortcuts a,.emendas-grid>a){transition:none!important;translate:none!important}
-}
-@media print{
-  @view-transition { navigation:none }
-  html[data-manari-motion] main{animation:none!important}
+html[data-manari-motion] #tp-menu[open] { animation: none!important; }
+@media screen and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  html[data-manari-motion] :is(.subject-card,.directory-card,.tp-quick-card,.essential-card,.secretaria-chip,.feature-card,.service-card,.popular-card,.sector-service-tile,.mg-tile,.news-card,.directory-shortcuts a,.emendas-grid>a) {
+    transition: translate 170ms ease, box-shadow 170ms ease, border-color 170ms ease, background-color 170ms ease;
+  }
+  html[data-manari-motion] :is(.subject-card,.directory-card,.tp-quick-card,.secretaria-chip,.feature-card,.service-card,.popular-card,.sector-service-tile,.mg-tile,.news-card,.directory-shortcuts a,.emendas-grid>a):hover { translate: 0 -2px; }
 }
