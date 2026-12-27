@@ -4,8 +4,11 @@ test('o site adota a identidade aprovada sem acionar o tema sazonal',()=>{
  const h=read('www/index.html'),s=read('www/sidebar-menu.js'),css=read('www/portal-emerald.css'),theme=read('www/site-identidade-manari.css');
  assert.match(h,/class="manari-emerald manari-emerald-portal manari-site-theme"/);
  assert.match(h,/id="homeBtn" aria-label="Ir para início"/);
- assert.match(h,/class="site-brand-name">INSTITUCIONAL/);
- assert.match(h,/site-identidade-manari\.css\?v=1/);
+ assert.doesNotMatch(h,/site-brand-(?:title|kicker|name)/);
+ assert.match(h,/class="site-brand-mark"><img[^>]+alt="Prefeitura Municipal de Manari"/);
+ assert.match(theme,/grid-template-columns:minmax\(0,1fr\)/);
+ assert.doesNotMatch(theme,/site-brand-(?:title|kicker|name)/);
+ assert.match(h,/site-identidade-manari\.css\?v=2/);
  assert.doesNotMatch(h,/divino-natal-theme\.css|divino-natal-theme\.js/);
  assert.doesNotMatch(s,/divino-natal-theme\.(?:css|js)/);
  assert.doesNotMatch(css,/content:'DIVINO NATAL'/);
@@ -26,7 +29,7 @@ test('páginas institucionais mantêm identidade própria e a campanha históric
 });
 test('cache mantém o estilo novo e não altera a cor da aplicação antiga',async()=>{
  const sw=read('www/service-worker.js');
- assert.match(sw,/manari-v7-19-identidade-site/);
+ assert.match(sw,/manari-v7-20-cabecalho-site/);
  assert.match(sw,/'site-identidade-manari.css'/);
  assert.doesNotMatch(sw,/'divino-natal-theme\.(?:css|js)'/);
  const context=vm.createContext({URL,Response,Headers,self:{registration:{scope:'https://example.com/'},location:{origin:'https://example.com'},addEventListener(){}}});

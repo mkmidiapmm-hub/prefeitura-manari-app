@@ -12,19 +12,16 @@ body.manari-site-theme :is(a,button,input,select,textarea,summary):focus-visible
   background:#fff!important;border-bottom:1px solid var(--site-line)!important;box-shadow:0 3px 14px #173d7b12;
   height:auto!important;min-height:0!important;padding:0 0 8px!important;backdrop-filter:none
 }
-/* Reaproveita a geometria e o recorte da marca aprovados no portal, com título próprio do site. */
+/* Reaproveita a geometria e o recorte da marca aprovados no portal, com a logomarca centralizada. */
 body.manari-site-theme.manari-emerald-portal .topbar .site-art-brand {
   --site-brand-height:clamp(82px,11vw,180px);
-  position:relative;display:grid;grid-template-columns:minmax(0,43%) minmax(0,57%);align-items:stretch;gap:0;
+  position:relative;display:grid;grid-template-columns:minmax(0,1fr);align-items:stretch;gap:0;
   width:100%!important;max-width:none;flex:0 0 100%!important;height:var(--site-brand-height)!important;min-height:0;aspect-ratio:auto;
   overflow:hidden;text-decoration:none;cursor:pointer;border:0!important;border-radius:0!important;padding:0!important;margin:0!important;
   background:linear-gradient(117deg,#138842 0 12%,#f8a51b 12% 22%,#0c89cf 22% 34%,#173d7b 34% 45%,#2c963d 45% 55%,#f3ad22 55% 61%,#173d7b 61% 75%,#0d86c2 75% 84%,#87ab30 84% 94%,#173d7b 94%)!important;
 }
-.site-art-brand .site-brand-logo-panel{display:grid;place-items:center;min-width:0;min-height:0;background:linear-gradient(115deg,#e3f0d2 0 25%,#76b94d 25% 32%,#ed9f1a 32% 37%,#135d9c 37% 64%,#173d7b 64% 85%,#178443 85%)}
+.site-art-brand .site-brand-logo-panel{display:grid;place-items:center;min-width:0;min-height:0;background:linear-gradient(115deg,#e3f0d2 0 10%,#76b94d 10% 15%,#ed9f1a 15% 19%,#135d9c 19% 32%,#173d7b 32% 72%,#178443 72% 83%,#0d86c2 83% 91%,#87ab30 91% 96%,#173d7b 96%)}
 .site-art-brand .site-brand-mark{position:relative;display:block;width:min(84%,520px,calc(var(--site-brand-height) * 2.8));aspect-ratio:1826/565;overflow:hidden}
-.site-art-brand .site-brand-title{display:flex;flex-direction:column;justify-content:center;align-items:center;min-width:0;margin-top:clamp(5px,.9vw,15px);padding:4px 2.2vw 5px 4vw;background:#fff;clip-path:polygon(5.5% 0,100% 0,100% 100%,0 100%);font-family:Montserrat,system-ui,sans-serif;font-weight:700;color:var(--site-navy);text-align:center}
-.site-brand-kicker{font-size:clamp(10px,1.55vw,26px);line-height:1.2;letter-spacing:.32em;text-indent:.32em;white-space:nowrap}
-.site-brand-name{font-size:clamp(13px,4.2vw,70px);line-height:1.13;letter-spacing:-.045em;font-weight:700;white-space:nowrap}
 .manari-site-theme .desktop-menu{margin:0;gap:clamp(9px,1.4vw,28px);justify-content:center;flex-wrap:wrap}
 .manari-site-theme.manari-emerald-portal .menu-link{color:var(--site-navy)!important;padding:9px 8px;border-radius:8px;font-weight:700}
 .manari-site-theme .menu-link:hover{background:var(--site-soft)}
@@ -115,9 +112,7 @@ body.manari-site-theme.manari-emerald-portal .topbar .site-art-brand {
 @media(max-width:1100px){.manari-site-theme.manari-emerald-portal .topbar{justify-content:center}}
 @media(max-width:650px){
   body.manari-site-theme.manari-emerald-portal .topbar .site-art-brand{--site-brand-height:clamp(70px,15vw,100px)}
-  .site-art-brand .site-brand-mark{width:90%}
-  .site-art-brand .site-brand-title{padding-inline:3vw 1.4vw}
-  .site-brand-name{font-size:clamp(13px,4.1vw,30px)}
+  .site-art-brand .site-brand-mark{width:min(72%,calc(var(--site-brand-height) * 2.8))}
   .manari-site-theme.manari-emerald-portal .topbar{padding-bottom:0!important}
   .manari-site-theme.manari-emerald-portal .hero-copy h1{font-size:clamp(30px,8vw,46px)!important}
   .manari-site-theme.mg-page .mg-hero-shade{background:linear-gradient(0deg,#102b56fa,#102b5685 80%,#102b5622)}
