@@ -1,0 +1,128 @@
+/* Identidade institucional: as mesmas cores, faixa da marca e superfícies
+   claras do Portal da Transparência. Escopo exclusivo do site, não da gestão. */
+body.manari-site-theme {
+  --site-navy:#173d7b;--site-ink:#183452;--site-muted:#46627c;--site-line:#d8e1ec;--site-soft:#edf3fb;
+  --emerald-bg:#f6f8fb;--emerald-panel:#fff;--emerald-soft:#edf3fb;--emerald-ink:var(--site-ink);--emerald-muted:var(--site-muted);--emerald-gold:var(--site-navy);--emerald-border:var(--site-line);
+  --navy:var(--site-navy);--navy-2:#23578e;--green:var(--site-navy);--green-2:#23578e;--text:var(--site-ink);--muted:var(--site-muted);--line:var(--site-line);--paper:#fff;--cream:#f6f8fb;
+  color-scheme:light;background:#f6f8fb!important;color:var(--site-ink);
+}
+body.manari-site-theme :is(a,button,input,select,textarea,summary):focus-visible {outline:3px solid #23578e!important;outline-offset:3px}
+.manari-site-theme.manari-emerald-portal .topbar {
+  position:relative;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 20px;
+  background:#fff!important;border-bottom:1px solid var(--site-line)!important;box-shadow:0 3px 14px #173d7b12;
+  height:auto!important;min-height:0!important;padding:0 0 8px!important;backdrop-filter:none
+}
+/* Reaproveita a geometria e o recorte da marca aprovados no portal, com título próprio do site. */
+body.manari-site-theme.manari-emerald-portal .topbar .site-art-brand {
+  --site-brand-height:clamp(82px,11vw,180px);
+  position:relative;display:grid;grid-template-columns:minmax(0,43%) minmax(0,57%);align-items:stretch;gap:0;
+  width:100%!important;max-width:none;flex:0 0 100%!important;height:var(--site-brand-height)!important;min-height:0;aspect-ratio:auto;
+  overflow:hidden;text-decoration:none;cursor:pointer;border:0!important;border-radius:0!important;padding:0!important;margin:0!important;
+  background:linear-gradient(117deg,#138842 0 12%,#f8a51b 12% 22%,#0c89cf 22% 34%,#173d7b 34% 45%,#2c963d 45% 55%,#f3ad22 55% 61%,#173d7b 61% 75%,#0d86c2 75% 84%,#87ab30 84% 94%,#173d7b 94%)!important;
+}
+.site-art-brand .site-brand-logo-panel{display:grid;place-items:center;min-width:0;min-height:0;background:linear-gradient(115deg,#e3f0d2 0 25%,#76b94d 25% 32%,#ed9f1a 32% 37%,#135d9c 37% 64%,#173d7b 64% 85%,#178443 85%)}
+.site-art-brand .site-brand-mark{position:relative;display:block;width:min(84%,520px,calc(var(--site-brand-height) * 2.8));aspect-ratio:1826/565;overflow:hidden}
+.site-art-brand .site-brand-title{display:flex;flex-direction:column;justify-content:center;align-items:center;min-width:0;margin-top:clamp(5px,.9vw,15px);padding:4px 2.2vw 5px 4vw;background:#fff;clip-path:polygon(5.5% 0,100% 0,100% 100%,0 100%);font-family:Montserrat,system-ui,sans-serif;font-weight:700;color:var(--site-navy);text-align:center}
+.site-brand-kicker{font-size:clamp(10px,1.55vw,26px);line-height:1.2;letter-spacing:.32em;text-indent:.32em;white-space:nowrap}
+.site-brand-name{font-size:clamp(13px,4.2vw,70px);line-height:1.13;letter-spacing:-.045em;font-weight:700;white-space:nowrap}
+.manari-site-theme .desktop-menu{margin:0;gap:clamp(9px,1.4vw,28px);justify-content:center;flex-wrap:wrap}
+.manari-site-theme.manari-emerald-portal .menu-link{color:var(--site-navy)!important;padding:9px 8px;border-radius:8px;font-weight:700}
+.manari-site-theme .menu-link:hover{background:var(--site-soft)}
+.manari-site-theme .menu-link.active::after{background:var(--site-navy)}
+.manari-site-theme .top-actions{margin:0}
+.manari-site-theme.manari-emerald-portal :is(#openServices,.hero-copy .primary-btn,.primary-btn){background:var(--site-navy)!important;color:white!important;box-shadow:none!important;border:1px solid var(--site-navy);border-radius:10px}
+.manari-site-theme .ghost-btn{background:var(--site-soft);color:var(--site-navy);border-color:var(--site-line)}
+/* Fundo e componentes públicos. Preservam a estrutura, imagens, atalhos e destinos. */
+.manari-site-theme.manari-emerald-portal .app-shell{position:relative;isolation:isolate;background:transparent}
+.manari-site-theme.manari-emerald-portal .app-shell::before{
+  content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background-image:linear-gradient(#ffffffbc,#ffffffda),url('/transparencia/fundo-layout-manari.webp');
+  background-position:center;background-size:cover,max(100vw,85vh) auto;background-repeat:no-repeat;
+}
+
+.manari-site-theme.manari-emerald-portal .main-view{background:transparent!important;max-width:none!important;padding-inline:clamp(16px,3vw,56px)!important}
+.manari-site-theme.manari-emerald-portal .hero-copy h1{font-family:Montserrat,system-ui,sans-serif;font-weight:700;font-size:clamp(32px,4vw,59px)!important;line-height:1.1!important;letter-spacing:-.035em!important;text-transform:none;color:var(--site-ink)!important}
+.manari-site-theme.manari-emerald-portal .hero-copy h1 .green{color:var(--site-navy)!important;font-weight:700}
+.manari-site-theme.manari-emerald-portal .hero-copy h1 .manari-title-keyword{font:inherit;letter-spacing:inherit;background:none!important}
+.manari-site-theme.manari-emerald-portal .hero-visual{border-radius:18px!important;box-shadow:0 5px 18px #173d7b15}
+.manari-site-theme.manari-emerald-portal .quick-value-icon{background:var(--site-soft);color:var(--site-navy);border-radius:10px}
+.manari-site-theme.manari-emerald-portal .quick-value strong{color:var(--site-ink)}
+.manari-site-theme.manari-emerald-portal #manariSecretariasRail .secretaria-chip>.msr-logo{background:#fff!important;border-color:var(--site-line)!important}
+.manari-site-theme.manari-emerald-portal #manariSecretariasRail .secretaria-chip.active>.msr-logo{box-shadow:0 0 0 2px #7295c8;border-color:var(--site-navy)!important}
+.manari-site-theme.manari-emerald-portal #manariSecretariasRail .secretaria-strip{scrollbar-color:#7295c8 transparent}
+.manari-site-theme.manari-emerald-portal #manariPublicTools>a{background:#fff!important;color:var(--site-navy)!important;border-color:var(--site-line)!important}
+.manari-site-theme.manari-emerald-portal #manariPublicTools button{background:var(--site-navy)!important;color:#fff!important}
+.manari-site-theme.manari-emerald-portal :is(.climate-notice,.weather-now,.feature-card,.service-card,.popular-card,.sector-service-tile,.mf-post,.home-pub){background:#fff!important;border:1px solid var(--site-line)!important;color:var(--site-ink)!important;box-shadow:0 3px 9px #153d7908}
+.manari-site-theme.manari-emerald-portal :is(.feature-card,.service-card,.popular-card,.sector-service-tile):hover{border-color:#7295c8!important;box-shadow:0 5px 18px #173d7b15}
+.manari-site-theme.manari-emerald-portal :is(.service-card .service-icon,.sector-service-icon){background:var(--site-soft);color:var(--site-navy)}
+.manari-site-theme.manari-emerald-portal :is(.feature-card button,.service-link,.sector-service-action,.home-pub-list a,.home-pub-all){color:var(--site-navy)!important}
+.manari-site-theme.manari-emerald-portal .climate-notice-actions{border-color:var(--site-line)}
+.manari-site-theme.manari-emerald-portal .climate-notice a{background:var(--site-soft)!important;color:var(--site-navy)!important;border-color:var(--site-line)!important}
+.manari-site-theme.manari-emerald-portal :is(.action-band,.program-band){background:#fff!important;border:1px solid var(--site-line)!important;color:var(--site-ink);box-shadow:0 3px 9px #153d7908}
+.manari-site-theme.manari-emerald-portal :is(.action-band,.program-band)>div{border-color:var(--site-line)!important}
+.manari-site-theme.manari-emerald-portal .stat strong{color:var(--site-navy)}
+.manari-site-theme.manari-emerald-portal .program-band p{color:var(--site-muted)}
+.manari-site-theme.manari-emerald-portal .home-pub-tabs button{border-color:var(--site-line);color:var(--site-navy)}
+.manari-site-theme.manari-emerald-portal .home-pub-tabs button[aria-pressed=true]{background:var(--site-navy);color:#fff;border-color:var(--site-navy)}
+.manari-site-theme.manari-emerald-portal .home-pub-list :is(time,small){color:var(--site-muted)}
+.manari-site-theme.manari-emerald-portal .home-pub-list article{border-color:var(--site-line)}
+.manari-site-theme.manari-emerald-portal .footer{background:#f6f8fb;border-top:1px solid var(--site-line);color:var(--site-ink)}
+.manari-site-theme.manari-emerald-portal .footer a{color:var(--site-navy)}
+.manari-site-theme.manari-emerald-portal .footer-btn{color:var(--site-navy);background:#fff;border:1px solid var(--site-line)}
+.manari-site-theme [data-click-tecnologia="rodape"]{color:var(--site-muted)!important}
+.manari-site-theme.manari-emerald-portal :is(.mobile-bottom-nav,#mfBottom){background:#fff!important;border-top:3px solid var(--site-navy)!important;box-shadow:0 -6px 22px #163a7022}
+.manari-site-theme.manari-emerald-portal :is(.mobile-nav-btn,#mfBottom button,#mfBottom a,.mobile-nav-btn span,#mfBottom button span,#mfBottom a span){color:var(--site-navy)!important}
+.manari-site-theme.manari-emerald-portal :is(.mf-filters button,.mf-shortcuts button){background:#fff;color:var(--site-navy);border-color:var(--site-line)}
+.manari-site-theme.manari-emerald-portal .mf-filters .selected{background:var(--site-navy);color:#fff}
+.manari-site-theme.manari-emerald-portal .mf-instagram{color:#173d7b}
+.manari-site-theme.manari-emerald-portal .hcu-card{background:#fff;color:var(--site-ink)}
+/* Páginas institucionais avulsas: cabeçalho azul, navegação e cartões claros. */
+.manari-site-theme.manari-site-page:not(.mg-page)>header{background:var(--site-navy)!important;color:#fff!important;border-color:var(--site-line)!important}
+.manari-site-theme.manari-site-page:not(.mg-page)>header a{color:#fff!important}
+.manari-site-theme.manari-site-page:not(.mg-page) :is(a,.eyebrow,.news-meta){color:var(--site-navy)}
+.manari-site-theme.manari-site-page:not(.mg-page) :is(.card,.news-card,.map-grid section,.history,.decree,.filters){background:#fff!important;color:var(--site-ink)!important;border-color:var(--site-line)!important}
+.manari-site-theme.manari-site-page:not(.mg-page) :is(.button,.document-link,.filters button:not(.secondary),.tabs button[aria-pressed=true],.facts div){background:var(--site-navy)!important;color:#fff!important;border-color:var(--site-navy)!important}
+.manari-site-theme.manari-site-page:not(.mg-page) :is(.tabs button,.proof-button,.tools button){color:var(--site-navy);border-color:var(--site-line)}
+.manari-site-theme.manari-site-page:not(.mg-page) .facts span{color:#e8f0fc}
+.manari-site-theme.manari-site-page:not(.mg-page) :is(h1,h2,h3,.intro p,.breadcrumb,footer){color:var(--site-ink)}
+.manari-site-theme.manari-site-page:not(.mg-page) .topbar .brand{position:relative;display:block;width:clamp(150px,24vw,220px);aspect-ratio:1826/565;overflow:hidden;flex:none}
+.manari-site-theme.manari-site-page:not(.mg-page) .topbar .brand img{position:absolute;width:109.529025%!important;max-width:none;height:auto!important;left:-3.285871%;top:-106.017699%;object-fit:contain}
+.manari-site-theme.manari-site-rh .left{background:#fff!important;border-color:var(--site-line)!important;color:var(--site-ink)!important}
+.manari-site-theme.manari-site-rh .left a{color:var(--site-navy)!important;border-color:var(--site-line)}
+.manari-site-theme.manari-site-rh .left a.selected{background:var(--site-soft);border-color:#7295c8}
+.manari-site-theme.manari-site-rh .primary{background:var(--site-navy)!important;color:#fff!important;border-color:var(--site-navy)!important}
+.manari-site-theme.manari-site-rh :is(.hero-highlights span,.card-icon,.notice){background:var(--site-soft);color:var(--site-navy)}
+.manari-site-theme.manari-site-rh .hero-placeholder{background:linear-gradient(135deg,#edf3fb,#c9dbef);color:var(--site-navy)}
+.manari-site-theme.manari-site-rh .hero-copy p{color:var(--site-muted)}
+.manari-site-theme.manari-site-rh .empty{color:var(--site-muted)!important}
+.manari-site-theme.mg-page{--mg-bg:#f6f8fb;--mg-panel:#fff;--mg-cream:var(--site-ink);--mg-gold:var(--site-navy);--mg-muted:var(--site-muted);--mg-line:var(--site-line)}
+.manari-site-theme.mg-page .mg-header{background:var(--site-navy);color:#fff;max-width:none}
+.manari-site-theme.mg-page .mg-header nav a[aria-current]{color:#fff;border-color:#fff}
+.manari-site-theme.mg-page .mg-hero{background:var(--site-navy);color:#fff}
+.manari-site-theme.mg-page .mg-hero-shade{background:linear-gradient(90deg,#102b56e2,#102b5666 60%,#102b56cc)}
+.manari-site-theme.mg-page .mg-hero :is(.mg-eyebrow,.mg-hero-copy>p,.mg-hero h1 span,.mg-categories>span,.mg-categories button){color:#fff}
+.manari-site-theme.mg-page .mg-categories{background:#102b56c9;border-color:#ffffff50}
+.manari-site-theme.mg-page .mg-categories button[aria-pressed=true]{background:#ffffff25;box-shadow:inset 3px 0 #fff}
+.manari-site-theme.mg-page .mg-gold,.manari-site-theme.mg-page .mg-view-switch button[aria-pressed=true]{background:var(--site-navy);color:#fff!important}
+.manari-site-theme.mg-page .mg-hero .mg-gold{background:#fff;color:var(--site-navy)!important}
+.manari-site-theme.mg-page .mg-filters :is(input,select){background:#fff;color:var(--site-ink)}
+.manari-site-theme.mg-page .mg-filters input::placeholder{color:var(--site-muted)}
+.manari-site-theme.mg-page .mg-filters select{appearance:auto}
+.manari-site-theme.mg-page .mg-tile{background:#173d7b;color:#fff}
+.manari-site-theme.mg-page .mg-tile:after{background:linear-gradient(transparent,#102b56f4)}
+.manari-site-theme.mg-page #mg-lightbox{background:#fff;color:var(--site-ink)}
+/* Navegação não é deslocada ou ocultada além das regras responsivas existentes. */
+@media(max-width:1100px){.manari-site-theme.manari-emerald-portal .topbar{justify-content:center}}
+@media(max-width:650px){
+  body.manari-site-theme.manari-emerald-portal .topbar .site-art-brand{--site-brand-height:clamp(70px,15vw,100px)}
+  .site-art-brand .site-brand-mark{width:90%}
+  .site-art-brand .site-brand-title{padding-inline:3vw 1.4vw}
+  .site-brand-name{font-size:clamp(13px,4.1vw,30px)}
+  .manari-site-theme.manari-emerald-portal .topbar{padding-bottom:0!important}
+  .manari-site-theme.manari-emerald-portal .hero-copy h1{font-size:clamp(30px,8vw,46px)!important}
+  .manari-site-theme.mg-page .mg-hero-shade{background:linear-gradient(0deg,#102b56fa,#102b5685 80%,#102b5622)}
+}
+@media(forced-colors:active){body.manari-site-theme{background:Canvas!important;color:CanvasText!important}.manari-site-theme .site-art-brand{forced-color-adjust:none}.manari-site-theme.manari-emerald-portal .app-shell{background:Canvas!important}.manari-site-theme .app-shell::before{display:none}}
+.manari-high-contrast body.manari-site-theme,.manari-high-contrast .manari-site-theme .app-shell{background:#000!important;color:#fff!important}
+
+.manari-high-contrast .manari-site-theme .app-shell::before{display:none}

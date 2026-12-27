@@ -4,8 +4,8 @@
   "description": "Aplicativo oficial da Prefeitura Municipal de Manari",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#fffefa",
-  "theme_color": "#fffefa",
+  "background_color": "#f6f8fb",
+  "theme_color": "#173d7b",
   "icons": [
     {
       "src": "app-icon-192.png",

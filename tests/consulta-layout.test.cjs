@@ -27,10 +27,10 @@ test('ordem numérica dos contratos e licitações mantém os identificadores or
   assert.deepEqual(rows.sort((a,b)=>recordOrder(module,a,b)).map(r=>r.cells[key]),['1/2024','2/2024','10/2024']);
  }
 });
-test('todas as consultas usam a mesma versão do layout e CSV continua usando todos os campos',()=>{
+test('consultas têm layout e scripts versionados e CSV continua usando todos os campos',()=>{
  const paths=fs.readdirSync('www/transparencia/consultas',{withFileTypes:true}).filter(f=>f.isDirectory()).map(f=>'www/transparencia/consultas/'+f.name+'/index.html');
  paths.push('www/transparencia/publicacoes/index.html');
- for(const path of paths){const page=fs.readFileSync(path,'utf8');assert.match(page,/consulta\.css\?v=8/);assert.match(page,/consulta\.js\?v=14/);assert.match(page,/consultation-page/);}
+ for(const path of paths){const page=fs.readFileSync(path,'utf8');assert.match(page,/consulta\.css\?v=8/);assert.match(page,path.includes('/publicacoes/')?/consulta\.js\?v=17/:/consulta\.js\?v=14/);assert.match(page,/consultation-page/);}
  assert.match(fs.readFileSync('www/transparencia/consultas/consulta.js','utf8'),/filtered\.map\(r=>columns\.map\(c=>r\.cells\[c\.key\]\)\)/);
 });
 const {filtersFor,totals}=require('../www/transparencia/consultas/consulta.js');
@@ -100,7 +100,7 @@ test('consultas grandes mostram 100 linhas por vez e montam detalhes só ao abri
 });
 test('despesas carregam um exercício por vez',()=>{
  const js=fs.readFileSync('www/transparencia/consultas/consulta.js','utf8');
- assert.match(js,/const byYear=\['despesas'\]/);
+ assert.match(js,/const byYear=\['despesas','ordem_pagamentos'\]/);
  assert.match(js,/'data->>exercise':'eq\.'\+year/);
  assert.match(js,/searchParams\.set\('ano'/);
 });

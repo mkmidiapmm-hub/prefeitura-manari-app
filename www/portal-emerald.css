@@ -70,7 +70,6 @@ body.manari-emerald-portal{padding-left:0!important;--manari-sector-rail:0px!imp
 .manari-emerald-portal .quick-value-icon{background:transparent;color:var(--emerald-ink);height:34px;width:40px;font-size:27px;margin-bottom:6px;font-weight:400}
 .manari-emerald-portal .quick-value strong{color:var(--emerald-muted);font-size:12px!important;font-weight:500}
 .manari-emerald-portal .quick-value small{color:var(--emerald-muted)}
-.manari-emerald-portal .home-hero .hero-copy::after{content:'DIVINO NATAL';display:block;width:100%;padding:15px 0 0;margin-top:8px;border-top:1px solid #d6c68d66;text-align:center;font-family:Georgia,serif;font-size:17px;letter-spacing:.16em;color:var(--emerald-gold)}
 .manari-emerald-portal :is(.feature-card,.service-card,.popular-card,.action-band,.program-band){background:var(--emerald-panel);border:1px solid #ffffff0d;color:var(--emerald-ink);box-shadow:none;border-radius:16px}
 .manari-emerald-portal .home-feature-row{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:16px!important;margin-top:22px}
 .manari-emerald-portal .feature-card{grid-template-columns:42% 58%!important;min-height:145px!important;padding:10px;gap:0}
