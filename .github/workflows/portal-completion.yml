@@ -13,7 +13,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Instalar dependência dos testes DOM
+        run: npm install --prefix "$RUNNER_TEMP/manari-tests" --no-save --no-package-lock --ignore-scripts jsdom@26.1.0
       - name: Testar fluxos e exportações
-        run: node --test tests/*.test.mjs tests/*.test.cjs
+        run: NODE_PATH="$RUNNER_TEMP/manari-tests/node_modules" node --test tests/*.test.mjs tests/*.test.cjs
       - name: Verificar retorno de autenticação
         run: node tests/email-redirect.cjs

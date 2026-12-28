@@ -239,9 +239,25 @@
     const words=text.split(' '); const split=Math.max(1,Math.floor(words.length*.45));
     return `${words.slice(0,split).join(' ')} <span class="green">${words.slice(split).join(' ')}</span>`;
   }
+  // As marcas completas já entram na primeira renderização, sem trocar o src depois.
+  const officialSecretariatLogos=new Set(['agricultura','tributos','saude','esportes','assistencia','administracao','infraestrutura','financas','educacao','mulher']);
+  const contrastSecretariatLogos=new Set(['comunicacao','creas','planejamento','juridico']);
+  function secretariatLogo(d){return officialSecretariatLogos.has(d.id)?'assets/secretarias/'+d.id+'.png':d.icon}
+  function secretariatHeroLogo(d){return `<img src="${secretariatLogo(d)}" alt=""${officialSecretariatLogos.has(d.id)?' class="official-secretariat-logo"':''}>`}
   function strip(active){
-    const chips=[...departments,...extraChips];
-    return `<section class="secretaria-strip-wrap" id="secretarias"><div class="strip-heading"><strong>Secretarias e áreas</strong><span>Arraste para o lado para explorar</span></div><div class="secretaria-strip">${chips.map(d=>`<button class="secretaria-chip ${active===d.id?'active':''}" data-dept="${d.id}"><img src="${d.icon}" alt=""><span>${d.name}</span></button>`).join('')}</div><div class="swipe-hint">‹ deslize para navegar ›</div></section>`;
+    const chips=[...departments,...extraChips].filter(d=>d.id!=='cras'&&d.id!=='creas');
+    const selected=active==='cras'||active==='creas'?'assistencia':active;
+    return `<nav id="manariSecretariasRail" aria-label="Secretarias e áreas"><div class="msr-head">Secretarias e áreas</div><div class="msr-frame" id="secretarias"><button type="button" class="msr-scroll" data-direction="-1" aria-label="Secretarias anteriores">‹</button><div class="secretaria-strip">${chips.map(d=>`<button class="secretaria-chip ${selected===d.id?'active':''}" data-dept="${d.id}"><span class="msr-logo${officialSecretariatLogos.has(d.id)?' msr-logo-full':''}${contrastSecretariatLogos.has(d.id)?' msr-logo-contrast':''}" aria-hidden="true"><img src="${secretariatLogo(d)}" alt=""></span><span>${d.name}</span></button>`).join('')}</div><button type="button" class="msr-scroll" data-direction="1" aria-label="Próximas secretarias">›</button></div></nav>`;
+  }
+  function mountSecretariatRail(){
+    const rail=main.querySelector('#manariSecretariasRail');if(!rail)return;
+    const banner=main.querySelector(':scope>.dn-banner');
+    if(banner)banner.after(rail);else main.prepend(rail);
+    rail.addEventListener('click',event=>{
+      const button=event.target.closest('.msr-scroll');if(!button)return;
+      const strip=rail.querySelector('.secretaria-strip');
+      strip?.scrollBy({left:Number(button.dataset.direction)*strip.clientWidth*.8,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+    });
   }
   function values(items){return `<div class="quick-values">${items.map(v=>`<div class="quick-value"><div class="quick-value-icon">${v[0]}</div><strong>${v[1]}</strong></div>`).join('')}</div>`}
   function serviceCards(items,department){if(department&&window.ManariSectorServices)return window.ManariSectorServices.cards(items,department,location.href);const symbols=['▣','⌁','⌂','✚','◉','✓'];return `<div class="service-grid">${items.map((s,i)=>`<article class="service-card"><div class="service-icon">${symbols[i%symbols.length]}</div><div><h3>${s[0]}</h3><p>${s[1]}</p><button class="service-link" data-service="${s[0]}">Acessar serviço</button></div></article>`).join('')}</div>`}
@@ -263,7 +279,7 @@
 
   function departmentTemplate(d){
     if(d.id==='seguranca') return window.ManariSecurity.template({strip:strip(d.id),values:values(d.values),news:''});
-    return `<div class="page-wrap" data-swipe-route="${d.id}"><section class="hero"><div class="hero-copy"><span class="kicker"><img src="${d.icon}" alt=""> ${d.name}</span><h1>${highlight(d.headline)}</h1><p>${d.intro}</p><button class="primary-btn deptExplore">Explorar serviços ›</button>${values(d.values)}</div><div class="hero-visual"><img data-media-slot="${d.id}-hero" data-fallback="${d.hero}" src="${d.hero}" alt="${d.name}"><div class="hero-badge"><div><img src="${d.icon}" alt="">${d.badge.toUpperCase()}</div></div></div></section>
+    return `<div class="page-wrap" data-swipe-route="${d.id}"><section class="hero"><div class="hero-copy"><span class="kicker">${secretariatHeroLogo(d)} ${d.name}</span><h1>${highlight(d.headline)}</h1><p>${d.intro}</p><button class="primary-btn deptExplore">Explorar serviços ›</button>${values(d.values)}</div><div class="hero-visual"><img data-media-slot="${d.id}-hero" data-fallback="${d.hero}" src="${d.hero}" alt="${d.name}"><div class="hero-badge"><div>${secretariatHeroLogo(d)}${d.badge.toUpperCase()}</div></div></div></section>
       ${strip(d.id)}
       <section class="section dept-services"><div class="section-head"><div><h2>Serviços em destaque</h2><p>${d.name}</p></div></div>${serviceCards(d.services,d.id)}</section>
       <section class="action-band"><div><h2>${d.name} em ação</h2><p>Resultados e iniciativas que aproximam a gestão das pessoas.</p></div>${d.stats.map(s=>`<div class="stat"><strong>${s[0]}</strong><span>${s[1]}</span></div>`).join('')}</section>${window.ManariSectorServices.feed(d.id,d.name)}
@@ -286,6 +302,7 @@
     const unitsRoute=route==='saude-unidades';
     const d=departments.find(x=>x.id===(unitsRoute?'saude':route));
     main.innerHTML = unitsRoute ? window.ManariHealthUnits.template(d,strip(d.id),serviceCards(d.services,d.id)) : route==='home' ? homeTemplate() : d ? departmentTemplate(d) : genericArea(route);
+    mountSecretariatRail();
     if(route==='seguranca'){main.querySelector('.security-page')?.insertAdjacentHTML('beforeend',window.ManariSectorServices.feed(route,d.name))}
     window.ManariFeed?.renderSector();
     document.querySelectorAll('[data-route="home"]').forEach(b=>b.classList.toggle('active',route==='home'));

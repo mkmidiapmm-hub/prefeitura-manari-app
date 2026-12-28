@@ -26,5 +26,5 @@ test('47 páginas públicas usam somente CSS v2; gestão e contracheque preserva
  assert.equal(pages.length,47);
  for(const p of pages){const h=read(p);assert.match(h,/manari-motion\.css\?v=2/);assert.doesNotMatch(h,/manari-motion\.js|manari-motion\.css\?v=1/);assert(!p.includes('/gestao/')&&!p.includes('/contracheque/'))}
  assert.doesNotMatch(read('www/transparencia/gestao/index.html'),/data-manari-motion|manari-motion/);
- const sw=read('www/service-worker.js');assert.match(sw,/manari-v7-23-movimento-css/);assert.match(sw,/'manari-motion.css'/);assert.doesNotMatch(sw,/'manari-motion.js'/);
+ const sw=read('www/service-worker.js');assert.match(sw,/manari-v7-24-logos-secretarias/);assert.match(sw,/'manari-motion.css'/);assert.doesNotMatch(sw,/'manari-motion.js'/);
 });
