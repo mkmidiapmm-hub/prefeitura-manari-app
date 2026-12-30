@@ -1,4 +1,4 @@
-const CACHE='manari-v7-23-movimento-css';
+const CACHE='manari-v7-23-movimento-css-cadastro-servidores-20261230';
 const VERSION='6.68';
 const NATAL_BASE=new URL('divino-natal/',self.registration.scope).pathname;
 const isNatalPath=pathname=>pathname===NATAL_BASE.slice(0,-1)||pathname.startsWith(NATAL_BASE);
