@@ -15,3 +15,5 @@ test('orçamento exibe posição parcial e preserva corte histórico sem mistura
  assert.doesNotMatch(s,/PPA vigente 2026–2029 não localizado|Último exercício localizado: 2016|LOA atual não localizada/);
  for(const [law,mod] of [['306/2025','ppa'],['305/2025','ldo'],['307/2025','loa']]){assert.ok(s.includes(law));assert.ok(s.includes('modulo='+mod));}
 });
+
+test('empenhos de novembro/dezembro acessíveis na central, orçamento e guia de despesas',()=>{const link=/\/publicacoes\/\?modulo=despesas_detalhadas/;for(const f of ['index.html','orcamento/index.html','mapa/index.html'])assert.match(read(f),link);const m=read('mapa/index.html');for(const id of ['4.1','4.2','4.3']){const i=m.indexOf('id="criterio-'+id+'"');assert.ok(i>=0);assert.match(m.slice(i,m.indexOf('</article>',i)),link);}assert.match(m,/não contém identificação do processo ou objeto/);});
