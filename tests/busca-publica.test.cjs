@@ -106,3 +106,19 @@ test('dois anexos do mesmo registro aparecem como PDFs distintos com páginas pr
  assert.match(d.getElementById('global-doc-status').textContent,/2 documentos localizados/);
  w.close();
 });
+
+test('Controle Interno aparece no filtro e nos cards de PDFs revisados',async()=>{
+ const calls=[],doc={record_id:uuid,module:'controle_interno',module_title:'Controle Interno',title:'Parecer de teste',reference_year:'2023',page_number:2,matched_pages:1,method:'text',total:1,source_url:'https://dxvqiiawthxwkypvsxci.supabase.co/storage/v1/object/public/portal-documentos/prestacao_contas/parecer-teste.pdf'};
+ const dom=setup(async(url,opts)=>{const u=String(url);calls.push([u,opts]);return {ok:true,json:async()=>u.includes('portal_module_schemas')?[{module:'controle_interno',title:'Controle Interno'},{module:'esic',title:'Canal restrito'}]:u.endsWith('/portal_search_document_pages')?[doc]:[]};});
+ const w=dom.window,d=w.document;w.ManariGlobalSearch.search('dívida consolidada');await wait();
+ const mod=d.getElementById('global-search-module'),year=d.getElementById('global-search-year');
+ assert([...mod.options].some(o=>o.value==='controle_interno'));assert(![...mod.options].some(o=>o.value==='esic'));
+ assert.equal(d.querySelectorAll('#global-doc-list article').length,1);
+ assert.match(d.querySelector('#global-doc-list a[href*="modulo="]').href,new RegExp('modulo=controle_interno&registro='+uuid));
+ assert.match(d.querySelector('#global-doc-list a[href*="#page="]').href,/#page=2$/);
+ mod.value='controle_interno';year.value='2023';mod.dispatchEvent(new w.Event('change'));await wait();
+ const req=calls.filter(([u])=>u.endsWith('/portal_search_document_pages')).at(-1);
+ assert.equal(JSON.parse(req[1].body).p_module,'controle_interno');assert.equal(JSON.parse(req[1].body).p_year,'2023');
+ assert.equal(d.querySelectorAll('#global-doc-list article').length,1);
+ assert.match(d.getElementById('global-doc-list').textContent,/Controle Interno · 2023/);w.close();
+});
