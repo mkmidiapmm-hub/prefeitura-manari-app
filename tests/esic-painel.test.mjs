@@ -27,7 +27,7 @@ test('gráfico identifica secretaria pelo catálogo e mantém pedidos antigos se
 });
 test('painel verifica papel antes de invocar agregação e envia somente filtros previstos',async()=>{
  const calls=[];let admin=false;
- const client={auth:{getUser:async()=>({data:{user:{id:'cidadao'}},error:null})},rpc:async(name,args)=>{calls.push([name,args]);return {data:name==='is_portal_admin'?admin:{rows:[],total:0,totals:{},departments:[]},error:null};}};
+ const client={auth:{getUser:async()=>({data:{user:{id:'cidadao'}},error:null})},rpc:async(name,args)=>{calls.push([name,args]);return {data:name==='manari_can_attend'?admin:{rows:[],total:0,totals:{},departments:[]},error:null};}};
  const api=createEsicApi(client);
  await assert.rejects(api.dashboard({}),/não autorizado/);assert.equal(calls.length,1);
  admin=true;await api.dashboard({from:'2026-10-29',to:'2026-10-29',department:'obras',page:3});

@@ -1,21 +1,21 @@
 <!doctype html>
 <html data-manari-motion lang="pt-BR" data-esic-runtime="supabase">
-<head><script>if (!location.search && !location.hash) location.replace("https://w3d.app.br/ouvidoria/manari/menu_lateral/");</script>
+<head>
  <meta charset="utf-8">
  <meta name="viewport" content="width=device-width,initial-scale=1">
  <meta name="theme-color" content="#173d7b">
  <meta name="referrer" content="no-referrer">
  <title>e-SIC | Prefeitura de Manari</title>
  <link rel="stylesheet" href="./styles.css">
- <script type="module" src="./app.mjs"></script>
+ <script type="module" src="./app.mjs?v=20261231"></script>
 <link rel="stylesheet" href="../portal-accessibility.css"><script defer src="../portal-accessibility.js"></script><link rel="stylesheet" href="/visit-counter.css?v=6.49"><script defer src="/visit-counter.js?v=6.49"></script><link rel="stylesheet" href="/portal-emerald.css?v=6.56"><link rel="stylesheet" href="/transparencia/areas-20261222.css?v=1"><link rel="stylesheet" href="/transparencia/servicos-20261222.css?v=1"><link rel="stylesheet" href="/manari-motion.css?v=2"></head>
 <body class="tp-area tp-attendance">
  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
- <header class="tp-area-header"><div class="tp-area-brand"><a class="tp-area-logo-panel" href="/transparencia/" aria-label="Prefeitura de Manari — voltar ao Portal da Transparência"><span class="tp-area-mark"><img src="/assets/prefeitura-manari-branca.png" alt="Prefeitura Municipal de Manari" width="2000" height="2000" fetchpriority="high"></span></a><span class="tp-area-name is-long">e-SIC — Acesso à informação</span></div><nav class="tp-area-links" aria-label="Serviços ao cidadão"><a href="/transparencia/">Portal da Transparência</a><a href="/">Site institucional</a><a href="/decretos/">Decretos</a><a href="/esic/">e-SIC</a><a href="/ouvidoria/">Ouvidoria</a><a href="/transparencia/contracheque/" class="tp-area-pay">Meu contracheque</a></nav><div class="tp-attendance-tools"><span class="test-tag">Homologação</span></div></header>
+ <header class="tp-area-header"><div class="tp-area-brand"><a class="tp-area-logo-panel" href="/transparencia/" aria-label="Prefeitura de Manari — voltar ao Portal da Transparência"><span class="tp-area-mark"><img src="/assets/prefeitura-manari-branca.png" alt="Prefeitura Municipal de Manari" width="2000" height="2000" fetchpriority="high"></span></a><span class="tp-area-name is-long">e-SIC — Acesso à informação</span></div><nav class="tp-area-links" aria-label="Serviços ao cidadão"><a href="/transparencia/">Portal da Transparência</a><a href="/">Site institucional</a><a href="/decretos/">Decretos</a><a href="/esic/">e-SIC</a><a href="/ouvidoria/">Ouvidoria</a><a href="/transparencia/contracheque/" class="tp-area-pay">Meu contracheque</a></nav><div class="tp-attendance-tools"><span class="test-tag">Canal oficial</span></div></header>
  <main id="conteudo" class="wrap">
   <section id="account" class="account card" aria-label="Conta conectada" hidden><div><p>Você está conectado como<br><strong id="identity"></strong></p><small>Para usar outro e-mail, saia desta conta.</small><div id="email-preference-control"><label class="checkbox-label"><input id="email-preference" type="checkbox" checked> Receber avisos dos meus protocolos por e-mail</label></div></div><button id="logout" type="button">Sair da conta</button></section>
   <div class="hero"><div><span class="eyebrow">ACESSO À INFORMAÇÃO</span><h1>Informação pública,<br>mais perto de você.</h1><p>Faça seu pedido, acompanhe o protocolo e consulte a resposta em um só lugar. Não é necessário justificar a solicitação.</p></div><div class="hero-symbol" aria-hidden="true">e-SIC<span>MANARI • PE</span></div></div>
-  <p class="notice">Ambiente de homologação. Use dados fictícios durante os testes. O atendimento oficial existente permanece disponível.</p>
+  <p class="notice">Canal próprio da Prefeitura de Manari. Após registrar seu pedido, guarde o protocolo e acompanhe a resposta nesta página.</p>
   <div id="status" class="status" role="status" aria-live="polite">Conectando ao serviço…</div>
   <noscript><p class="notice">Ative o JavaScript para usar o e-SIC.</p></noscript>
 
@@ -58,8 +58,8 @@
    </section>
 
    <section class="workflow-section" aria-labelledby="appeal-queue-title"><h3 id="appeal-queue-title">Recursos recentes</h3><p class="hint">Até 100 recursos mais recentes, independentes dos filtros dos chamados. A decisão depende da autoridade designada para cada instância.</p><div id="appeal-queue"></div></section>
-   <details class="workflow-section"><summary>Configurações do e-SIC</summary>
-    <p id="workflow-config-note" class="notice"></p><p class="hint">Parâmetros de homologação: confirme a regulamentação municipal antes de iniciar o atendimento oficial. Prazos em dias corridos, sem contar o dia do registro; o vencimento pode passar para o próximo dia de expediente. Mudanças valem para os novos prazos.</p>
+   <details id="workflow-admin-config" class="workflow-section" hidden><summary>Configurações do e-SIC</summary>
+    <p id="workflow-config-note" class="notice"></p><p class="hint">Confira os prazos e as autoridades recursais conforme a regulamentação municipal. Prazos em dias corridos, sem contar o dia do registro; o vencimento pode passar para o próximo dia de expediente. Mudanças valem para os novos prazos.</p>
     <form id="workflow-settings"><div class="settings-grid">
      <div><label for="cfg-response_days">Prazo de resposta (dias)</label><input id="cfg-response_days" type="number" min="1" max="60" required></div>
      <div><label for="cfg-extension_days">Prorrogação adicional (dias)</label><input id="cfg-extension_days" type="number" min="1" max="30" required></div>
@@ -72,9 +72,9 @@
     <label for="cfg-reviewer-1">Autoridade recursal — instância 1</label><select id="cfg-reviewer-1"><option value="">A designar</option></select>
     <label for="cfg-reviewer-2">Autoridade recursal — instância 2</label><select id="cfg-reviewer-2"><option value="">A designar</option></select>
     <label for="cfg-reviewer-3">Autoridade recursal — instância 3</label><select id="cfg-reviewer-3"><option value="">A designar</option></select>
-    <p class="hint">A lista contém as contas administrativas ativas do portal. A autoridade deve ser diferente do autor da resposta recorrida.</p><button type="submit">Salvar configurações</button></form>
+    <p class="hint">A lista contém as contas ativas autorizadas para o e-SIC. A autoridade deve ser diferente do autor da resposta recorrida.</p><button type="submit">Salvar configurações</button></form>
    </details>
-   <details class="workflow-section"><summary>Avisos por e-mail</summary><p id="mail-configuration-state" class="notice"></p>
+   <details id="workflow-admin-mail" class="workflow-section" hidden><summary>Avisos por e-mail</summary><p id="mail-configuration-state" class="notice"></p>
     <form id="mail-settings"><label for="mail-login">Login SMTP da Brevo</label><input id="mail-login" type="email" autocomplete="off" required maxlength="254"><label for="mail-sender">E-mail remetente verificado na Brevo</label><input id="mail-sender" type="email" required maxlength="254">
     <label for="mail-password">Chave SMTP da Brevo</label><input id="mail-password" type="password" autocomplete="new-password" minlength="15" maxlength="128" aria-describedby="mail-password-help"><small id="mail-password-help">Cole a chave gerada na Brevo. Ela fica criptografada no servidor e não será exibida novamente. Deixe em branco para manter a chave atual.</small><button type="submit">Salvar envio de e-mail</button></form>
     <button id="mail-test" class="secondary" type="button">Enviar teste para meu e-mail</button><p class="hint">Os avisos contêm apenas protocolo, tipo de atualização e link do portal. A resposta completa fica na conta do cidadão. O processamento ocorre a cada minuto, com até 250 avisos por dia e novas tentativas em caso de falha.</p>

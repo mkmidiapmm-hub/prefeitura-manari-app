@@ -28,7 +28,7 @@ const client={auth:{
   if(name==='manari_esic_acknowledge'){rows.find(r=>r.id===p.p_request).response_read_at=new Date().toISOString();return {data:{},error:null};}
   if(name==='manari_esic_extend'){const r=rows.find(r=>r.id===p.p_request);r.extended_at=new Date().toISOString();r.extension_reason=p.p_reason;return {data:{},error:null};}
   if(name==='manari_esic_email_preference')return {data:{},error:null};
-  if(name==='is_portal_admin')return {data:admin&&Boolean(user),error:null};
+  if(name==='manari_can_attend')return {data:admin&&Boolean(user),error:null};
   if(name==='manari_digital_admin_dashboard'){await new Promise(resolve=>setTimeout(resolve,p.p_department==='educacao'?1200:20));return {data:dashboard(p),error:null};}
   const row=rows.find(r=>r.id===p.p_request);if(!row||!admin||!user)return {error:Error('Não autorizado')};
   row.status={encaminhar:'em_analise',responder:'respondido',arquivar:'arquivado',reabrir:'em_analise'}[p.p_action];

@@ -8,7 +8,7 @@ const RID='76c046c7-78dd-4b73-8d53-c93f4c4da004';
 function fixture({authenticated=true,admin=false,error=null}={}) {
  const calls=[];
  const builder={select(fields){calls.push(['select',fields]);return this;},eq(...args){calls.push(['eq',...args]);return this;},insert(row){calls.push(['insert',row]);return this;},order(){return Promise.resolve({data:[],error});},single(){return Promise.resolve({data:{id:RID,protocol:'MAN-TEST'},error});}};
- const client={auth:{getUser:async()=>({data:{user:authenticated?{id:UID}:null},error:null})},rpc:async(name,args)=>{calls.push(['rpc',name,args]);return {data:name==='is_portal_admin'?admin:{status:'respondido'},error};},from(table){calls.push(['from',table]);return builder;}};
+ const client={auth:{getUser:async()=>({data:{user:authenticated?{id:UID}:null},error:null})},rpc:async(name,args)=>{calls.push(['rpc',name,args]);return {data:name==='manari_can_attend'?admin:{status:'respondido'},error};},from(table){calls.push(['from',table]);return builder;}};
  return {api:createEsicApi(client),calls};
 }
 test('regressão de inicialização: todos os controles usados existem uma única vez no HTML',async()=>{
@@ -30,7 +30,7 @@ test('painel nega cidadão antes de consultar a fila',async()=>{
 });
 test('fila administrativa autorizada restringe módulo e-SIC',async()=>{
  const {api,calls}=fixture({admin:true});await api.queue();
- assert.deepEqual(calls.find(c=>c[0]==='rpc'),['rpc','is_portal_admin',undefined]);
+ assert.deepEqual(calls.find(c=>c[0]==='rpc'),['rpc','manari_can_attend',{p_service:'esic'}]);
  assert(calls.some(c=>c[0]==='eq'&&c[1]==='module'&&c[2]==='esic'));
 });
 test('cadastro de pedido ignora campos administrativos forjados',async()=>{
