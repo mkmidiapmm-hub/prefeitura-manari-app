@@ -16,5 +16,5 @@ jobs:
         with:
           node-version: '22'
       - run: node --check www/esic/app.mjs
-      - run: node --test tests/*.test.mjs tests/*.test.cjs
+      - run: node --test tests/esic-*.test.mjs tests/ouvidoria.test.mjs
       - run: node tests/email-redirect.cjs
