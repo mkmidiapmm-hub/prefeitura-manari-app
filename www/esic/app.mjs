@@ -1,5 +1,5 @@
-import {createEsicApi,STATUS,friendlyError,resendSignupConfirmation} from './api.mjs';
-import {mountWorkflow} from './workflow-ui.mjs';
+import {createEsicApi,STATUS,friendlyError,resendSignupConfirmation} from './api.mjs?v=20261231';
+import {mountWorkflow} from './workflow-ui.mjs?v=20261231';
 import {dateLabel} from './workflow-api.mjs';
 import {recoveryDestination,rememberRecovery} from './auth-return.mjs';
 import {dateRangeForPreset,departmentName,MANARI_TIME_ZONE,UNASSIGNED_DEPARTMENT,OTHER_DEPARTMENT,OTHER_DEPARTMENT_LABEL} from './dashboard.mjs';
@@ -174,7 +174,7 @@ export function mountEsic(document,client) {
   if(activeUserId!==user.data.user.id)workspace='admin';activeUserId=user.data.user.id;
   $('identity').textContent=user.data.user.email||'Conta autenticada';show('auth',false);show('account',true);
   show('compose',true);show('protocols',true);
-  const [permission,catalog]=await Promise.all([client.rpc('is_portal_admin'),api.departments()]);if(version!==epoch)return;
+  const [permission,catalog]=await Promise.all([client.rpc('manari_can_attend',{p_service:'esic'}),api.departments()]);if(version!==epoch)return;
   departments=catalog||[];departmentOptions();allowed=!permission.error&&permission.data===true;setWorkspace(workspace);
   await refreshMine(version);if(version!==epoch)return;
   await refreshQueue(version);if(version!==epoch)return;

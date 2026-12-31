@@ -18,7 +18,7 @@ export function createEsicApi(client) {
  }
  async function admin() {
   await user();
-  if(ok(await client.rpc('is_portal_admin'))!==true) throw Error('Acesso administrativo não autorizado.');
+  if(ok(await client.rpc('manari_can_attend',{p_service:'esic'}))!==true) throw Error('Acesso administrativo não autorizado.');
  }
  return Object.freeze({
   async create(input) {

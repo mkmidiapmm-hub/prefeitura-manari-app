@@ -49,7 +49,8 @@ export function mountWorkflow(document,client,{context,notify,refresh}){
    if(a.decision)item.append(el('div',a.decision,'response long-text'));list.append(item);
   }
   if(!data.appeals.length)list.append(el('p','Nenhum recurso registrado.','empty'));
-  const s=data.settings,a=data.administration||{};
+  $('workflow-admin-config').hidden=!data.administration;$('workflow-admin-mail').hidden=!data.administration;if(!data.administration)return;
+  const s=data.settings,a=data.administration;
   $('workflow-config-note').textContent=s.responsible_configured?'Responsável configurado. Os parâmetros abaixo controlam os novos prazos.':'Responsável pelo e-SIC ainda não designado. Os pedidos e recursos podem ser registrados normalmente.';
   for(const key of ['response_days','extension_days','appeal_days','decision_days','appeal_levels'])$('cfg-'+key).value=s[key];
   $('cfg-roll_weekends').checked=s.roll_weekends;$('cfg-holidays').value=(a.holidays||[]).join('\n');
@@ -64,7 +65,7 @@ export function mountWorkflow(document,client,{context,notify,refresh}){
  $('email-preference').onchange=()=>void run($('email-preference-control'),async()=>{await api.preference($('email-preference').checked);notify('Preferência de e-mail salva.');});
  return {
   async load(rows,valid=()=>true){const epoch=context().epoch;const next=await api.snapshot(rows.map(r=>r.id));if(context().epoch!==epoch||!valid())return;data=next;requests=new Map((data.requests||[]).map(r=>[r.id,r]));$('email-preference').checked=data.email_enabled!==false;renderAdministration();},
-  clear(){data={settings:{},requests:[],appeals:[],mail:[]};requests.clear();$('appeal-queue').replaceChildren();$('mail-password').value='';$('mail-configuration-state').textContent='';},
+  clear(){data={settings:{},requests:[],appeals:[],mail:[]};requests.clear();$('appeal-queue').replaceChildren();$('mail-password').value='';$('mail-configuration-state').textContent='';$('workflow-admin-config').hidden=true;$('workflow-admin-mail').hidden=true;},
   decorate,deadline
  };
 }
